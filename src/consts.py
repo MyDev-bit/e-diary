@@ -16,6 +16,12 @@ class Constants:
     @property
     def SQL_FORMAT(self) -> tuple:
         return tuple(self.roles.__args__)
+    @property
+    def SQL_FORMAT_LEVEL(self) -> tuple:
+        return tuple(self.levels.__args__)
+    @property
+    def SQL_FORMAT_LETTERS(self) -> tuple:
+        return tuple(self.letters.__args__)
 
 
 consts = Constants()

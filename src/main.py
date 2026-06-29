@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 import uvicorn
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
+from fastapi_cache import FastAPICache
 from fastapi_cache.backends.redis import RedisBackend
 from guard import SecurityConfig, SecurityMiddleware
 from sqladmin import Admin

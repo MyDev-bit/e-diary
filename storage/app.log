@@ -1318,3 +1318,2185 @@ client_session: <aiohttp.client.ClientSession object at 0x0000025110E7ACF0>
 2026-06-24 18:33:01,828 | ERROR | asyncio | Unclosed connector
 connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x0000025110F5EDB0>, 22149.5597912)])']
 connector: <aiohttp.connector.TCPConnector object at 0x0000025110E7B4D0>
+2026-06-29 09:06:10,057 | DEBUG | asyncio | Using selector: EpollSelector
+2026-06-29 09:06:10,065 | DEBUG | aiosqlite | executing <function connect.<locals>.connector at 0x7da656eadd20>
+2026-06-29 09:06:10,065 | DEBUG | aiosqlite | operation <function connect.<locals>.connector at 0x7da656eadd20> completed
+2026-06-29 09:06:10,065 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7da656ebaa70>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x7da6586ddb10>, deterministic=True)
+2026-06-29 09:06:10,065 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7da656ebaa70>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x7da6586ddb10>, deterministic=True) completed
+2026-06-29 09:06:10,065 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7da656ebaa70>, 'floor', 1, <built-in function floor>, deterministic=True)
+2026-06-29 09:06:10,065 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7da656ebaa70>, 'floor', 1, <built-in function floor>, deterministic=True) completed
+2026-06-29 09:06:10,066 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7da656ebaa70>)
+2026-06-29 09:06:10,066 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7da656ebaa70>) completed
+2026-06-29 09:06:10,066 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7da656e89ac0>, 'PRAGMA read_uncommitted', [])
+2026-06-29 09:06:10,066 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7da656e89ac0>, 'PRAGMA read_uncommitted', []) completed
+2026-06-29 09:06:10,066 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7da656e89ac0>)
+2026-06-29 09:06:10,066 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7da656e89ac0>) completed
+2026-06-29 09:06:10,066 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7da656e89ac0>)
+2026-06-29 09:06:10,066 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7da656e89ac0>) completed
+2026-06-29 09:06:10,066 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7da656ebaa70>)
+2026-06-29 09:06:10,066 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7da656ebaa70>) completed
+2026-06-29 09:06:10,067 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7da656ebaa70>)
+2026-06-29 09:06:10,067 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7da656ebaa70>) completed
+2026-06-29 09:06:10,067 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7da656e89ac0>, 'SELECT 1', ())
+2026-06-29 09:06:10,067 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7da656e89ac0>, 'SELECT 1', ()) completed
+2026-06-29 09:06:10,068 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7da656e89ac0>)
+2026-06-29 09:06:10,068 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7da656e89ac0>) completed
+2026-06-29 09:06:10,068 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7da656e89ac0>)
+2026-06-29 09:06:10,068 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7da656e89ac0>) completed
+2026-06-29 09:06:10,068 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7da656ebaa70>)
+2026-06-29 09:06:10,068 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7da656ebaa70>) completed
+2026-06-29 09:06:10,069 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7da656ebaa70>)
+2026-06-29 09:06:10,069 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7da656ebaa70>) completed
+2026-06-29 09:06:10,069 | ERROR | /home/albert/Рабочий стол/PythonProject32/src/logger.py | Ошибка подключения к редису.
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/redis/asyncio/connection.py", line 577, in connect
+    await self.retry.call_with_retry(
+        lambda: self._connect(), lambda error: self.disconnect()
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/redis/asyncio/retry.py", line 59, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/redis/asyncio/connection.py", line 922, in _connect
+    reader, writer = await asyncio.open_connection(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **self._connection_arguments()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/python3.14/asyncio/streams.py", line 48, in open_connection
+    transport, _ = await loop.create_connection(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        lambda: protocol, host, port, **kwds)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 1168, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 1143, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+        exceptions, addrinfo, laddr_infos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 1042, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "/usr/lib/python3.14/asyncio/selector_events.py", line 645, in sock_connect
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.14/asyncio/selector_events.py", line 685, in _sock_connect_cb
+    raise OSError(err, f'Connect call failed {address}')
+ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 6379)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/src/health/health.py", line 25, in health_check_redis
+    await redis_manager.ping()
+  File "/home/albert/Рабочий стол/PythonProject32/src/connectors/redis_connector.py", line 30, in ping
+    await self.redis.set(name="test", value="test", ex=datetime.timedelta(seconds=1))
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/redis/asyncio/client.py", line 513, in execute_command
+    conn = self.connection or await pool.get_connection(command_name, **options)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/redis/asyncio/connection.py", line 1375, in get_connection
+    await connection.connect()
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/redis/asyncio/connection.py", line 585, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:6379. 111.
+2026-06-29 09:06:10,586 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7da656ec0ec0>
+2026-06-29 09:06:10,587 | ERROR | asyncio | Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7da6571c25d0>, 5265.494906322)])']
+connector: <aiohttp.connector.TCPConnector object at 0x7da656ec0980>
+2026-06-29 09:08:28,952 | DEBUG | asyncio | Using selector: EpollSelector
+2026-06-29 09:08:28,960 | DEBUG | aiosqlite | executing <function connect.<locals>.connector at 0x7703e67a1d20>
+2026-06-29 09:08:28,960 | DEBUG | aiosqlite | operation <function connect.<locals>.connector at 0x7703e67a1d20> completed
+2026-06-29 09:08:28,961 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7703e67aea70>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x7703e8345b10>, deterministic=True)
+2026-06-29 09:08:28,961 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7703e67aea70>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x7703e8345b10>, deterministic=True) completed
+2026-06-29 09:08:28,961 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7703e67aea70>, 'floor', 1, <built-in function floor>, deterministic=True)
+2026-06-29 09:08:28,961 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7703e67aea70>, 'floor', 1, <built-in function floor>, deterministic=True) completed
+2026-06-29 09:08:28,961 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7703e67aea70>)
+2026-06-29 09:08:28,961 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7703e67aea70>) completed
+2026-06-29 09:08:28,961 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7703e677dc40>, 'PRAGMA read_uncommitted', [])
+2026-06-29 09:08:28,961 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7703e677dc40>, 'PRAGMA read_uncommitted', []) completed
+2026-06-29 09:08:28,961 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7703e677dc40>)
+2026-06-29 09:08:28,962 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7703e677dc40>) completed
+2026-06-29 09:08:28,962 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7703e677dc40>)
+2026-06-29 09:08:28,962 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7703e677dc40>) completed
+2026-06-29 09:08:28,962 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7703e67aea70>)
+2026-06-29 09:08:28,962 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7703e67aea70>) completed
+2026-06-29 09:08:28,962 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7703e67aea70>)
+2026-06-29 09:08:28,962 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7703e67aea70>) completed
+2026-06-29 09:08:28,963 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7703e677de40>, 'SELECT 1', ())
+2026-06-29 09:08:28,963 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7703e677de40>, 'SELECT 1', ()) completed
+2026-06-29 09:08:28,963 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7703e677de40>)
+2026-06-29 09:08:28,963 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7703e677de40>) completed
+2026-06-29 09:08:28,963 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7703e677de40>)
+2026-06-29 09:08:28,963 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7703e677de40>) completed
+2026-06-29 09:08:28,963 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7703e67aea70>)
+2026-06-29 09:08:28,963 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7703e67aea70>) completed
+2026-06-29 09:08:28,963 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7703e67aea70>)
+2026-06-29 09:08:28,963 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7703e67aea70>) completed
+2026-06-29 09:08:28,964 | INFO | /home/albert/Рабочий стол/PythonProject32/src/logger.py | Успешный запуск приложения
+2026-06-29 09:08:28,965 | ERROR | asyncio | Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<update_analysis_data() done, defined at /home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py:10> exception=FileNotFoundError(2, 'No such file or directory')>
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py", line 13, in update_analysis_data
+    async with aiofiles.open("analysis.jsonl") as fl:
+               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiofiles/base.py", line 73, in __aenter__
+    return await self
+           ^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiofiles/base.py", line 69, in __await__
+    self._obj = yield from self._coro.__await__()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiofiles/threadpool/__init__.py", line 93, in _open
+    f = await loop.run_in_executor(executor, cb)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+FileNotFoundError: [Errno 2] No such file or directory: 'analysis.jsonl'
+2026-06-29 09:08:30,939 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-29 09:08:30,941 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-29 09:08:30,941 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-29 09:16:52,965 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7703e67aea70>)
+2026-06-29 09:16:52,965 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7703e67aea70>) completed
+2026-06-29 09:16:52,966 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7703e56ba140>, 'SELECT users.id, users.user_name, users.user_password, users.user_status, users.user_id, users.class_id \nFROM users \nWHERE users.user_name = ?', ('root',))
+2026-06-29 09:16:52,966 | DEBUG | aiosqlite | returning exception no such table: users
+2026-06-29 09:16:52,967 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7703e67aea70>)
+2026-06-29 09:16:52,967 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7703e67aea70>) completed
+2026-06-29 09:16:52,967 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7703e67aea70>)
+2026-06-29 09:16:52,967 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7703e67aea70>) completed
+2026-06-29 09:26:27,715 | DEBUG | asyncio | Using selector: EpollSelector
+2026-06-29 09:26:27,722 | DEBUG | aiosqlite | executing <function connect.<locals>.connector at 0x781a7192e8d0>
+2026-06-29 09:26:27,722 | DEBUG | aiosqlite | operation <function connect.<locals>.connector at 0x781a7192e8d0> completed
+2026-06-29 09:26:27,723 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x781a71913e20>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x781a734e3a00>, deterministic=True)
+2026-06-29 09:26:27,723 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x781a71913e20>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x781a734e3a00>, deterministic=True) completed
+2026-06-29 09:26:27,723 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x781a71913e20>, 'floor', 1, <built-in function floor>, deterministic=True)
+2026-06-29 09:26:27,723 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x781a71913e20>, 'floor', 1, <built-in function floor>, deterministic=True) completed
+2026-06-29 09:26:27,723 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x781a71913e20>)
+2026-06-29 09:26:27,723 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x781a71913e20>) completed
+2026-06-29 09:26:27,723 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x781a7190e0c0>, 'PRAGMA read_uncommitted', [])
+2026-06-29 09:26:27,723 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x781a7190e0c0>, 'PRAGMA read_uncommitted', []) completed
+2026-06-29 09:26:27,723 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x781a7190e0c0>)
+2026-06-29 09:26:27,723 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x781a7190e0c0>) completed
+2026-06-29 09:26:27,724 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x781a7190e0c0>)
+2026-06-29 09:26:27,724 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x781a7190e0c0>) completed
+2026-06-29 09:26:27,724 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x781a71913e20>)
+2026-06-29 09:26:27,724 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x781a71913e20>) completed
+2026-06-29 09:26:27,724 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x781a71913e20>)
+2026-06-29 09:26:27,724 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x781a71913e20>) completed
+2026-06-29 09:26:27,724 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x781a7190e2c0>, 'SELECT 1', ())
+2026-06-29 09:26:27,724 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x781a7190e2c0>, 'SELECT 1', ()) completed
+2026-06-29 09:26:27,725 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x781a7190e2c0>)
+2026-06-29 09:26:27,725 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x781a7190e2c0>) completed
+2026-06-29 09:26:27,725 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x781a7190e2c0>)
+2026-06-29 09:26:27,725 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x781a7190e2c0>) completed
+2026-06-29 09:26:27,725 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x781a71913e20>)
+2026-06-29 09:26:27,725 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x781a71913e20>) completed
+2026-06-29 09:26:27,725 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x781a71913e20>)
+2026-06-29 09:26:27,725 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x781a71913e20>) completed
+2026-06-29 09:26:27,726 | INFO | /home/albert/Рабочий стол/PythonProject32/src/logger.py | Успешный запуск приложения
+2026-06-29 09:26:27,729 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x781a71913e20>)
+2026-06-29 09:26:27,729 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x781a71913e20>) completed
+2026-06-29 09:26:27,729 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x781a71974640>, 'INSERT INTO analysis (count_people_of_day, actual_date) VALUES (?, ?) RETURNING id, count_people_of_day, actual_date, analysis_data', (1, '2026-06-29 09:26:27.729216'))
+2026-06-29 09:26:27,729 | DEBUG | aiosqlite | returning exception no such table: analysis
+2026-06-29 09:26:27,730 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x781a71913e20>)
+2026-06-29 09:26:27,730 | ERROR | asyncio | Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<update_analysis_data() done, defined at /home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py:10> exception=OperationalError('(sqlite3.OperationalError) no such table: analysis')>
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: no such table: analysis
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py", line 20, in update_analysis_data
+    await uow.analysis.add_data(count_people_of_day=max_people_in_day)
+  File "/home/albert/Рабочий стол/PythonProject32/src/repositories/base.py", line 21, in add_data
+    res = await self.session.execute(stmt)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/ext/asyncio/session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2351, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2249, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1306, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/sql/elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: analysis
+[SQL: INSERT INTO analysis (count_people_of_day, actual_date) VALUES (?, ?) RETURNING id, count_people_of_day, actual_date, analysis_data]
+[parameters: (1, '2026-06-29 09:26:27.729216')]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-06-29 09:26:27,731 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x781a71913e20>) completed
+2026-06-29 09:26:27,736 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x781a71913e20>)
+2026-06-29 09:26:27,736 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x781a71913e20>) completed
+2026-06-29 09:28:09,820 | DEBUG | asyncio | Using selector: EpollSelector
+2026-06-29 09:28:09,828 | DEBUG | aiosqlite | executing <function connect.<locals>.connector at 0x7fe1594de8d0>
+2026-06-29 09:28:09,828 | DEBUG | aiosqlite | operation <function connect.<locals>.connector at 0x7fe1594de8d0> completed
+2026-06-29 09:28:09,828 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7fe1594cbe20>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x7fe15afbf950>, deterministic=True)
+2026-06-29 09:28:09,829 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7fe1594cbe20>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x7fe15afbf950>, deterministic=True) completed
+2026-06-29 09:28:09,829 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7fe1594cbe20>, 'floor', 1, <built-in function floor>, deterministic=True)
+2026-06-29 09:28:09,829 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7fe1594cbe20>, 'floor', 1, <built-in function floor>, deterministic=True) completed
+2026-06-29 09:28:09,829 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7fe1594cbe20>)
+2026-06-29 09:28:09,829 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7fe1594cbe20>) completed
+2026-06-29 09:28:09,829 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7fe1596b2c40>, 'PRAGMA read_uncommitted', [])
+2026-06-29 09:28:09,829 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7fe1596b2c40>, 'PRAGMA read_uncommitted', []) completed
+2026-06-29 09:28:09,829 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7fe1596b2c40>)
+2026-06-29 09:28:09,829 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7fe1596b2c40>) completed
+2026-06-29 09:28:09,829 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7fe1596b2c40>)
+2026-06-29 09:28:09,829 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7fe1596b2c40>) completed
+2026-06-29 09:28:09,829 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7fe1594cbe20>)
+2026-06-29 09:28:09,830 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7fe1594cbe20>) completed
+2026-06-29 09:28:09,830 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7fe1594cbe20>)
+2026-06-29 09:28:09,830 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7fe1594cbe20>) completed
+2026-06-29 09:28:09,830 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7fe1596b2c40>, 'SELECT 1', ())
+2026-06-29 09:28:09,830 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7fe1596b2c40>, 'SELECT 1', ()) completed
+2026-06-29 09:28:09,830 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7fe1596b2c40>)
+2026-06-29 09:28:09,831 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7fe1596b2c40>) completed
+2026-06-29 09:28:09,831 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7fe1596b2c40>)
+2026-06-29 09:28:09,831 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7fe1596b2c40>) completed
+2026-06-29 09:28:09,831 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7fe1594cbe20>)
+2026-06-29 09:28:09,831 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7fe1594cbe20>) completed
+2026-06-29 09:28:09,832 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7fe1594cbe20>)
+2026-06-29 09:28:09,832 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7fe1594cbe20>) completed
+2026-06-29 09:28:09,833 | INFO | /home/albert/Рабочий стол/PythonProject32/src/logger.py | Успешный запуск приложения
+2026-06-29 09:28:09,836 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7fe1594cbe20>)
+2026-06-29 09:28:09,836 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7fe1594cbe20>) completed
+2026-06-29 09:28:09,836 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7fe1595291c0>, 'INSERT INTO analysis (count_people_of_day, actual_date) VALUES (?, ?) RETURNING id, count_people_of_day, actual_date, analysis_data', (1, '2026-06-29 09:28:09.836565'))
+2026-06-29 09:28:09,836 | DEBUG | aiosqlite | returning exception no such table: analysis
+2026-06-29 09:28:09,837 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7fe1594cbe20>)
+2026-06-29 09:28:09,837 | ERROR | asyncio | Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<update_analysis_data() done, defined at /home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py:10> exception=OperationalError('(sqlite3.OperationalError) no such table: analysis')>
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: no such table: analysis
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py", line 20, in update_analysis_data
+    await uow.analysis.add_data(count_people_of_day=max_people_in_day)
+  File "/home/albert/Рабочий стол/PythonProject32/src/repositories/base.py", line 21, in add_data
+    res = await self.session.execute(stmt)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/ext/asyncio/session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2351, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2249, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1306, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/sql/elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: analysis
+[SQL: INSERT INTO analysis (count_people_of_day, actual_date) VALUES (?, ?) RETURNING id, count_people_of_day, actual_date, analysis_data]
+[parameters: (1, '2026-06-29 09:28:09.836565')]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-06-29 09:28:09,838 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7fe1594cbe20>) completed
+2026-06-29 09:28:09,844 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7fe1594cbe20>)
+2026-06-29 09:28:09,844 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7fe1594cbe20>) completed
+2026-06-29 10:10:07,535 | DEBUG | asyncio | Using selector: EpollSelector
+2026-06-29 10:10:07,544 | ERROR | /home/albert/Рабочий стол/PythonProject32/src/logger.py | Ошибка подключение к базе данных.
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/src/health/health.py", line 13, in health_check_db
+    await uow.users.ping()
+  File "/home/albert/Рабочий стол/PythonProject32/src/repositories/base.py", line 17, in ping
+    await self.session.execute(text("SELECT 1"))
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/ext/asyncio/session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2351, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2239, in _execute_internal
+    conn = self._connection_for_bind(bind)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2108, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in _connection_for_bind
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 1187, in _connection_for_bind
+    conn = bind.connect()
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 3293, in connect
+    return self._connection_cls(self)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 143, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 3317, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/pool/base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/pool/base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/pool/base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/pool/impl.py", line 175, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/pool/base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/pool/base.py", line 674, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/pool/base.py", line 900, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/pool/base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py", line 955, in connect
+    await_only(creator_fn(*arg, **kw)),
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/asyncpg/connection.py", line 2443, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<22 lines>...
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/asyncpg/connect_utils.py", line 1249, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+    ...<2 lines>...
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/asyncpg/connect_utils.py", line 1218, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/asyncpg/connect_utils.py", line 1054, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/asyncpg/connect_utils.py", line 1099, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/asyncpg/connect_utils.py", line 969, in _create_ssl_connection
+    tr, pr = await loop.create_connection(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        host, port)
+        ^^^^^^^^^^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 1168, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 1143, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+        exceptions, addrinfo, laddr_infos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 1042, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "/usr/lib/python3.14/asyncio/selector_events.py", line 645, in sock_connect
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.14/asyncio/selector_events.py", line 685, in _sock_connect_cb
+    raise OSError(err, f'Connect call failed {address}')
+ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 5432)
+2026-06-29 10:10:08,064 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x76b951283770>
+2026-06-29 10:10:08,064 | ERROR | asyncio | Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x76b95141d0d0>, 9102.975821571)])']
+connector: <aiohttp.connector.TCPConnector object at 0x76b951282900>
+2026-06-29 10:10:44,550 | DEBUG | asyncio | Using selector: EpollSelector
+2026-06-29 10:10:44,557 | DEBUG | aiosqlite | executing <function connect.<locals>.connector at 0x79a2bac62e50>
+2026-06-29 10:10:44,558 | DEBUG | aiosqlite | operation <function connect.<locals>.connector at 0x79a2bac62e50> completed
+2026-06-29 10:10:44,558 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x79a2bac88040>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x79a2bc7db480>, deterministic=True)
+2026-06-29 10:10:44,558 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x79a2bac88040>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x79a2bc7db480>, deterministic=True) completed
+2026-06-29 10:10:44,558 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x79a2bac88040>, 'floor', 1, <built-in function floor>, deterministic=True)
+2026-06-29 10:10:44,558 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x79a2bac88040>, 'floor', 1, <built-in function floor>, deterministic=True) completed
+2026-06-29 10:10:44,558 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x79a2bac88040>)
+2026-06-29 10:10:44,558 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x79a2bac88040>) completed
+2026-06-29 10:10:44,559 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x79a2bac431c0>, 'PRAGMA read_uncommitted', [])
+2026-06-29 10:10:44,559 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x79a2bac431c0>, 'PRAGMA read_uncommitted', []) completed
+2026-06-29 10:10:44,559 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x79a2bac431c0>)
+2026-06-29 10:10:44,559 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x79a2bac431c0>) completed
+2026-06-29 10:10:44,559 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x79a2bac431c0>)
+2026-06-29 10:10:44,559 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x79a2bac431c0>) completed
+2026-06-29 10:10:44,559 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x79a2bac88040>)
+2026-06-29 10:10:44,559 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x79a2bac88040>) completed
+2026-06-29 10:10:44,560 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x79a2bac88040>)
+2026-06-29 10:10:44,560 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x79a2bac88040>) completed
+2026-06-29 10:10:44,560 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x79a2bac431c0>, 'SELECT 1', ())
+2026-06-29 10:10:44,560 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x79a2bac431c0>, 'SELECT 1', ()) completed
+2026-06-29 10:10:44,560 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x79a2bac431c0>)
+2026-06-29 10:10:44,560 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x79a2bac431c0>) completed
+2026-06-29 10:10:44,560 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x79a2bac431c0>)
+2026-06-29 10:10:44,560 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x79a2bac431c0>) completed
+2026-06-29 10:10:44,560 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x79a2bac88040>)
+2026-06-29 10:10:44,560 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x79a2bac88040>) completed
+2026-06-29 10:10:44,561 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x79a2bac88040>)
+2026-06-29 10:10:44,561 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x79a2bac88040>) completed
+2026-06-29 10:10:44,562 | INFO | /home/albert/Рабочий стол/PythonProject32/src/logger.py | Успешный запуск приложения
+2026-06-29 10:10:44,565 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x79a2bac88040>)
+2026-06-29 10:10:44,565 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x79a2bac88040>) completed
+2026-06-29 10:10:44,565 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x79a2baca5740>, 'INSERT INTO analysis (count_people_of_day, actual_date) VALUES (?, ?) RETURNING id, count_people_of_day, actual_date, analysis_data', (1, '2026-06-29 10:10:44.565426'))
+2026-06-29 10:10:44,565 | DEBUG | aiosqlite | returning exception no such table: analysis
+2026-06-29 10:10:44,566 | ERROR | asyncio | Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<update_analysis_data() done, defined at /home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py:10> exception=OperationalError('(sqlite3.OperationalError) no such table: analysis')>
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: no such table: analysis
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py", line 20, in update_analysis_data
+    await uow.analysis.add_data(count_people_of_day=max_people_in_day)
+  File "/home/albert/Рабочий стол/PythonProject32/src/repositories/base.py", line 21, in add_data
+    res = await self.session.execute(stmt)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/ext/asyncio/session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2351, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2249, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1306, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/sql/elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: analysis
+[SQL: INSERT INTO analysis (count_people_of_day, actual_date) VALUES (?, ?) RETURNING id, count_people_of_day, actual_date, analysis_data]
+[parameters: (1, '2026-06-29 10:10:44.565426')]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-06-29 10:10:44,567 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x79a2bac88040>)
+2026-06-29 10:10:44,571 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x79a2bac88040>) completed
+2026-06-29 10:10:44,571 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x79a2bac88040>)
+2026-06-29 10:10:44,571 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x79a2bac88040>) completed
+2026-06-29 10:11:10,199 | DEBUG | asyncio | Using selector: EpollSelector
+2026-06-29 10:11:10,206 | DEBUG | aiosqlite | executing <function connect.<locals>.connector at 0x7029ed25ae50>
+2026-06-29 10:11:10,206 | DEBUG | aiosqlite | operation <function connect.<locals>.connector at 0x7029ed25ae50> completed
+2026-06-29 10:11:10,206 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7029ed280040>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x7029eedd33d0>, deterministic=True)
+2026-06-29 10:11:10,207 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7029ed280040>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x7029eedd33d0>, deterministic=True) completed
+2026-06-29 10:11:10,207 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7029ed280040>, 'floor', 1, <built-in function floor>, deterministic=True)
+2026-06-29 10:11:10,207 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7029ed280040>, 'floor', 1, <built-in function floor>, deterministic=True) completed
+2026-06-29 10:11:10,207 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7029ed280040>)
+2026-06-29 10:11:10,207 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7029ed280040>) completed
+2026-06-29 10:11:10,207 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7029ed23b1c0>, 'PRAGMA read_uncommitted', [])
+2026-06-29 10:11:10,207 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7029ed23b1c0>, 'PRAGMA read_uncommitted', []) completed
+2026-06-29 10:11:10,207 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7029ed23b1c0>)
+2026-06-29 10:11:10,207 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7029ed23b1c0>) completed
+2026-06-29 10:11:10,207 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7029ed23b1c0>)
+2026-06-29 10:11:10,207 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7029ed23b1c0>) completed
+2026-06-29 10:11:10,207 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7029ed280040>)
+2026-06-29 10:11:10,208 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7029ed280040>) completed
+2026-06-29 10:11:10,208 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7029ed280040>)
+2026-06-29 10:11:10,208 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7029ed280040>) completed
+2026-06-29 10:11:10,208 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7029ed23b3c0>, 'SELECT 1', ())
+2026-06-29 10:11:10,208 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7029ed23b3c0>, 'SELECT 1', ()) completed
+2026-06-29 10:11:10,208 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7029ed23b3c0>)
+2026-06-29 10:11:10,208 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7029ed23b3c0>) completed
+2026-06-29 10:11:10,208 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7029ed23b3c0>)
+2026-06-29 10:11:10,209 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7029ed23b3c0>) completed
+2026-06-29 10:11:10,209 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7029ed280040>)
+2026-06-29 10:11:10,209 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7029ed280040>) completed
+2026-06-29 10:11:10,209 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7029ed280040>)
+2026-06-29 10:11:10,209 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7029ed280040>) completed
+2026-06-29 10:11:10,210 | INFO | /home/albert/Рабочий стол/PythonProject32/src/logger.py | Успешный запуск приложения
+2026-06-29 10:11:10,214 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7029ed280040>)
+2026-06-29 10:11:10,214 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7029ed280040>) completed
+2026-06-29 10:11:10,214 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7029ed2a1740>, 'INSERT INTO analysis (count_people_of_day, actual_date) VALUES (?, ?) RETURNING id, count_people_of_day, actual_date, analysis_data', (1, '2026-06-29 10:11:10.214217'))
+2026-06-29 10:11:10,214 | DEBUG | aiosqlite | returning exception no such table: analysis
+2026-06-29 10:11:10,215 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7029ed280040>)
+2026-06-29 10:11:10,215 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7029ed280040>) completed
+2026-06-29 10:11:10,215 | ERROR | asyncio | Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<update_analysis_data() done, defined at /home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py:10> exception=OperationalError('(sqlite3.OperationalError) no such table: analysis')>
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: no such table: analysis
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py", line 20, in update_analysis_data
+    await uow.analysis.add_data(count_people_of_day=max_people_in_day)
+  File "/home/albert/Рабочий стол/PythonProject32/src/repositories/base.py", line 21, in add_data
+    res = await self.session.execute(stmt)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/ext/asyncio/session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2351, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2249, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1306, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/sql/elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: analysis
+[SQL: INSERT INTO analysis (count_people_of_day, actual_date) VALUES (?, ?) RETURNING id, count_people_of_day, actual_date, analysis_data]
+[parameters: (1, '2026-06-29 10:11:10.214217')]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-06-29 10:11:10,221 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7029ed280040>)
+2026-06-29 10:11:10,221 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7029ed280040>) completed
+2026-06-29 10:11:32,805 | DEBUG | asyncio | Using selector: EpollSelector
+2026-06-29 10:11:32,812 | DEBUG | aiosqlite | executing <function connect.<locals>.connector at 0x7975e853ee50>
+2026-06-29 10:11:32,812 | DEBUG | aiosqlite | operation <function connect.<locals>.connector at 0x7975e853ee50> completed
+2026-06-29 10:11:32,813 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7975e8533e20>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x7975ea0bb480>, deterministic=True)
+2026-06-29 10:11:32,813 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7975e8533e20>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x7975ea0bb480>, deterministic=True) completed
+2026-06-29 10:11:32,813 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7975e8533e20>, 'floor', 1, <built-in function floor>, deterministic=True)
+2026-06-29 10:11:32,813 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7975e8533e20>, 'floor', 1, <built-in function floor>, deterministic=True) completed
+2026-06-29 10:11:32,813 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7975e8533e20>)
+2026-06-29 10:11:32,813 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7975e8533e20>) completed
+2026-06-29 10:11:32,814 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7975e8726340>, 'PRAGMA read_uncommitted', [])
+2026-06-29 10:11:32,814 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7975e8726340>, 'PRAGMA read_uncommitted', []) completed
+2026-06-29 10:11:32,814 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7975e8726340>)
+2026-06-29 10:11:32,814 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7975e8726340>) completed
+2026-06-29 10:11:32,814 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7975e8726340>)
+2026-06-29 10:11:32,814 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7975e8726340>) completed
+2026-06-29 10:11:32,814 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7975e8533e20>)
+2026-06-29 10:11:32,814 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7975e8533e20>) completed
+2026-06-29 10:11:32,815 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7975e8533e20>)
+2026-06-29 10:11:32,815 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7975e8533e20>) completed
+2026-06-29 10:11:32,815 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7975e8726540>, 'SELECT 1', ())
+2026-06-29 10:11:32,815 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7975e8726540>, 'SELECT 1', ()) completed
+2026-06-29 10:11:32,815 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7975e8726540>)
+2026-06-29 10:11:32,815 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7975e8726540>) completed
+2026-06-29 10:11:32,815 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7975e8726540>)
+2026-06-29 10:11:32,815 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7975e8726540>) completed
+2026-06-29 10:11:32,816 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7975e8533e20>)
+2026-06-29 10:11:32,816 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7975e8533e20>) completed
+2026-06-29 10:11:32,816 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7975e8533e20>)
+2026-06-29 10:11:32,816 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7975e8533e20>) completed
+2026-06-29 10:11:32,817 | INFO | /home/albert/Рабочий стол/PythonProject32/src/logger.py | Успешный запуск приложения
+2026-06-29 10:11:32,820 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7975e8533e20>)
+2026-06-29 10:11:32,821 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7975e8533e20>) completed
+2026-06-29 10:11:32,821 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7975e85888c0>, 'INSERT INTO analysis (count_people_of_day, actual_date) VALUES (?, ?) RETURNING id, count_people_of_day, actual_date, analysis_data', (1, '2026-06-29 10:11:32.820892'))
+2026-06-29 10:11:32,821 | DEBUG | aiosqlite | returning exception no such table: analysis
+2026-06-29 10:11:32,821 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7975e8533e20>)
+2026-06-29 10:11:32,821 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7975e8533e20>) completed
+2026-06-29 10:11:32,822 | ERROR | asyncio | Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<update_analysis_data() done, defined at /home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py:10> exception=OperationalError('(sqlite3.OperationalError) no such table: analysis')>
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: no such table: analysis
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py", line 20, in update_analysis_data
+    await uow.analysis.add_data(count_people_of_day=max_people_in_day)
+  File "/home/albert/Рабочий стол/PythonProject32/src/repositories/base.py", line 21, in add_data
+    res = await self.session.execute(stmt)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/ext/asyncio/session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2351, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2249, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1306, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/sql/elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: analysis
+[SQL: INSERT INTO analysis (count_people_of_day, actual_date) VALUES (?, ?) RETURNING id, count_people_of_day, actual_date, analysis_data]
+[parameters: (1, '2026-06-29 10:11:32.820892')]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-06-29 10:11:32,828 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7975e8533e20>)
+2026-06-29 10:11:32,828 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7975e8533e20>) completed
+2026-06-29 10:12:01,960 | DEBUG | asyncio | Using selector: EpollSelector
+2026-06-29 10:12:01,967 | DEBUG | aiosqlite | executing <function connect.<locals>.connector at 0x70b79b536e50>
+2026-06-29 10:12:01,968 | DEBUG | aiosqlite | operation <function connect.<locals>.connector at 0x70b79b536e50> completed
+2026-06-29 10:12:01,968 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x70b79b55c040>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x70b79d0b3480>, deterministic=True)
+2026-06-29 10:12:01,968 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x70b79b55c040>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x70b79d0b3480>, deterministic=True) completed
+2026-06-29 10:12:01,968 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x70b79b55c040>, 'floor', 1, <built-in function floor>, deterministic=True)
+2026-06-29 10:12:01,968 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x70b79b55c040>, 'floor', 1, <built-in function floor>, deterministic=True) completed
+2026-06-29 10:12:01,968 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x70b79b55c040>)
+2026-06-29 10:12:01,968 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x70b79b55c040>) completed
+2026-06-29 10:12:01,968 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x70b79b70b1c0>, 'PRAGMA read_uncommitted', [])
+2026-06-29 10:12:01,968 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x70b79b70b1c0>, 'PRAGMA read_uncommitted', []) completed
+2026-06-29 10:12:01,969 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x70b79b70b1c0>)
+2026-06-29 10:12:01,969 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x70b79b70b1c0>) completed
+2026-06-29 10:12:01,969 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x70b79b70b1c0>)
+2026-06-29 10:12:01,969 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x70b79b70b1c0>) completed
+2026-06-29 10:12:01,969 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x70b79b55c040>)
+2026-06-29 10:12:01,969 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x70b79b55c040>) completed
+2026-06-29 10:12:01,969 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x70b79b55c040>)
+2026-06-29 10:12:01,969 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x70b79b55c040>) completed
+2026-06-29 10:12:01,969 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x70b79b70b3c0>, 'SELECT 1', ())
+2026-06-29 10:12:01,969 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x70b79b70b3c0>, 'SELECT 1', ()) completed
+2026-06-29 10:12:01,969 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x70b79b70b3c0>)
+2026-06-29 10:12:01,969 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x70b79b70b3c0>) completed
+2026-06-29 10:12:01,969 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x70b79b70b3c0>)
+2026-06-29 10:12:01,969 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x70b79b70b3c0>) completed
+2026-06-29 10:12:01,970 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x70b79b55c040>)
+2026-06-29 10:12:01,970 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x70b79b55c040>) completed
+2026-06-29 10:12:01,970 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x70b79b55c040>)
+2026-06-29 10:12:01,970 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x70b79b55c040>) completed
+2026-06-29 10:12:01,970 | INFO | /home/albert/Рабочий стол/PythonProject32/src/logger.py | Успешный запуск приложения
+2026-06-29 10:12:01,973 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x70b79b55c040>)
+2026-06-29 10:12:01,973 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x70b79b55c040>) completed
+2026-06-29 10:12:01,973 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x70b79b579740>, 'INSERT INTO analysis (count_people_of_day, actual_date) VALUES (?, ?) RETURNING id, count_people_of_day, actual_date, analysis_data', (1, '2026-06-29 10:12:01.973401'))
+2026-06-29 10:12:01,973 | DEBUG | aiosqlite | returning exception no such table: analysis
+2026-06-29 10:12:01,974 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x70b79b55c040>)
+2026-06-29 10:12:01,974 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x70b79b55c040>) completed
+2026-06-29 10:12:01,974 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x70b79b55c040>)
+2026-06-29 10:12:01,974 | ERROR | asyncio | Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<update_analysis_data() done, defined at /home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py:10> exception=OperationalError('(sqlite3.OperationalError) no such table: analysis')>
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: no such table: analysis
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py", line 20, in update_analysis_data
+    await uow.analysis.add_data(count_people_of_day=max_people_in_day)
+  File "/home/albert/Рабочий стол/PythonProject32/src/repositories/base.py", line 21, in add_data
+    res = await self.session.execute(stmt)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/ext/asyncio/session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2351, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2249, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1306, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/sql/elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: analysis
+[SQL: INSERT INTO analysis (count_people_of_day, actual_date) VALUES (?, ?) RETURNING id, count_people_of_day, actual_date, analysis_data]
+[parameters: (1, '2026-06-29 10:12:01.973401')]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-06-29 10:12:01,974 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x70b79b55c040>) completed
+2026-06-29 10:13:44,671 | DEBUG | asyncio | Using selector: EpollSelector
+2026-06-29 10:13:44,678 | DEBUG | aiosqlite | executing <function connect.<locals>.connector at 0x731d15d62e50>
+2026-06-29 10:13:44,679 | DEBUG | aiosqlite | operation <function connect.<locals>.connector at 0x731d15d62e50> completed
+2026-06-29 10:13:44,679 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x731d15d88040>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x731d178db3d0>, deterministic=True)
+2026-06-29 10:13:44,679 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x731d15d88040>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x731d178db3d0>, deterministic=True) completed
+2026-06-29 10:13:44,679 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x731d15d88040>, 'floor', 1, <built-in function floor>, deterministic=True)
+2026-06-29 10:13:44,679 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x731d15d88040>, 'floor', 1, <built-in function floor>, deterministic=True) completed
+2026-06-29 10:13:44,679 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x731d15d88040>)
+2026-06-29 10:13:44,679 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x731d15d88040>) completed
+2026-06-29 10:13:44,679 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x731d15d3f1c0>, 'PRAGMA read_uncommitted', [])
+2026-06-29 10:13:44,679 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x731d15d3f1c0>, 'PRAGMA read_uncommitted', []) completed
+2026-06-29 10:13:44,679 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x731d15d3f1c0>)
+2026-06-29 10:13:44,679 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x731d15d3f1c0>) completed
+2026-06-29 10:13:44,679 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x731d15d3f1c0>)
+2026-06-29 10:13:44,679 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x731d15d3f1c0>) completed
+2026-06-29 10:13:44,680 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x731d15d88040>)
+2026-06-29 10:13:44,680 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x731d15d88040>) completed
+2026-06-29 10:13:44,680 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x731d15d88040>)
+2026-06-29 10:13:44,680 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x731d15d88040>) completed
+2026-06-29 10:13:44,680 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x731d15d3f3c0>, 'SELECT 1', ())
+2026-06-29 10:13:44,680 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x731d15d3f3c0>, 'SELECT 1', ()) completed
+2026-06-29 10:13:44,680 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x731d15d3f3c0>)
+2026-06-29 10:13:44,680 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x731d15d3f3c0>) completed
+2026-06-29 10:13:44,680 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x731d15d3f3c0>)
+2026-06-29 10:13:44,680 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x731d15d3f3c0>) completed
+2026-06-29 10:13:44,681 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x731d15d88040>)
+2026-06-29 10:13:44,681 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x731d15d88040>) completed
+2026-06-29 10:13:44,681 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x731d15d88040>)
+2026-06-29 10:13:44,681 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x731d15d88040>) completed
+2026-06-29 10:13:44,681 | INFO | /home/albert/Рабочий стол/PythonProject32/src/logger.py | Успешный запуск приложения
+2026-06-29 10:13:44,684 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x731d15d88040>)
+2026-06-29 10:13:44,684 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x731d15d88040>) completed
+2026-06-29 10:13:44,684 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x731d15da9740>, 'INSERT INTO analysis (count_people_of_day, actual_date) VALUES (?, ?) RETURNING id, count_people_of_day, actual_date, analysis_data', (1, '2026-06-29 10:13:44.684714'))
+2026-06-29 10:13:44,685 | DEBUG | aiosqlite | returning exception no such table: analysis
+2026-06-29 10:13:44,685 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x731d15d88040>)
+2026-06-29 10:13:44,685 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x731d15d88040>) completed
+2026-06-29 10:13:44,685 | ERROR | asyncio | Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<update_analysis_data() done, defined at /home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py:10> exception=OperationalError('(sqlite3.OperationalError) no such table: analysis')>
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: no such table: analysis
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py", line 20, in update_analysis_data
+    await uow.analysis.add_data(count_people_of_day=max_people_in_day)
+  File "/home/albert/Рабочий стол/PythonProject32/src/repositories/base.py", line 21, in add_data
+    res = await self.session.execute(stmt)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/ext/asyncio/session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2351, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2249, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1306, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/sql/elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: analysis
+[SQL: INSERT INTO analysis (count_people_of_day, actual_date) VALUES (?, ?) RETURNING id, count_people_of_day, actual_date, analysis_data]
+[parameters: (1, '2026-06-29 10:13:44.684714')]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-06-29 10:13:44,692 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x731d15d88040>)
+2026-06-29 10:13:44,692 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x731d15d88040>) completed
+2026-06-29 10:14:08,162 | DEBUG | asyncio | Using selector: EpollSelector
+2026-06-29 10:14:08,170 | DEBUG | aiosqlite | executing <function connect.<locals>.connector at 0x74a38b732e50>
+2026-06-29 10:14:08,170 | DEBUG | aiosqlite | operation <function connect.<locals>.connector at 0x74a38b732e50> completed
+2026-06-29 10:14:08,170 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x74a38b758040>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x74a38d2ab480>, deterministic=True)
+2026-06-29 10:14:08,170 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x74a38b758040>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x74a38d2ab480>, deterministic=True) completed
+2026-06-29 10:14:08,171 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x74a38b758040>, 'floor', 1, <built-in function floor>, deterministic=True)
+2026-06-29 10:14:08,171 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x74a38b758040>, 'floor', 1, <built-in function floor>, deterministic=True) completed
+2026-06-29 10:14:08,171 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x74a38b758040>)
+2026-06-29 10:14:08,171 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x74a38b758040>) completed
+2026-06-29 10:14:08,171 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x74a38b9071c0>, 'PRAGMA read_uncommitted', [])
+2026-06-29 10:14:08,171 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x74a38b9071c0>, 'PRAGMA read_uncommitted', []) completed
+2026-06-29 10:14:08,171 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x74a38b9071c0>)
+2026-06-29 10:14:08,171 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x74a38b9071c0>) completed
+2026-06-29 10:14:08,171 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x74a38b9071c0>)
+2026-06-29 10:14:08,171 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x74a38b9071c0>) completed
+2026-06-29 10:14:08,172 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x74a38b758040>)
+2026-06-29 10:14:08,172 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x74a38b758040>) completed
+2026-06-29 10:14:08,172 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x74a38b758040>)
+2026-06-29 10:14:08,172 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x74a38b758040>) completed
+2026-06-29 10:14:08,172 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x74a38b9071c0>, 'SELECT 1', ())
+2026-06-29 10:14:08,172 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x74a38b9071c0>, 'SELECT 1', ()) completed
+2026-06-29 10:14:08,172 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x74a38b9071c0>)
+2026-06-29 10:14:08,173 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x74a38b9071c0>) completed
+2026-06-29 10:14:08,173 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x74a38b9071c0>)
+2026-06-29 10:14:08,173 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x74a38b9071c0>) completed
+2026-06-29 10:14:08,173 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x74a38b758040>)
+2026-06-29 10:14:08,173 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x74a38b758040>) completed
+2026-06-29 10:14:08,173 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x74a38b758040>)
+2026-06-29 10:14:08,173 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x74a38b758040>) completed
+2026-06-29 10:14:08,174 | INFO | /home/albert/Рабочий стол/PythonProject32/src/logger.py | Успешный запуск приложения
+2026-06-29 10:14:08,178 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x74a38b758040>)
+2026-06-29 10:14:08,178 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x74a38b758040>) completed
+2026-06-29 10:14:08,178 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x74a38b771740>, 'INSERT INTO analysis (count_people_of_day, actual_date) VALUES (?, ?) RETURNING id, count_people_of_day, actual_date, analysis_data', (1, '2026-06-29 10:14:08.178029'))
+2026-06-29 10:14:08,178 | DEBUG | aiosqlite | returning exception no such table: analysis
+2026-06-29 10:14:08,178 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x74a38b758040>)
+2026-06-29 10:14:08,179 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x74a38b758040>) completed
+2026-06-29 10:14:08,179 | ERROR | asyncio | Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<update_analysis_data() done, defined at /home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py:10> exception=OperationalError('(sqlite3.OperationalError) no such table: analysis')>
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: no such table: analysis
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py", line 20, in update_analysis_data
+    await uow.analysis.add_data(count_people_of_day=max_people_in_day)
+  File "/home/albert/Рабочий стол/PythonProject32/src/repositories/base.py", line 21, in add_data
+    res = await self.session.execute(stmt)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/ext/asyncio/session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2351, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2249, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1306, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/sql/elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: analysis
+[SQL: INSERT INTO analysis (count_people_of_day, actual_date) VALUES (?, ?) RETURNING id, count_people_of_day, actual_date, analysis_data]
+[parameters: (1, '2026-06-29 10:14:08.178029')]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-06-29 10:14:08,186 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x74a38b758040>)
+2026-06-29 10:14:08,186 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x74a38b758040>) completed
+2026-06-29 10:14:27,451 | DEBUG | asyncio | Using selector: EpollSelector
+2026-06-29 10:14:27,458 | DEBUG | aiosqlite | executing <function connect.<locals>.connector at 0x727b1064ae50>
+2026-06-29 10:14:27,458 | DEBUG | aiosqlite | operation <function connect.<locals>.connector at 0x727b1064ae50> completed
+2026-06-29 10:14:27,459 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x727b10670040>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x727b121c3480>, deterministic=True)
+2026-06-29 10:14:27,459 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x727b10670040>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x727b121c3480>, deterministic=True) completed
+2026-06-29 10:14:27,459 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x727b10670040>, 'floor', 1, <built-in function floor>, deterministic=True)
+2026-06-29 10:14:27,459 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x727b10670040>, 'floor', 1, <built-in function floor>, deterministic=True) completed
+2026-06-29 10:14:27,459 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x727b10670040>)
+2026-06-29 10:14:27,459 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x727b10670040>) completed
+2026-06-29 10:14:27,459 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x727b1081b1c0>, 'PRAGMA read_uncommitted', [])
+2026-06-29 10:14:27,460 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x727b1081b1c0>, 'PRAGMA read_uncommitted', []) completed
+2026-06-29 10:14:27,460 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x727b1081b1c0>)
+2026-06-29 10:14:27,460 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x727b1081b1c0>) completed
+2026-06-29 10:14:27,460 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x727b1081b1c0>)
+2026-06-29 10:14:27,460 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x727b1081b1c0>) completed
+2026-06-29 10:14:27,460 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x727b10670040>)
+2026-06-29 10:14:27,460 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x727b10670040>) completed
+2026-06-29 10:14:27,461 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x727b10670040>)
+2026-06-29 10:14:27,461 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x727b10670040>) completed
+2026-06-29 10:14:27,461 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x727b1081b3c0>, 'SELECT 1', ())
+2026-06-29 10:14:27,461 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x727b1081b3c0>, 'SELECT 1', ()) completed
+2026-06-29 10:14:27,461 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x727b1081b3c0>)
+2026-06-29 10:14:27,461 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x727b1081b3c0>) completed
+2026-06-29 10:14:27,461 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x727b1081b3c0>)
+2026-06-29 10:14:27,461 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x727b1081b3c0>) completed
+2026-06-29 10:14:27,462 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x727b10670040>)
+2026-06-29 10:14:27,462 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x727b10670040>) completed
+2026-06-29 10:14:27,462 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x727b10670040>)
+2026-06-29 10:14:27,462 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x727b10670040>) completed
+2026-06-29 10:14:27,463 | INFO | /home/albert/Рабочий стол/PythonProject32/src/logger.py | Успешный запуск приложения
+2026-06-29 10:14:27,466 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x727b10670040>)
+2026-06-29 10:14:27,466 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x727b10670040>) completed
+2026-06-29 10:14:27,467 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x727b10691740>, 'INSERT INTO analysis (count_people_of_day, actual_date) VALUES (?, ?) RETURNING id, count_people_of_day, actual_date, analysis_data', (1, '2026-06-29 10:14:27.466808'))
+2026-06-29 10:14:27,467 | DEBUG | aiosqlite | returning exception no such table: analysis
+2026-06-29 10:14:27,467 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x727b10670040>)
+2026-06-29 10:14:27,467 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x727b10670040>) completed
+2026-06-29 10:14:27,468 | ERROR | asyncio | Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<update_analysis_data() done, defined at /home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py:10> exception=OperationalError('(sqlite3.OperationalError) no such table: analysis')>
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: no such table: analysis
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py", line 20, in update_analysis_data
+    await uow.analysis.add_data(count_people_of_day=max_people_in_day)
+  File "/home/albert/Рабочий стол/PythonProject32/src/repositories/base.py", line 21, in add_data
+    res = await self.session.execute(stmt)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/ext/asyncio/session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2351, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2249, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1306, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/sql/elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: analysis
+[SQL: INSERT INTO analysis (count_people_of_day, actual_date) VALUES (?, ?) RETURNING id, count_people_of_day, actual_date, analysis_data]
+[parameters: (1, '2026-06-29 10:14:27.466808')]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-06-29 10:14:27,469 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x727b10670040>)
+2026-06-29 10:14:27,474 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x727b10670040>) completed
+2026-06-29 10:14:50,191 | DEBUG | asyncio | Using selector: EpollSelector
+2026-06-29 10:14:50,199 | DEBUG | aiosqlite | executing <function connect.<locals>.connector at 0x71c82650ee50>
+2026-06-29 10:14:50,199 | DEBUG | aiosqlite | operation <function connect.<locals>.connector at 0x71c82650ee50> completed
+2026-06-29 10:14:50,199 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x71c826534040>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x71c8280d3480>, deterministic=True)
+2026-06-29 10:14:50,199 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x71c826534040>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x71c8280d3480>, deterministic=True) completed
+2026-06-29 10:14:50,200 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x71c826534040>, 'floor', 1, <built-in function floor>, deterministic=True)
+2026-06-29 10:14:50,200 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x71c826534040>, 'floor', 1, <built-in function floor>, deterministic=True) completed
+2026-06-29 10:14:50,200 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x71c826534040>)
+2026-06-29 10:14:50,200 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x71c826534040>) completed
+2026-06-29 10:14:50,200 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x71c8264eb340>, 'PRAGMA read_uncommitted', [])
+2026-06-29 10:14:50,200 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x71c8264eb340>, 'PRAGMA read_uncommitted', []) completed
+2026-06-29 10:14:50,200 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x71c8264eb340>)
+2026-06-29 10:14:50,200 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x71c8264eb340>) completed
+2026-06-29 10:14:50,200 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x71c8264eb340>)
+2026-06-29 10:14:50,200 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x71c8264eb340>) completed
+2026-06-29 10:14:50,201 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x71c826534040>)
+2026-06-29 10:14:50,201 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x71c826534040>) completed
+2026-06-29 10:14:50,201 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x71c826534040>)
+2026-06-29 10:14:50,201 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x71c826534040>) completed
+2026-06-29 10:14:50,201 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x71c8264eb540>, 'SELECT 1', ())
+2026-06-29 10:14:50,201 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x71c8264eb540>, 'SELECT 1', ()) completed
+2026-06-29 10:14:50,201 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x71c8264eb540>)
+2026-06-29 10:14:50,202 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x71c8264eb540>) completed
+2026-06-29 10:14:50,202 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x71c8264eb540>)
+2026-06-29 10:14:50,202 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x71c8264eb540>) completed
+2026-06-29 10:14:50,202 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x71c826534040>)
+2026-06-29 10:14:50,202 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x71c826534040>) completed
+2026-06-29 10:14:50,202 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x71c826534040>)
+2026-06-29 10:14:50,202 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x71c826534040>) completed
+2026-06-29 10:14:50,203 | INFO | /home/albert/Рабочий стол/PythonProject32/src/logger.py | Успешный запуск приложения
+2026-06-29 10:14:50,206 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x71c826534040>)
+2026-06-29 10:14:50,206 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x71c826534040>) completed
+2026-06-29 10:14:50,206 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x71c8265518c0>, 'INSERT INTO analysis (count_people_of_day, actual_date) VALUES (?, ?) RETURNING id, count_people_of_day, actual_date, analysis_data', (1, '2026-06-29 10:14:50.206652'))
+2026-06-29 10:14:50,207 | DEBUG | aiosqlite | returning exception no such table: analysis
+2026-06-29 10:14:50,207 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x71c826534040>)
+2026-06-29 10:14:50,207 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x71c826534040>) completed
+2026-06-29 10:14:50,208 | ERROR | asyncio | Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<update_analysis_data() done, defined at /home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py:10> exception=OperationalError('(sqlite3.OperationalError) no such table: analysis')>
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: no such table: analysis
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py", line 20, in update_analysis_data
+    await uow.analysis.add_data(count_people_of_day=max_people_in_day)
+  File "/home/albert/Рабочий стол/PythonProject32/src/repositories/base.py", line 21, in add_data
+    res = await self.session.execute(stmt)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/ext/asyncio/session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2351, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2249, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1306, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/sql/elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: analysis
+[SQL: INSERT INTO analysis (count_people_of_day, actual_date) VALUES (?, ?) RETURNING id, count_people_of_day, actual_date, analysis_data]
+[parameters: (1, '2026-06-29 10:14:50.206652')]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-06-29 10:14:50,212 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x71c826534040>)
+2026-06-29 10:14:50,212 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x71c826534040>) completed

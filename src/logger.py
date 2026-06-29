@@ -4,7 +4,6 @@ import traceback
 from datetime import UTC, datetime
 from pathlib import Path
 
-
 path = Path(__file__).parent.parent / "storage/app.log"
 print(path)
 

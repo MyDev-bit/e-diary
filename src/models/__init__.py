@@ -1,3 +1,5 @@
+#ruff:noqa:F401
+
 from src.models.ads import Ad
 from src.models.analysis import Analysis
 from src.models.classes import Class

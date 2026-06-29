@@ -4,13 +4,12 @@ from sqlalchemy.orm import DeclarativeBase
 
 from src.config import settings
 
-engine = create_async_engine(settings.DB_URL)
+engine = create_async_engine(str(settings.DB.url))
 
-if settings.DB_TYPE == "sqlite":
-    engine = create_async_engine(settings.SQLITE_DB_URL)
+
 
 async_session_maker = async_sessionmaker(engine, expire_on_commit=True)
-engine_null_pool = create_async_engine(settings.DB_URL, poolclass=NullPool)
+engine_null_pool = create_async_engine(str(settings.DB.url), poolclass=NullPool)
 async_session_maker_null_pool = async_sessionmaker(bind=engine_null_pool)
 
 class Base(DeclarativeBase):

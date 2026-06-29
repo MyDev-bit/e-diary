@@ -16,6 +16,6 @@ class Class(Base):
     head_teacher: Mapped[str]
 
     __table_args__ = (
-        CheckConstraint(class_letter.in_(consts.letters), name="check_letter"),
-        CheckConstraint(class_level.in_(consts.levels), name="check_levels"),
+        CheckConstraint(class_letter.in_(consts.SQL_FORMAT_LETTERS), name="check_letter"),
+        CheckConstraint(class_level.in_(consts.SQL_FORMAT_LEVEL), name="check_levels"),
     )

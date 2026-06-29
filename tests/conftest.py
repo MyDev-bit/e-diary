@@ -1,10 +1,10 @@
 from pytest import fixture
 
+from src.api.dependens import get_unit_of_work
 from src.config import settings
 from src.databace import async_session_maker_null_pool
 from src.main import app
 from src.uow import UnitOfWork
-from src.api.dependens import get_unit_of_work
 
 
 async def test_check_mode():
