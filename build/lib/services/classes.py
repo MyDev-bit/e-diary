@@ -23,7 +23,7 @@ class ClassesService(BaseService):
     @utils.none_exc_handler()
     async def update_class(self, data: BaseModel, exclude_unset: bool = False, **filters):
         updated_class_entity = await self.uow.classes.update_data(
-            data=data, exclude_unset=exclude_unset, **filters
+            data=data, exclude_unset=exclude_unset, **filters,
         )
         await self.uow.commit()
         return updated_class_entity
@@ -43,11 +43,11 @@ class ClassesService(BaseService):
 
     @utils.none_exc_handler()
     async def get_all_with_filter_status(
-        self, class_id: str, need_status: list[str], user_class_id: str | None = None
+        self, class_id: str, need_status: list[str], user_class_id: str | None = None,
     ):
         if user_class_id is not None and user_class_id != class_id:
             raise NotPermissions
         all_students_in_class = await self.uow.classes.get_all_with_status_filter(
-            class_id=class_id, need_status=need_status
+            class_id=class_id, need_status=need_status,
         )
         return all_students_in_class

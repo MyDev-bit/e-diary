@@ -1822,3 +1822,9 @@ guard_core.exceptions.GuardRedisError: Redis operation failed
 [guard_core] 2026-06-29 09:08:30,939 - INFO - Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
 [guard_core.handlers.redis] 2026-06-29 09:08:30,941 - INFO - Redis connection established
 [guard_core.handlers.ratelimit] 2026-06-29 09:08:30,941 - INFO - Rate limiting Lua script loaded successfully
+[guard_core] 2026-06-29 15:51:36,749 - INFO - Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+[guard_core.handlers.redis] 2026-06-29 15:51:36,751 - INFO - Redis connection established
+[guard_core.handlers.ratelimit] 2026-06-29 15:51:36,752 - INFO - Rate limiting Lua script loaded successfully
+[guard_core] 2026-06-29 19:12:00,575 - INFO - Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+[guard_core.handlers.redis] 2026-06-29 19:12:00,578 - INFO - Redis connection established
+[guard_core.handlers.ratelimit] 2026-06-29 19:12:00,578 - INFO - Rate limiting Lua script loaded successfully

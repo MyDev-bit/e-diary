@@ -5,7 +5,7 @@ class Constants:
     roles = Literal["teacher", "no_register", "admin", "children", "admin_of_school", "parent"]
 
     levels = Literal["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
-    letters = Literal["A", "B", "C", "D", "F", "G", "V", "Z", "D", "W", "M"]
+    letters = Literal["A", "B", "C", "D", "F", "G", "V", "Z", "W", "M"]
     admin_roles_for_actions = ["admin", "admin_of_school"]
     rate_limit = 10
     pr_name = "e_diary"

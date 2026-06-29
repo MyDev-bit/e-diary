@@ -1,6 +1,7 @@
 from sqladmin.authentication import AuthenticationBackend
 from starlette.requests import Request
 
+from src.config import settings
 from src.databace import async_session_maker
 from src.dto.users import UserLoginDTO
 from src.exceptions import InvalidCred
@@ -11,6 +12,7 @@ from src.uow import UnitOfWork
 
 class AdminAuth(AuthenticationBackend):
     async def login(self, request: Request) -> bool:
+
         form = await request.form()
         username, password = form["username"], form["password"]
         async with UnitOfWork(session_factory=async_session_maker) as uow:

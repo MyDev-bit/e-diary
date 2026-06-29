@@ -21,7 +21,7 @@ async def update_analysis_data():
                         await uow.commit()
 
                     await bot_adapter.send_some_document(
-                        "src/analysis.jsonl", caption="Данные о пользователях за день"
+                        "src/analysis.jsonl", caption="Данные о пользователях за день",
                     )
                     async with aiofiles.open("analysis.jsonl", "w") as fl:
                         pass

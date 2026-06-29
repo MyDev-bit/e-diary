@@ -12,7 +12,7 @@ class AdsRepository(BaseRepository):
 
     async def filter_users_by_status(self, class_id: str, user_id: str | None, status: list[str]):
         filtered_classes = get_filtered_class_users(
-            class_id=class_id, user_id=user_id, filter=User.user_status.in_(status)
+            class_id=class_id, user_id=user_id, filter=User.user_status.in_(status),
         )
         res = await self.session.execute(filtered_classes)
         items = res.mappings().all()

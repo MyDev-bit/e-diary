@@ -36,7 +36,7 @@ class AuthService(BaseService):
         user_add_entity = user_add.model_copy(update={"user_password": hashed_password})
         try:
             new_user = await self.uow.users.add_data(
-                **user_add_entity.model_dump(), **kwargs, class_id=None
+                **user_add_entity.model_dump(), **kwargs, class_id=None,
             )
 
             await self.uow.commit()
@@ -47,7 +47,7 @@ class AuthService(BaseService):
     async def login_user(self, login_dto: BaseModel):
         user_entity = UpdateUserEntitySchema(user_name=login_dto.user_name)
         user = await self.authentication_with_password(
-            user_entity, password=login_dto.user_password
+            user_entity, password=login_dto.user_password,
         )
 
         return user

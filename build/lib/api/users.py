@@ -36,12 +36,12 @@ async def register_user(users_add: UserLoginDTO, response: Response, uow: UowDep
     session_id = await sessions.generate_session()
     new_user = await auth.register_user(user_add=users_add, user_id=user_id)
     new_session = await sessions.add_session(
-        user_name=users_add.user_name, user_id=user_id, session_id=session_id
+        user_name=users_add.user_name, user_id=user_id, session_id=session_id,
     )
 
     expire = datetime.datetime.now(datetime.UTC) + timedelta(hours=4)
     response.set_cookie(
-        key="s_id", value=new_session.session_id, expires=expire, httponly=True, secure=True
+        key="s_id", value=new_session.session_id, expires=expire, httponly=True, secure=True,
     )
     return UserSchema(user_name=new_user.user_name, user_id=new_user.user_id)
 
@@ -53,7 +53,7 @@ async def get_user(uow: UowDep, user_id_dto: UserIDDTODep):
     user = await users.get_profile(user_id=user_id_dto.user_id)
 
     return UserProfileDTO(
-        user_name=user.user_name, class_id=user.class_id, user_status=user.user_status
+        user_name=user.user_name, class_id=user.class_id, user_status=user.user_status,
     )
 
 
@@ -65,7 +65,7 @@ async def login_user(login_dto: UserLoginDTO, response: Response, uow: UowDep):
     session_id = await sessions.generate_session()
     user = await auth.login_user(login_dto)
     await sessions.add_session(
-        user_name=login_dto.user_name, user_id=user.user_id, session_id=session_id
+        user_name=login_dto.user_name, user_id=user.user_id, session_id=session_id,
     )
 
     response.set_cookie(
@@ -76,7 +76,7 @@ async def login_user(login_dto: UserLoginDTO, response: Response, uow: UowDep):
         secure=True,
     )
     return UserProfileDTO(
-        user_name=user.user_name, class_id=user.class_id, user_status=user.user_status
+        user_name=user.user_name, class_id=user.class_id, user_status=user.user_status,
     )
 
 
@@ -106,13 +106,13 @@ async def edit_profile(
 
 @router.post("/me/logout", status_code=200, response_model=ResponseMessageDTO)
 async def logout(
-    uow: UowDep, response: Response, correct_user: UserEntity = Depends(user_authentication)
+    uow: UowDep, response: Response, correct_user: UserEntity = Depends(user_authentication),
 ):
     sessions = SessionsService(uow)
     await sessions.delete_all_sessions(user_id=correct_user.user_id)
     response.delete_cookie("s_id", httponly=True, secure=True)
     return ResponseMessageDTO(
-        message="Вы вышли с аккаунта", time=datetime.datetime.now(datetime.UTC)
+        message="Вы вышли с аккаунта", time=datetime.datetime.now(datetime.UTC),
     )
 
 
@@ -131,7 +131,7 @@ async def delete_submit(uow: UowDep, correct_user: UserEntity = Depends(user_aut
 
 @router.post("/me/delete/confirm", status_code=200, response_model=ResponseMessageDTO)
 async def delete_confirm(
-    check_code_dto: CheckCodeDTO, correct_user: UserEntity = Depends(user_authentication)
+    check_code_dto: CheckCodeDTO, correct_user: UserEntity = Depends(user_authentication),
 ):
     code = await redis_manager.get(f"code::{correct_user.user_id}") or False
     if code is False or check_code_dto.code != code.decode("utf-8"):
@@ -144,7 +144,7 @@ async def delete_confirm(
 
 @router.delete("/me", status_code=200, response_model=ResponseMessageDTO)
 async def delete_user(
-    uow: UowDep, response: Response, correct_user: UserEntity = Depends(user_authentication)
+    uow: UowDep, response: Response, correct_user: UserEntity = Depends(user_authentication),
 ):
     user = UsersService(uow)
     status_delete = await redis_manager.get(f"{correct_user.user_id}::delete")
@@ -155,7 +155,7 @@ async def delete_user(
     await user.delete_profile(user_id=correct_user.user_id)
     response.delete_cookie("s_id")
     return ResponseMessageDTO(
-        status="successes", message="Пользователь удален", time=datetime.datetime.now(datetime.UTC)
+        status="successes", message="Пользователь удален", time=datetime.datetime.now(datetime.UTC),
     )
 
 
@@ -186,7 +186,7 @@ async def get_all_notifications(uow: UowDep, user: UserEntity = Depends(user_aut
 
 @router.get("/me/sync", response_model=ResponseMessageDTO)
 async def sync_account_with_db(
-    request: Request, response: Response, user: UserEntity = Depends(user_authentication)
+    request: Request, response: Response, user: UserEntity = Depends(user_authentication),
 ):
     class_cookie = request.cookies.get("c_id", None)
     if user.class_id is not None and class_cookie is None:

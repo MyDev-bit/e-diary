@@ -60,7 +60,7 @@ async def add_user_to_class(
         notification_text="Вас добавили в класс",
     )
     return ResponseMessageDTO(
-        message="Вы успешно включили пользователя в класс", time=datetime.datetime.now(datetime.UTC)
+        message="Вы успешно включили пользователя в класс", time=datetime.datetime.now(datetime.UTC),
     )
 
 
@@ -78,46 +78,46 @@ async def edit_class(uow: UowDep, edit_dto: ClassDTO, class_id: str):
 
 @router.post("/", status_code=201, response_model=ClassDTO)
 async def create_class(
-    uow: UowDep, create_dto: ClassCreateDTO, user: UserEntity = Depends(admin_checker)
+    uow: UowDep, create_dto: ClassCreateDTO, user: UserEntity = Depends(admin_checker),
 ):
     users = UsersService(uow)
     classes = ClassesService(uow)
     user_integration = UsersIntegration(first_service=users, second_service=classes)
     new_class = await user_integration.add_class(
-        user_status=user.user_status, **create_dto.model_dump()
+        user_status=user.user_status, **create_dto.model_dump(),
     )
     return ClassDTO.model_validate(new_class)
 
 
 @router.delete(
-    "/{class_id}", response_model=ResponseMessageDTO, dependencies=[Depends(admin_checker)]
+    "/{class_id}", response_model=ResponseMessageDTO, dependencies=[Depends(admin_checker)],
 )
 async def delete_class(uow: UowDep, class_id: str):
     classes = ClassesService(uow)
     await classes.delete_class(class_id=class_id)
     return ResponseMessageDTO(
-        message="Класс успешно удален", time=datetime.datetime.now(datetime.UTC), status=True
+        message="Класс успешно удален", time=datetime.datetime.now(datetime.UTC), status=True,
     )
 
 
 @router.patch(
-    "/{class_id}/settings", dependencies=[Depends(admin_checker)], response_model=ClassDTO
+    "/{class_id}/settings", dependencies=[Depends(admin_checker)], response_model=ClassDTO,
 )
 async def patch_class(uow: UowDep, class_id: str, class_patch_dto: ClassPatchDTO):
     classes = ClassesService(uow)
     updated_class = await classes.update_class(
-        data=class_patch_dto, exclude_unset=True, class_id=class_id
+        data=class_patch_dto, exclude_unset=True, class_id=class_id,
     )
     return ClassDTO.model_validate(updated_class)
 
 
 @router.get("/{class_id}/students", response_model=ResponseMessageDTO)
 async def get_all_students(
-    uow: UowDep, class_id: str, user: UserEntity = Depends(get_user_of_class)
+    uow: UowDep, class_id: str, user: UserEntity = Depends(get_user_of_class),
 ):
     classes = ClassesService(uow)
     all_students = await classes.get_all_with_filter_status(
-        class_id=class_id, user_class_id=user.class_id, need_status=["children"]
+        class_id=class_id, user_class_id=user.class_id, need_status=["children"],
     )
     return ResponseMessageDTO(
         message={"with_status": ["children"]},
@@ -128,11 +128,11 @@ async def get_all_students(
 
 @router.get("/{class_id}/teachers", response_model=ResponseMessageDTO)
 async def get_all_teachers(
-    uow: UowDep, class_id: str, user: UserEntity = Depends(get_user_of_class)
+    uow: UowDep, class_id: str, user: UserEntity = Depends(get_user_of_class),
 ):
     classes = ClassesService(uow)
     all_students = await classes.get_all_with_filter_status(
-        class_id=class_id, user_class_id=user.class_id, need_status=["teacher"]
+        class_id=class_id, user_class_id=user.class_id, need_status=["teacher"],
     )
     return ResponseMessageDTO(
         message={"with_status": ["teacher"]},
@@ -146,7 +146,7 @@ async def get_all_users(uow: UowDep, class_id: str, user: UserEntity = Depends(g
     classes = ClassesService(uow)
     with_status = ["teacher", "children"]
     all_students = await classes.get_all_with_filter_status(
-        class_id=class_id, user_class_id=user.class_id, need_status=with_status
+        class_id=class_id, user_class_id=user.class_id, need_status=with_status,
     )
     print(all_students)
     return ResponseMessageDTO(
@@ -201,7 +201,7 @@ async def like_post(ad_id: str, uow: UowDep, user: UserEntity = Depends(get_user
 
 @router.get("/ads/{ad_id}/likes", response_model=ResponseMessageDTO)
 async def get_likes_in_posts(
-    ad_id: str, uow: UowDep, user: UserEntity = Depends(get_user_of_class)
+    ad_id: str, uow: UowDep, user: UserEntity = Depends(get_user_of_class),
 ):
     likes = LikesService(uow)
     all_likes = await likes.get_likes(post_id=ad_id, user_id=user.user_id)
@@ -224,7 +224,7 @@ async def transfer_to_another_class(
     notification = NotificationService(uow)
     await classes.update_class(update_params, class_id=class_id)
     all_users_of_class = await classes.get_all_with_filter_status(
-        class_id=class_id, need_status=["teacher", "children"]
+        class_id=class_id, need_status=["teacher", "children"],
     )
     for user_in_class in all_users_of_class:
         await notification.add_notif(
@@ -241,7 +241,7 @@ async def transfer_to_another_class(
 
 @router.delete("/{class_id}/users/{user_id}", response_model=ResponseMessageDTO)
 async def kick_user_into_class(
-    uow: UowDep, class_id: str, user_id: str, admin: UserEntity = Depends(admin_checker)
+    uow: UowDep, class_id: str, user_id: str, admin: UserEntity = Depends(admin_checker),
 ):
     users = UsersService(uow)
     await users.kick_from_class(user_id, class_id)

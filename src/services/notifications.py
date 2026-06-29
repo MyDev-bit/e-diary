@@ -6,7 +6,7 @@ class NotificationService(BaseService):
     @utils.none_exc_handler()
     async def read_notif(self, user_id):
         notifications = await self.uow.notifications.get_data_by_filters(
-            notification_user_uuid=user_id
+            notification_user_uuid=user_id,
         )
         return notifications
 

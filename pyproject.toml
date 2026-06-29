@@ -103,7 +103,18 @@ exclude = [
 # PTH - перевод старого os.path на современный pathlib (flake8-use-pathlib)
 # SIM - упрощение излишне сложных конструкций кода (flake8-simplify)
 # RUF - собственные внутренние правила самого Ruff (Ruff-specific)
-select = ["E", "UP", "F", "I", "B", "C4", "ARG", "PTH", "SIM", "RUF"]
+select = [
+    "E",
+    "UP",
+    "F",
+    "I",
+    "B",
+    "C4",
+    "ARG",
+    "PTH",
+    "SIM",
+    "RUF"
+]
 
 
 # Разрешить автоматическое исправление всех поддерживаемых ошибок

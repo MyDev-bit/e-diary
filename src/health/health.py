@@ -15,7 +15,7 @@ async def health_check_db():
         error = "Ошибка подключение к базе данных."
         logger.exception(error)
         await bot_adapter.alert_exception(
-            error_text=f"{e}", detail_error=f"{e.__class__.__name__}:{e}"
+            error_text=f"{e}", detail_error=f"{e.__class__.__name__}:{e}",
         )
         raise ConnectError(f"{error}") from e
 
@@ -27,6 +27,6 @@ async def health_check_redis():
         error = "Ошибка подключения к редису."
         logger.exception(error)
         await bot_adapter.alert_exception(
-            error_text=f"{e}", detail_error=f"{e.__class__.__name__}:{e}"
+            error_text=f"{e}", detail_error=f"{e.__class__.__name__}:{e}",
         )
         raise ConnectError(f"{error}") from e

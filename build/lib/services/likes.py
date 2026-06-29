@@ -15,7 +15,7 @@ class LikesService(BaseService):
     @utils.exc_handler(
         IntegrityError,
         ExceptionMainCommand(
-            exc=HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Попробуйте снова")
+            exc=HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Попробуйте снова"),
         ),
     )
     async def add_like(self, ad_id: str, **data):

@@ -23,7 +23,7 @@ class ClassesRepository(BaseRepository):
         # )
 
         query = get_filtered_class_users(
-            class_id=class_id, filter=User.user_status.in_(need_status)
+            class_id=class_id, filter=User.user_status.in_(need_status),
         )
 
         print(query)

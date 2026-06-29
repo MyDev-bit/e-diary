@@ -36,7 +36,7 @@ class UsersService(BaseService):
 
     async def update_user_name(self, data: BaseModel):
         stmt = await self.uow.users.update_data(
-            data=UpdateUserEntitySchema(user_name=data.new_user_name), user_id=data.user_id
+            data=UpdateUserEntitySchema(user_name=data.new_user_name), user_id=data.user_id,
         )
         await self.uow.commit()
         return stmt
@@ -57,7 +57,7 @@ class UsersService(BaseService):
     @utils.none_exc_handler()
     async def kick_from_class(self, user_id, class_id):
         stmt = await self.uow.users.update_data(
-            ClassIdSchema(class_id=None), user_id=user_id, class_id=class_id
+            ClassIdSchema(class_id=None), user_id=user_id, class_id=class_id,
         )
         await self.uow.commit()
         return stmt

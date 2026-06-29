@@ -36,9 +36,9 @@ class AnalysisMiddleware(BaseHTTPMiddleware):
                             "a_uuid": id,
                             "language": language,
                             "open_site_date": open_site_date.timestamp(),
-                        }
+                        },
                     )
-                    + "\n"
+                    + "\n",
                 )
         if anal_date is None:
             response.set_cookie(key="_a_d", value=int(open_site_date.timestamp()))

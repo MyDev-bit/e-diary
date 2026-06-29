@@ -9,5 +9,5 @@ class ResponseMessageDTO(BaseModel):
     session_id: str | None = Field(None)
     data: list[dict] | dict | None = Field(None)
     time: datetime.datetime | None = Field(
-        default_factory=lambda: datetime.datetime.now(tz=datetime.UTC)
+        default_factory=lambda: datetime.datetime.now(tz=datetime.UTC),
     )

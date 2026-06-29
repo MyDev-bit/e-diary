@@ -9,7 +9,7 @@ from src.services.base import BaseService
 class AdsService(BaseService):
     async def add_news(self, data: BaseModel, class_id: str, author_id: str):
         users = await self.uow.ads.filter_users_by_status(
-            class_id=class_id, user_id=author_id, status=["teacher", "admin_of_school"]
+            class_id=class_id, user_id=author_id, status=["teacher", "admin_of_school"],
         )
         if users is None:
             raise NotPermissions
@@ -18,7 +18,7 @@ class AdsService(BaseService):
                 raise NotPermissions
         uuid_add = str(uuid.uuid4())
         added_news = await self.uow.ads.add_data(
-            **data.model_dump(), ad_class_id=class_id, ad_uuid=uuid_add, ad_author_id=author_id
+            **data.model_dump(), ad_class_id=class_id, ad_uuid=uuid_add, ad_author_id=author_id,
         )
         await self.uow.commit()
         return added_news
