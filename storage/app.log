@@ -4078,3 +4078,109 @@ sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: analy
 2026-06-29 19:12:00,575 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
 2026-06-29 19:12:00,578 | INFO | guard_core.handlers.redis | Redis connection established
 2026-06-29 19:12:00,578 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-29 20:47:39,851 | DEBUG | asyncio | Using selector: EpollSelector
+2026-06-29 20:47:39,862 | DEBUG | aiosqlite | executing <function connect.<locals>.connector at 0x72443a4f7ab0>
+2026-06-29 20:47:39,863 | DEBUG | aiosqlite | operation <function connect.<locals>.connector at 0x72443a4f7ab0> completed
+2026-06-29 20:47:39,863 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x72443a5145e0>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x72443bfdf8a0>, deterministic=True)
+2026-06-29 20:47:39,863 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x72443a5145e0>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x72443bfdf8a0>, deterministic=True) completed
+2026-06-29 20:47:39,863 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x72443a5145e0>, 'floor', 1, <built-in function floor>, deterministic=True)
+2026-06-29 20:47:39,863 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x72443a5145e0>, 'floor', 1, <built-in function floor>, deterministic=True) completed
+2026-06-29 20:47:39,863 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x72443a5145e0>)
+2026-06-29 20:47:39,863 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x72443a5145e0>) completed
+2026-06-29 20:47:39,863 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x72443a4cb2c0>, 'PRAGMA read_uncommitted', [])
+2026-06-29 20:47:39,863 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x72443a4cb2c0>, 'PRAGMA read_uncommitted', []) completed
+2026-06-29 20:47:39,864 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x72443a4cb2c0>)
+2026-06-29 20:47:39,864 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x72443a4cb2c0>) completed
+2026-06-29 20:47:39,864 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x72443a4cb2c0>)
+2026-06-29 20:47:39,864 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x72443a4cb2c0>) completed
+2026-06-29 20:47:39,864 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x72443a5145e0>)
+2026-06-29 20:47:39,864 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x72443a5145e0>) completed
+2026-06-29 20:47:39,864 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x72443a5145e0>)
+2026-06-29 20:47:39,864 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x72443a5145e0>) completed
+2026-06-29 20:47:39,865 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x72443a4cb2c0>, 'SELECT 1', ())
+2026-06-29 20:47:39,865 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x72443a4cb2c0>, 'SELECT 1', ()) completed
+2026-06-29 20:47:39,865 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x72443a4cb2c0>)
+2026-06-29 20:47:39,865 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x72443a4cb2c0>) completed
+2026-06-29 20:47:39,865 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x72443a4cb2c0>)
+2026-06-29 20:47:39,865 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x72443a4cb2c0>) completed
+2026-06-29 20:47:39,865 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x72443a5145e0>)
+2026-06-29 20:47:39,865 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x72443a5145e0>) completed
+2026-06-29 20:47:39,865 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x72443a5145e0>)
+2026-06-29 20:47:39,865 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x72443a5145e0>) completed
+2026-06-29 20:47:39,866 | INFO | /home/albert/Рабочий стол/PythonProject32/src/logger.py | Успешный запуск приложения
+2026-06-29 20:47:39,867 | ERROR | asyncio | Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<update_analysis_data() done, defined at /home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py:10> exception=FileNotFoundError(2, 'No such file or directory')>
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py", line 13, in update_analysis_data
+    async with aiofiles.open("analysis.jsonl") as fl:
+               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiofiles/base.py", line 73, in __aenter__
+    return await self
+           ^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiofiles/base.py", line 69, in __await__
+    self._obj = yield from self._coro.__await__()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiofiles/threadpool/__init__.py", line 93, in _open
+    f = await loop.run_in_executor(executor, cb)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+FileNotFoundError: [Errno 2] No such file or directory: 'analysis.jsonl'
+2026-06-29 20:47:41,715 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-29 20:47:41,718 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-29 20:47:41,719 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-29 20:47:57,815 | DEBUG | asyncio | Using selector: EpollSelector
+2026-06-29 20:47:57,823 | DEBUG | aiosqlite | executing <function connect.<locals>.connector at 0x7e295c6d3530>
+2026-06-29 20:47:57,823 | DEBUG | aiosqlite | operation <function connect.<locals>.connector at 0x7e295c6d3530> completed
+2026-06-29 20:47:57,824 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7e295c6f8220>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x7e295e1cb740>, deterministic=True)
+2026-06-29 20:47:57,824 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7e295c6f8220>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x7e295e1cb740>, deterministic=True) completed
+2026-06-29 20:47:57,824 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7e295c6f8220>, 'floor', 1, <built-in function floor>, deterministic=True)
+2026-06-29 20:47:57,824 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7e295c6f8220>, 'floor', 1, <built-in function floor>, deterministic=True) completed
+2026-06-29 20:47:57,824 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7e295c6f8220>)
+2026-06-29 20:47:57,824 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7e295c6f8220>) completed
+2026-06-29 20:47:57,824 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7e295c8ab340>, 'PRAGMA read_uncommitted', [])
+2026-06-29 20:47:57,824 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7e295c8ab340>, 'PRAGMA read_uncommitted', []) completed
+2026-06-29 20:47:57,825 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7e295c8ab340>)
+2026-06-29 20:47:57,825 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7e295c8ab340>) completed
+2026-06-29 20:47:57,825 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7e295c8ab340>)
+2026-06-29 20:47:57,825 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7e295c8ab340>) completed
+2026-06-29 20:47:57,825 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7e295c6f8220>)
+2026-06-29 20:47:57,825 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7e295c6f8220>) completed
+2026-06-29 20:47:57,826 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7e295c6f8220>)
+2026-06-29 20:47:57,826 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7e295c6f8220>) completed
+2026-06-29 20:47:57,826 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7e295c8ab340>, 'SELECT 1', ())
+2026-06-29 20:47:57,826 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7e295c8ab340>, 'SELECT 1', ()) completed
+2026-06-29 20:47:57,826 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7e295c8ab340>)
+2026-06-29 20:47:57,826 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7e295c8ab340>) completed
+2026-06-29 20:47:57,826 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7e295c8ab340>)
+2026-06-29 20:47:57,826 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7e295c8ab340>) completed
+2026-06-29 20:47:57,826 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7e295c6f8220>)
+2026-06-29 20:47:57,826 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7e295c6f8220>) completed
+2026-06-29 20:47:57,827 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7e295c6f8220>)
+2026-06-29 20:47:57,827 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7e295c6f8220>) completed
+2026-06-29 20:47:57,828 | INFO | /home/albert/Рабочий стол/PythonProject32/src/logger.py | Успешный запуск приложения
+2026-06-29 20:47:57,829 | ERROR | asyncio | Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<update_analysis_data() done, defined at /home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py:10> exception=FileNotFoundError(2, 'No such file or directory')>
+Traceback (most recent call last):
+  File "/home/albert/Рабочий стол/PythonProject32/src/analysis/tasks.py", line 13, in update_analysis_data
+    async with aiofiles.open("analysis.jsonl") as fl:
+               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiofiles/base.py", line 73, in __aenter__
+    return await self
+           ^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiofiles/base.py", line 69, in __await__
+    self._obj = yield from self._coro.__await__()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albert/Рабочий стол/PythonProject32/.venv/lib/python3.14/site-packages/aiofiles/threadpool/__init__.py", line 93, in _open
+    f = await loop.run_in_executor(executor, cb)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+FileNotFoundError: [Errno 2] No such file or directory: 'analysis.jsonl'
+2026-06-29 20:48:00,205 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-29 20:48:00,207 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-29 20:48:00,207 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully

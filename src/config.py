@@ -25,7 +25,7 @@ class UrlSpec:
         self.__url = url
         self.__type_db = type_db
 
-    def __call__[T:Literal["async","sync"]](self, mode:T) -> str:
+    def __call__(self, mode:str) -> str:
         if mode == "async":
             if self.__type_db == "sqlite":
                 return f"{self.__url}"
@@ -42,6 +42,8 @@ class UrlSpec:
 class DatabaseSpec:
     url:UrlSpec
     type:SqliteType | PostgresType
+    sync_mode = "sync"
+    async_mode = "async"
 
 
 
@@ -82,4 +84,4 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
-
+settings.DB.url(mode=settings.DB.sync_mode)

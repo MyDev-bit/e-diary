@@ -20,7 +20,8 @@ class Settings(BaseSettings):
     SQLITE_DB_URL: str
     DB_TYPE: Literal["sqlite", "postgres"]
 
-    model_config = SettingsConfigDict(env_file=env_path / ".env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=env_path / ".env",
+                                      extra="ignore")
 
     @property
     def DB_URL(self):

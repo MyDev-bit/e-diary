@@ -1,13 +1,21 @@
 import datetime
 import json
+import pathlib
 from datetime import timedelta
 
 import aiofiles
+import sys
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 from starlette.requests import Request
 from starlette.responses import Response
-from uuid_utils import uuid7
 
+
+if sys.version_info < (3,14):
+    from uuid_utils import uuid7
+else:
+    from uuid import uuid7
+
+path = pathlib.Path(__file__).parent.parent.parent / "storage"
 
 class AnalysisMiddleware(BaseHTTPMiddleware):
     def __init__(self, app):
@@ -29,7 +37,7 @@ class AnalysisMiddleware(BaseHTTPMiddleware):
                 expires=datetime.datetime.now(datetime.UTC) + timedelta(hours=24),
             )
             response.set_cookie(key="language", value=language)
-            async with aiofiles.open("analysis.jsonl", "a") as fl:
+            async with aiofiles.open(path / "analysis.jsonl", "a") as fl:
                 await fl.write(
                     json.dumps(
                         {
