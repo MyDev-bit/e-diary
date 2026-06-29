@@ -1,0 +1,48 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: redis_cache
+    restart: always
+    ports:
+      - "6379:6379"
+    command: redis-server /usr/local/etc/redis/redis.conf --requirepass myredispassword
+    volumes:
+      - redisdata:/data
+      - ./redis.conf:/usr/local/etc/redis/redis.conf
+    networks:
+      - postgres-net
+      -
+  backend:
+    build:
+      dockerfile: Dockerfile
+      context: .
+
+    networks:
+      - postgres-net
+    depends_on:
+      - db
+      - redis
+    ports:
+      - "8000:8000"
+
+
+volumes:
+  pgdata:
+
+networks:
+  postgres-net:
+    driver: bridge

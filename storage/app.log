@@ -1,0 +1,1320 @@
+2026-06-17 15:46:19,286 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-17 15:46:21,499 | ERROR | H:\PythonProject32\src\logger.py | Ошибка подключения к редису.
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\connection.py", line 577, in connect
+    await self.retry.call_with_retry(
+        lambda: self._connect(), lambda error: self.disconnect()
+    )
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\retry.py", line 59, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\connection.py", line 922, in _connect
+    reader, writer = await asyncio.open_connection(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **self._connection_arguments()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\streams.py", line 48, in open_connection
+    transport, _ = await loop.create_connection(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        lambda: protocol, host, port, **kwds)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1155, in create_connection
+    raise exceptions[0]
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1137, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+        exceptions, addrinfo, laddr_infos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1040, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 726, in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 804, in _poll
+    value = callback(transferred, key, ov)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 600, in finish_connect
+    ov.getresult()
+    ~~~~~~~~~~~~^^
+ConnectionRefusedError: [WinError 1225] Удаленный компьютер отклонил это сетевое подключение
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "H:\PythonProject32\src\health\health.py", line 23, in health_check_redis
+    await redis_manager.ping()
+  File "H:\PythonProject32\src\connectors\redis_connector.py", line 31, in ping
+    await self.redis.set(name="test",value="test",ex=datetime.timedelta(seconds=1))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\client.py", line 513, in execute_command
+    conn = self.connection or await pool.get_connection(command_name, **options)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\connection.py", line 1375, in get_connection
+    await connection.connect()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\connection.py", line 585, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 22 connecting to 127.0.0.1:6379. 22.
+2026-06-17 15:46:22,116 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x000001C8676E3620>
+2026-06-17 15:46:22,116 | ERROR | asyncio | Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x000001C8677E10D0>, 18105.1408441)])']
+connector: <aiohttp.connector.TCPConnector object at 0x000001C8676E3B60>
+2026-06-17 15:48:11,773 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-17 15:48:14,020 | ERROR | H:\PythonProject32\src\logger.py | Ошибка подключения к редису.
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\connection.py", line 577, in connect
+    await self.retry.call_with_retry(
+        lambda: self._connect(), lambda error: self.disconnect()
+    )
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\retry.py", line 59, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\connection.py", line 922, in _connect
+    reader, writer = await asyncio.open_connection(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **self._connection_arguments()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\streams.py", line 48, in open_connection
+    transport, _ = await loop.create_connection(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        lambda: protocol, host, port, **kwds)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1155, in create_connection
+    raise exceptions[0]
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1137, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+        exceptions, addrinfo, laddr_infos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1040, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 726, in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 804, in _poll
+    value = callback(transferred, key, ov)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 600, in finish_connect
+    ov.getresult()
+    ~~~~~~~~~~~~^^
+ConnectionRefusedError: [WinError 1225] Удаленный компьютер отклонил это сетевое подключение
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "H:\PythonProject32\src\health\health.py", line 23, in health_check_redis
+    await redis_manager.ping()
+  File "H:\PythonProject32\src\connectors\redis_connector.py", line 31, in ping
+    await self.redis.set(name="test",value="test",ex=datetime.timedelta(seconds=1))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\client.py", line 513, in execute_command
+    conn = self.connection or await pool.get_connection(command_name, **options)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\connection.py", line 1375, in get_connection
+    await connection.connect()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\connection.py", line 585, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 22 connecting to 127.0.0.1:6379. 22.
+2026-06-17 15:48:14,842 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x000001AA5F443770>
+2026-06-17 15:48:14,842 | ERROR | asyncio | Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x000001AA5F515070>, 18217.8648155)])']
+connector: <aiohttp.connector.TCPConnector object at 0x000001AA5F443620>
+2026-06-17 15:49:06,320 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-17 15:49:07,599 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+DEBUG:asyncio:Using proactor: IocpProactor
+INFO:H:\PythonProject32\src\logger.py:Успешный запуск приложения
+2026-06-17 15:51:37,311 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-17 15:51:38,647 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-17 15:58:48,870 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-17 15:58:50,063 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-17 15:58:56,663 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-17 15:58:56,667 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-17 15:58:56,667 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-17 16:30:42,969 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-17 16:30:43,149 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-17 16:32:09,220 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-17 16:32:09,393 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-17 16:32:15,353 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-17 16:32:15,357 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-17 16:32:15,358 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-17 16:42:37,707 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-17 16:42:37,886 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-17 16:42:39,029 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-17 16:42:39,033 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-17 16:42:39,034 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-17 16:42:54,018 | ERROR | sqlalchemy.pool.impl.AsyncAdaptedQueuePool | Exception terminating connection <AdaptedConnection <asyncpg.connection.Connection object at 0x00000239CDB3C500>>
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 373, in _close_connection
+    self._dialect.do_terminate(connection)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 1127, in do_terminate
+    dbapi_connection.terminate()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 402, in terminate
+    self.await_(asyncio.shield(self._terminate_graceful_close()))  # type: ignore[attr-defined] # noqa: E501
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+asyncio.exceptions.CancelledError: Cancelled via cancel scope 239cda6b590 by <Task cancelling name='starlette.middleware.base.BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.coro' coro=<BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.coro() running at C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\middleware\base.py:144> cb=[TaskGroup._spawn.<locals>.task_done() at C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\anyio\_backends\_asyncio.py:821]>
+2026-06-17 16:43:15,905 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-17 22:41:10,333 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-17 22:41:28,998 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-17 22:41:30,175 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-17 22:41:36,119 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-17 22:41:36,123 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-17 22:41:36,124 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-17 22:42:11,524 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-17 22:42:11,728 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-17 22:42:11,777 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-17 22:42:11,779 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-17 22:42:11,780 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-17 22:56:47,624 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-17 22:56:48,826 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-17 22:56:49,874 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-17 22:56:49,879 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-17 22:56:49,880 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-17 22:57:19,313 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-17 22:57:19,501 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-17 22:57:20,487 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-17 22:57:20,490 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-17 22:57:20,491 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-17 22:58:11,318 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-17 22:58:11,507 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-17 22:58:19,413 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-17 22:58:19,417 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-17 22:58:19,417 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-17 22:59:15,081 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-17 22:59:15,292 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-17 22:59:16,215 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-17 22:59:16,218 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-17 22:59:16,218 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-17 22:59:44,582 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-17 22:59:44,753 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-17 22:59:46,218 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-17 22:59:46,222 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-17 22:59:46,223 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-17 23:00:58,209 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-17 23:00:58,418 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-17 23:00:58,573 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-17 23:00:58,575 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-17 23:00:58,576 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-17 23:02:06,086 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-17 23:02:06,279 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-17 23:02:12,648 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-17 23:02:12,652 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-17 23:02:12,653 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-17 23:02:34,431 | WARNING | guard_core.handlers.ratelimit | Suspicious activity detected from 127.0.0.1: GET http://127.0.0.2:8000/classes/ - Reason: Rate limit exceeded for IP: 127.0.0.1 (11 requests in 60s window) - Headers: {'host': '127.0.0.2:8000', 'connection': 'keep-alive', 'sec-ch-ua-platform': '"Windows"', 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36', 'accept': 'application/json', 'sec-ch-ua': '"Chromium";v="148", "Google Chrome";v="148", "Not/A)Brand";v="99"', 'sec-ch-ua-mobile': '?0', 'sec-fetch-site': 'same-origin', 'sec-fetch-mode': 'cors', 'sec-fetch-dest': 'empty', 'referer': 'http://127.0.0.2:8000/docs', 'accept-encoding': 'gzip, deflate, br, zstd', 'accept-language': 'ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7', 'cookie': 'session=eyJzX2lkX2FkbSI6ICI0NDI4NWE0ZC05NDA4LTRmNDAtYTU3Zi0wMjQwNGE0NWNiM2YifQ==.aiKN_Q.Nw0anOgOTudSDZz3ZeDDDmvz6NE; _a_uuid=019ed6bf-a5bd-7f83-b5c4-bf1bb83e42bd; _a_d=1781719344'}
+2026-06-17 23:02:34,431 | INFO | guard_core.core.checks.pipeline | Request blocked by rate_limit
+2026-06-17 23:02:34,654 | WARNING | guard_core.handlers.ratelimit | Suspicious activity detected from 127.0.0.1: GET http://127.0.0.2:8000/classes/ - Reason: Rate limit exceeded for IP: 127.0.0.1 (12 requests in 60s window) - Headers: {'host': '127.0.0.2:8000', 'connection': 'keep-alive', 'sec-ch-ua-platform': '"Windows"', 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36', 'accept': 'application/json', 'sec-ch-ua': '"Chromium";v="148", "Google Chrome";v="148", "Not/A)Brand";v="99"', 'sec-ch-ua-mobile': '?0', 'sec-fetch-site': 'same-origin', 'sec-fetch-mode': 'cors', 'sec-fetch-dest': 'empty', 'referer': 'http://127.0.0.2:8000/docs', 'accept-encoding': 'gzip, deflate, br, zstd', 'accept-language': 'ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7', 'cookie': 'session=eyJzX2lkX2FkbSI6ICI0NDI4NWE0ZC05NDA4LTRmNDAtYTU3Zi0wMjQwNGE0NWNiM2YifQ==.aiKN_Q.Nw0anOgOTudSDZz3ZeDDDmvz6NE; _a_uuid=019ed6bf-a5bd-7f83-b5c4-bf1bb83e42bd; _a_d=1781719344'}
+2026-06-17 23:02:34,655 | INFO | guard_core.core.checks.pipeline | Request blocked by rate_limit
+2026-06-17 23:02:34,954 | WARNING | guard_core.handlers.ratelimit | Suspicious activity detected from 127.0.0.1: GET http://127.0.0.2:8000/classes/ - Reason: Rate limit exceeded for IP: 127.0.0.1 (13 requests in 60s window) - Headers: {'host': '127.0.0.2:8000', 'connection': 'keep-alive', 'sec-ch-ua-platform': '"Windows"', 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36', 'accept': 'application/json', 'sec-ch-ua': '"Chromium";v="148", "Google Chrome";v="148", "Not/A)Brand";v="99"', 'sec-ch-ua-mobile': '?0', 'sec-fetch-site': 'same-origin', 'sec-fetch-mode': 'cors', 'sec-fetch-dest': 'empty', 'referer': 'http://127.0.0.2:8000/docs', 'accept-encoding': 'gzip, deflate, br, zstd', 'accept-language': 'ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7', 'cookie': 'session=eyJzX2lkX2FkbSI6ICI0NDI4NWE0ZC05NDA4LTRmNDAtYTU3Zi0wMjQwNGE0NWNiM2YifQ==.aiKN_Q.Nw0anOgOTudSDZz3ZeDDDmvz6NE; _a_uuid=019ed6bf-a5bd-7f83-b5c4-bf1bb83e42bd; _a_d=1781719344'}
+2026-06-17 23:02:34,954 | INFO | guard_core.core.checks.pipeline | Request blocked by rate_limit
+2026-06-18 09:44:57,160 | ERROR | guard_core.handlers.ratelimit | Redis rate limiting error: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error. script: 4b5de7cb10b671acfa89affb0894eaea7792c3d8, on @user_script:8.
+2026-06-18 09:44:57,163 | INFO | guard_core.handlers.ratelimit | Falling back to in-memory rate limiting
+2026-06-18 13:34:01,030 | ERROR | guard_core.handlers.ratelimit | Redis rate limiting error: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error. script: 4b5de7cb10b671acfa89affb0894eaea7792c3d8, on @user_script:8.
+2026-06-18 13:34:01,032 | INFO | guard_core.handlers.ratelimit | Falling back to in-memory rate limiting
+2026-06-18 13:34:11,169 | ERROR | guard_core.handlers.ratelimit | Redis rate limiting error: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error. script: 4b5de7cb10b671acfa89affb0894eaea7792c3d8, on @user_script:8.
+2026-06-18 13:34:11,169 | INFO | guard_core.handlers.ratelimit | Falling back to in-memory rate limiting
+2026-06-18 13:34:14,894 | ERROR | guard_core.handlers.ratelimit | Redis rate limiting error: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error. script: 4b5de7cb10b671acfa89affb0894eaea7792c3d8, on @user_script:8.
+2026-06-18 13:34:14,894 | INFO | guard_core.handlers.ratelimit | Falling back to in-memory rate limiting
+2026-06-18 13:34:30,380 | ERROR | guard_core.handlers.ratelimit | Redis rate limiting error: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error. script: 4b5de7cb10b671acfa89affb0894eaea7792c3d8, on @user_script:8.
+2026-06-18 13:34:30,381 | INFO | guard_core.handlers.ratelimit | Falling back to in-memory rate limiting
+2026-06-18 13:34:30,532 | ERROR | guard_core.handlers.ratelimit | Redis rate limiting error: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error. script: 4b5de7cb10b671acfa89affb0894eaea7792c3d8, on @user_script:8.
+2026-06-18 13:34:30,533 | INFO | guard_core.handlers.ratelimit | Falling back to in-memory rate limiting
+2026-06-18 13:34:30,635 | ERROR | guard_core.handlers.ratelimit | Redis rate limiting error: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error. script: 4b5de7cb10b671acfa89affb0894eaea7792c3d8, on @user_script:8.
+2026-06-18 13:34:30,635 | INFO | guard_core.handlers.ratelimit | Falling back to in-memory rate limiting
+2026-06-18 13:34:41,510 | ERROR | guard_core.handlers.ratelimit | Redis rate limiting error: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error. script: 4b5de7cb10b671acfa89affb0894eaea7792c3d8, on @user_script:8.
+2026-06-18 13:34:41,510 | INFO | guard_core.handlers.ratelimit | Falling back to in-memory rate limiting
+2026-06-18 14:27:40,055 | ERROR | guard_core.handlers.ratelimit | Redis rate limiting error: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error. script: 4b5de7cb10b671acfa89affb0894eaea7792c3d8, on @user_script:8.
+2026-06-18 14:27:40,059 | INFO | guard_core.handlers.ratelimit | Falling back to in-memory rate limiting
+2026-06-18 14:27:54,313 | ERROR | guard_core.handlers.ratelimit | Redis rate limiting error: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error. script: 4b5de7cb10b671acfa89affb0894eaea7792c3d8, on @user_script:8.
+2026-06-18 14:27:54,314 | INFO | guard_core.handlers.ratelimit | Falling back to in-memory rate limiting
+2026-06-18 14:27:54,634 | ERROR | guard_core.handlers.ratelimit | Redis rate limiting error: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error. script: 4b5de7cb10b671acfa89affb0894eaea7792c3d8, on @user_script:8.
+2026-06-18 14:27:54,634 | INFO | guard_core.handlers.ratelimit | Falling back to in-memory rate limiting
+2026-06-18 14:27:54,711 | ERROR | guard_core.handlers.ratelimit | Redis rate limiting error: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error. script: 4b5de7cb10b671acfa89affb0894eaea7792c3d8, on @user_script:8.
+2026-06-18 14:27:54,711 | INFO | guard_core.handlers.ratelimit | Falling back to in-memory rate limiting
+2026-06-18 14:32:33,321 | ERROR | guard_core.handlers.ratelimit | Redis rate limiting error: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error. script: 4b5de7cb10b671acfa89affb0894eaea7792c3d8, on @user_script:8.
+2026-06-18 14:32:33,321 | INFO | guard_core.handlers.ratelimit | Falling back to in-memory rate limiting
+2026-06-18 14:32:33,500 | ERROR | guard_core.handlers.ratelimit | Redis rate limiting error: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error. script: 4b5de7cb10b671acfa89affb0894eaea7792c3d8, on @user_script:8.
+2026-06-18 14:32:33,501 | INFO | guard_core.handlers.ratelimit | Falling back to in-memory rate limiting
+2026-06-18 14:32:33,557 | ERROR | guard_core.handlers.ratelimit | Redis rate limiting error: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error. script: 4b5de7cb10b671acfa89affb0894eaea7792c3d8, on @user_script:8.
+2026-06-18 14:32:33,558 | INFO | guard_core.handlers.ratelimit | Falling back to in-memory rate limiting
+2026-06-18 14:44:14,512 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 14:44:31,484 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 14:44:32,749 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 14:44:34,811 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-18 14:44:34,813 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-18 14:44:34,814 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-18 14:45:27,023 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 14:45:27,313 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 14:45:27,484 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-18 14:45:27,490 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-18 14:45:27,492 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-18 14:45:27,497 | WARNING | guard_core.handlers.ratelimit | Suspicious activity detected from 127.0.0.1: GET http://127.0.0.2:8000/docs - Reason: Rate limit exceeded for IP: 127.0.0.1 (11 requests in 60s window) - Headers: {'host': '127.0.0.2:8000', 'connection': 'keep-alive', 'cache-control': 'max-age=0', 'sec-ch-ua': '"Chromium";v="148", "Google Chrome";v="148", "Not/A)Brand";v="99"', 'sec-ch-ua-mobile': '?0', 'sec-ch-ua-platform': '"Windows"', 'upgrade-insecure-requests': '1', 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36', 'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7', 'sec-fetch-site': 'none', 'sec-fetch-mode': 'navigate', 'sec-fetch-user': '?1', 'sec-fetch-dest': 'document', 'accept-encoding': 'gzip, deflate, br, zstd', 'accept-language': 'ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7', 'cookie': 'session=eyJzX2lkX2FkbSI6ICI0NDI4NWE0ZC05NDA4LTRmNDAtYTU3Zi0wMjQwNGE0NWNiM2YifQ==.aiKN_Q.Nw0anOgOTudSDZz3ZeDDDmvz6NE'}
+2026-06-18 14:45:27,497 | INFO | guard_core.core.checks.pipeline | Request blocked by rate_limit
+2026-06-18 14:45:27,645 | WARNING | guard_core.handlers.ratelimit | Suspicious activity detected from 127.0.0.1: GET http://127.0.0.2:8000/.well-known/appspecific/com.chrome.devtools.json - Reason: Rate limit exceeded for IP: 127.0.0.1 (12 requests in 60s window) - Headers: {'host': '127.0.0.2:8000', 'connection': 'keep-alive', 'sec-fetch-site': 'same-origin', 'sec-fetch-mode': 'no-cors', 'sec-fetch-dest': 'empty', 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36', 'accept-encoding': 'gzip, deflate, br, zstd', 'accept-language': 'ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7', 'cookie': 'session=eyJzX2lkX2FkbSI6ICI0NDI4NWE0ZC05NDA4LTRmNDAtYTU3Zi0wMjQwNGE0NWNiM2YifQ==.aiKN_Q.Nw0anOgOTudSDZz3ZeDDDmvz6NE; _a_uuid=019eda1f-08ca-7393-8337-5105f1899f09; _a_d=1781775927'}
+2026-06-18 14:45:27,645 | INFO | guard_core.core.checks.pipeline | Request blocked by rate_limit
+2026-06-18 14:45:55,570 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 14:45:56,881 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 14:45:57,022 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-18 14:45:57,028 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-18 14:45:57,030 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-18 14:49:33,308 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 14:49:34,698 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 14:49:34,987 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-18 14:49:34,993 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-18 14:49:34,994 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-18 14:49:51,150 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 14:49:51,403 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 14:49:52,781 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-18 14:49:52,786 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-18 14:49:52,787 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-18 14:50:10,606 | WARNING | guard_core.handlers.ratelimit | Suspicious activity detected from 127.0.0.1: GET http://127.0.0.2:8000/.well-known/appspecific/com.chrome.devtools.json - Reason: Rate limit exceeded for IP: 127.0.0.1 (11 requests in 60s window) - Headers: {'host': '127.0.0.2:8000', 'connection': 'keep-alive', 'sec-fetch-site': 'same-origin', 'sec-fetch-mode': 'no-cors', 'sec-fetch-dest': 'empty', 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36', 'accept-encoding': 'gzip, deflate, br, zstd', 'accept-language': 'ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7', 'cookie': 'session=eyJzX2lkX2FkbSI6ICI0NDI4NWE0ZC05NDA4LTRmNDAtYTU3Zi0wMjQwNGE0NWNiM2YifQ==.aiKN_Q.Nw0anOgOTudSDZz3ZeDDDmvz6NE; _a_d=1781775957; _a_uuid=019eda23-154a-7672-b238-dd8ecd93dd02'}
+2026-06-18 14:50:10,607 | INFO | guard_core.core.checks.pipeline | Request blocked by rate_limit
+2026-06-18 14:50:10,622 | WARNING | guard_core.handlers.ratelimit | Suspicious activity detected from 127.0.0.1: GET http://127.0.0.2:8000/openapi.json - Reason: Rate limit exceeded for IP: 127.0.0.1 (12 requests in 60s window) - Headers: {'host': '127.0.0.2:8000', 'connection': 'keep-alive', 'sec-ch-ua-platform': '"Windows"', 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36', 'accept': 'application/json,*/*', 'sec-ch-ua': '"Chromium";v="148", "Google Chrome";v="148", "Not/A)Brand";v="99"', 'sec-ch-ua-mobile': '?0', 'sec-fetch-site': 'same-origin', 'sec-fetch-mode': 'cors', 'sec-fetch-dest': 'empty', 'referer': 'http://127.0.0.2:8000/docs', 'accept-encoding': 'gzip, deflate, br, zstd', 'accept-language': 'ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7', 'cookie': 'session=eyJzX2lkX2FkbSI6ICI0NDI4NWE0ZC05NDA4LTRmNDAtYTU3Zi0wMjQwNGE0NWNiM2YifQ==.aiKN_Q.Nw0anOgOTudSDZz3ZeDDDmvz6NE; _a_d=1781775957; _a_uuid=019eda23-154a-7672-b238-dd8ecd93dd02'}
+2026-06-18 14:50:10,623 | INFO | guard_core.core.checks.pipeline | Request blocked by rate_limit
+2026-06-18 14:51:28,126 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 14:51:29,404 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 14:51:31,979 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-18 14:51:31,985 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-18 14:51:31,986 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-18 17:13:25,909 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 17:13:41,250 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 17:13:42,471 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 17:14:09,788 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 17:14:09,978 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 17:14:27,219 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 17:14:27,411 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 17:14:44,708 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 17:14:45,929 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 17:16:17,124 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 17:16:17,386 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 17:17:13,060 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 17:17:14,354 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 17:18:14,705 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 17:18:14,956 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 17:18:16,896 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-18 17:18:16,926 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-18 17:18:16,928 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-18 17:19:33,567 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 17:19:33,801 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 17:22:02,104 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 17:22:03,428 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 17:34:42,195 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 17:34:42,411 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 17:34:42,662 | ERROR | asyncio | Task exception was never retrieved
+future: <Task finished name='Task-4' coro=<update_analysis_data() done, defined at H:\PythonProject32\src\main.py:41> exception=TelegramNetworkError('HTTP Client says - ClientOSError: [Errno 2] Can not write request body for https://api.telegram.org/bot7063613843:AAHu5x_PXo7mJZUKPo4pOENhkDdaohLaX90/sendDocument')>
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client_reqrep.py", line 1377, in write_bytes
+    await self._body.write_with_length(writer, content_length)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\payload.py", line 306, in write_with_length
+    await self.write(writer)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\multipart.py", line 1125, in write
+    await part.write(writer)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\payload.py", line 1009, in write
+    await self.write_with_length(writer, None)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\payload.py", line 1052, in write_with_length
+    chunk = await anext(self._iter)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\types\input_file.py", line 104, in read
+    async with aiofiles.open(self.path, "rb") as f:
+               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiofiles\base.py", line 73, in __aenter__
+    return await self
+           ^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiofiles\base.py", line 69, in __await__
+    self._obj = yield from self._coro.__await__()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiofiles\threadpool\__init__.py", line 93, in _open
+    f = await loop.run_in_executor(executor, cb)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+FileNotFoundError: [Errno 2] No such file or directory: 'src/analysis.jsonl'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\session\aiohttp.py", line 167, in make_request
+    async with session.post(
+               ~~~~~~~~~~~~^
+        url,
+        ^^^^
+        data=form,
+        ^^^^^^^^^^
+        timeout=self.timeout if timeout is None else timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as resp:
+    ^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client.py", line 1521, in __aenter__
+    self._resp: _RetType = await self._coro
+                           ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client.py", line 788, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client.py", line 766, in _connect_and_send_request
+    await resp.start(conn)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client_reqrep.py", line 539, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\streams.py", line 707, in read
+    await self._waiter
+aiohttp.client_exceptions.ClientOSError: [Errno 2] Can not write request body for https://api.telegram.org/bot7063613843:AAHu5x_PXo7mJZUKPo4pOENhkDdaohLaX90/sendDocument
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "H:\PythonProject32\src\main.py", line 53, in update_analysis_data
+    await bot_adapter.send_document("src/analysis.jsonl",caption="Данные о пользователях за день")
+  File "H:\PythonProject32\adapters\adapters.py", line 22, in send_document
+    await self.bot.send_document(chat_id=chat_id,
+                                 document=file_to_send,
+                                 caption=caption)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\bot.py", line 2575, in send_document
+    return await self(call, request_timeout=request_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\bot.py", line 504, in __call__
+    return await self.session(self, method, timeout=request_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\session\base.py", line 259, in __call__
+    return cast(TelegramType, await middleware(bot, method))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\session\aiohttp.py", line 176, in make_request
+    raise TelegramNetworkError(method=method, message=f"{type(e).__name__}: {e}") from e
+aiogram.exceptions.TelegramNetworkError: HTTP Client says - ClientOSError: [Errno 2] Can not write request body for https://api.telegram.org/bot7063613843:AAHu5x_PXo7mJZUKPo4pOENhkDdaohLaX90/sendDocument
+2026-06-18 17:35:34,663 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x000001CD26DFC1A0>
+2026-06-18 17:35:40,178 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 17:35:40,489 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 17:35:40,748 | ERROR | asyncio | Task exception was never retrieved
+future: <Task finished name='Task-4' coro=<update_analysis_data() done, defined at H:\PythonProject32\src\main.py:41> exception=TelegramNetworkError('HTTP Client says - ClientOSError: [Errno 2] Can not write request body for https://api.telegram.org/bot7063613843:AAHu5x_PXo7mJZUKPo4pOENhkDdaohLaX90/sendDocument')>
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client_reqrep.py", line 1377, in write_bytes
+    await self._body.write_with_length(writer, content_length)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\payload.py", line 306, in write_with_length
+    await self.write(writer)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\multipart.py", line 1125, in write
+    await part.write(writer)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\payload.py", line 1009, in write
+    await self.write_with_length(writer, None)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\payload.py", line 1052, in write_with_length
+    chunk = await anext(self._iter)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\types\input_file.py", line 104, in read
+    async with aiofiles.open(self.path, "rb") as f:
+               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiofiles\base.py", line 73, in __aenter__
+    return await self
+           ^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiofiles\base.py", line 69, in __await__
+    self._obj = yield from self._coro.__await__()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiofiles\threadpool\__init__.py", line 93, in _open
+    f = await loop.run_in_executor(executor, cb)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+FileNotFoundError: [Errno 2] No such file or directory: 'src/analysis.jsonl'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\session\aiohttp.py", line 167, in make_request
+    async with session.post(
+               ~~~~~~~~~~~~^
+        url,
+        ^^^^
+        data=form,
+        ^^^^^^^^^^
+        timeout=self.timeout if timeout is None else timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as resp:
+    ^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client.py", line 1521, in __aenter__
+    self._resp: _RetType = await self._coro
+                           ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client.py", line 788, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client.py", line 766, in _connect_and_send_request
+    await resp.start(conn)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client_reqrep.py", line 539, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\streams.py", line 707, in read
+    await self._waiter
+aiohttp.client_exceptions.ClientOSError: [Errno 2] Can not write request body for https://api.telegram.org/bot7063613843:AAHu5x_PXo7mJZUKPo4pOENhkDdaohLaX90/sendDocument
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "H:\PythonProject32\src\main.py", line 53, in update_analysis_data
+    await bot_adapter.send_document("src/analysis.jsonl",caption="Данные о пользователях за день")
+  File "H:\PythonProject32\adapters\adapters.py", line 22, in send_document
+    await self.bot.send_document(chat_id=chat_id,
+                                 document=file_to_send,
+                                 caption=caption)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\bot.py", line 2575, in send_document
+    return await self(call, request_timeout=request_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\bot.py", line 504, in __call__
+    return await self.session(self, method, timeout=request_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\session\base.py", line 259, in __call__
+    return cast(TelegramType, await middleware(bot, method))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\session\aiohttp.py", line 176, in make_request
+    raise TelegramNetworkError(method=method, message=f"{type(e).__name__}: {e}") from e
+aiogram.exceptions.TelegramNetworkError: HTTP Client says - ClientOSError: [Errno 2] Can not write request body for https://api.telegram.org/bot7063613843:AAHu5x_PXo7mJZUKPo4pOENhkDdaohLaX90/sendDocument
+2026-06-18 17:36:14,806 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x000001D927FFC1A0>
+2026-06-18 17:36:20,889 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 17:36:21,166 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 17:36:21,385 | ERROR | asyncio | Task exception was never retrieved
+future: <Task finished name='Task-4' coro=<update_analysis_data() done, defined at H:\PythonProject32\src\main.py:41> exception=TelegramNetworkError('HTTP Client says - ClientOSError: [Errno 2] Can not write request body for https://api.telegram.org/bot7063613843:AAHu5x_PXo7mJZUKPo4pOENhkDdaohLaX90/sendDocument')>
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client_reqrep.py", line 1377, in write_bytes
+    await self._body.write_with_length(writer, content_length)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\payload.py", line 306, in write_with_length
+    await self.write(writer)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\multipart.py", line 1125, in write
+    await part.write(writer)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\payload.py", line 1009, in write
+    await self.write_with_length(writer, None)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\payload.py", line 1052, in write_with_length
+    chunk = await anext(self._iter)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\types\input_file.py", line 104, in read
+    async with aiofiles.open(self.path, "rb") as f:
+               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiofiles\base.py", line 73, in __aenter__
+    return await self
+           ^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiofiles\base.py", line 69, in __await__
+    self._obj = yield from self._coro.__await__()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiofiles\threadpool\__init__.py", line 93, in _open
+    f = await loop.run_in_executor(executor, cb)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+FileNotFoundError: [Errno 2] No such file or directory: 'src/analysis.jsonl'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\session\aiohttp.py", line 167, in make_request
+    async with session.post(
+               ~~~~~~~~~~~~^
+        url,
+        ^^^^
+        data=form,
+        ^^^^^^^^^^
+        timeout=self.timeout if timeout is None else timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as resp:
+    ^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client.py", line 1521, in __aenter__
+    self._resp: _RetType = await self._coro
+                           ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client.py", line 788, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client.py", line 766, in _connect_and_send_request
+    await resp.start(conn)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client_reqrep.py", line 539, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\streams.py", line 707, in read
+    await self._waiter
+aiohttp.client_exceptions.ClientOSError: [Errno 2] Can not write request body for https://api.telegram.org/bot7063613843:AAHu5x_PXo7mJZUKPo4pOENhkDdaohLaX90/sendDocument
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "H:\PythonProject32\src\main.py", line 53, in update_analysis_data
+    await bot_adapter.send_some_document("src/analysis.jsonl",caption="Данные о пользователях за день")
+  File "H:\PythonProject32\adapters\adapters.py", line 22, in send_some_document
+    await self.bot.send_document(chat_id=chat_id,
+                                 document=file_to_send,
+                                 caption=caption)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\bot.py", line 2575, in send_document
+    return await self(call, request_timeout=request_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\bot.py", line 504, in __call__
+    return await self.session(self, method, timeout=request_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\session\base.py", line 259, in __call__
+    return cast(TelegramType, await middleware(bot, method))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\session\aiohttp.py", line 176, in make_request
+    raise TelegramNetworkError(method=method, message=f"{type(e).__name__}: {e}") from e
+aiogram.exceptions.TelegramNetworkError: HTTP Client says - ClientOSError: [Errno 2] Can not write request body for https://api.telegram.org/bot7063613843:AAHu5x_PXo7mJZUKPo4pOENhkDdaohLaX90/sendDocument
+2026-06-18 17:37:31,514 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x000001791B78C1A0>
+2026-06-18 17:37:36,555 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 17:37:36,898 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 17:37:37,174 | ERROR | asyncio | Task exception was never retrieved
+future: <Task finished name='Task-4' coro=<update_analysis_data() done, defined at H:\PythonProject32\src\main.py:41> exception=TelegramNetworkError('HTTP Client says - ClientOSError: [Errno 2] Can not write request body for https://api.telegram.org/bot7063613843:AAHu5x_PXo7mJZUKPo4pOENhkDdaohLaX90/sendDocument')>
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client_reqrep.py", line 1377, in write_bytes
+    await self._body.write_with_length(writer, content_length)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\payload.py", line 306, in write_with_length
+    await self.write(writer)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\multipart.py", line 1125, in write
+    await part.write(writer)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\payload.py", line 1009, in write
+    await self.write_with_length(writer, None)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\payload.py", line 1052, in write_with_length
+    chunk = await anext(self._iter)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\types\input_file.py", line 104, in read
+    async with aiofiles.open(self.path, "rb") as f:
+               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiofiles\base.py", line 73, in __aenter__
+    return await self
+           ^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiofiles\base.py", line 69, in __await__
+    self._obj = yield from self._coro.__await__()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiofiles\threadpool\__init__.py", line 93, in _open
+    f = await loop.run_in_executor(executor, cb)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+FileNotFoundError: [Errno 2] No such file or directory: 'src/analysis.jsonl'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\session\aiohttp.py", line 167, in make_request
+    async with session.post(
+               ~~~~~~~~~~~~^
+        url,
+        ^^^^
+        data=form,
+        ^^^^^^^^^^
+        timeout=self.timeout if timeout is None else timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as resp:
+    ^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client.py", line 1521, in __aenter__
+    self._resp: _RetType = await self._coro
+                           ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client.py", line 788, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client.py", line 766, in _connect_and_send_request
+    await resp.start(conn)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\client_reqrep.py", line 539, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiohttp\streams.py", line 707, in read
+    await self._waiter
+aiohttp.client_exceptions.ClientOSError: [Errno 2] Can not write request body for https://api.telegram.org/bot7063613843:AAHu5x_PXo7mJZUKPo4pOENhkDdaohLaX90/sendDocument
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "H:\PythonProject32\src\main.py", line 53, in update_analysis_data
+    await bot_adapter.send_some_document("src/analysis.jsonl",caption="Данные о пользователях за день")
+  File "H:\PythonProject32\adapters\adapters.py", line 22, in send_some_document
+    await self.bot.send_document(chat_id=chat_id,
+                                 document=file_to_send,
+                                 caption=caption)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\bot.py", line 2575, in send_document
+    return await self(call, request_timeout=request_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\bot.py", line 504, in __call__
+    return await self.session(self, method, timeout=request_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\session\base.py", line 259, in __call__
+    return cast(TelegramType, await middleware(bot, method))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\aiogram\client\session\aiohttp.py", line 176, in make_request
+    raise TelegramNetworkError(method=method, message=f"{type(e).__name__}: {e}") from e
+aiogram.exceptions.TelegramNetworkError: HTTP Client says - ClientOSError: [Errno 2] Can not write request body for https://api.telegram.org/bot7063613843:AAHu5x_PXo7mJZUKPo4pOENhkDdaohLaX90/sendDocument
+2026-06-18 17:42:31,428 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 17:42:31,753 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 17:43:06,279 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x0000015FF99D01A0>
+2026-06-18 17:43:13,277 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 17:43:13,578 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 17:46:07,650 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-18 17:46:07,700 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-18 17:46:07,702 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-18 20:58:03,776 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x000001E697E7C1A0>
+2026-06-18 20:58:12,098 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 20:58:26,874 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-18 20:58:28,172 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-18 20:58:35,243 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-18 20:58:35,247 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-18 20:58:35,249 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-18 20:58:50,865 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x0000023EE119C1A0>
+2026-06-19 09:23:41,313 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-19 09:24:03,639 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-19 09:24:04,904 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-19 09:24:06,100 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-19 09:24:06,106 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-19 09:24:06,108 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-19 09:24:25,577 | WARNING | guard_core.handlers.ratelimit | Suspicious activity detected from 127.0.0.1: GET http://127.0.0.2:8000/schools/ - Reason: Rate limit exceeded for IP: 127.0.0.1 (11 requests in 60s window) - Headers: {'host': '127.0.0.2:8000', 'connection': 'keep-alive', 'sec-ch-ua-platform': '"Windows"', 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36', 'accept': 'application/json', 'sec-ch-ua': '"Chromium";v="148", "Google Chrome";v="148", "Not/A)Brand";v="99"', 'sec-ch-ua-mobile': '?0', 'sec-fetch-site': 'same-origin', 'sec-fetch-mode': 'cors', 'sec-fetch-dest': 'empty', 'referer': 'http://127.0.0.2:8000/docs', 'accept-encoding': 'gzip, deflate, br, zstd', 'accept-language': 'ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7', 'cookie': 'session=eyJzX2lkX2FkbSI6ICI0NDI4NWE0ZC05NDA4LTRmNDAtYTU3Zi0wMjQwNGE0NWNiM2YifQ==.aiKN_Q.Nw0anOgOTudSDZz3ZeDDDmvz6NE; _a_uuid=019eda24-98e9-7252-81c1-4b5fddfb1483; language=ru-RU; _a_d=1781776292'}
+2026-06-19 09:24:25,577 | INFO | guard_core.core.checks.pipeline | Request blocked by rate_limit
+2026-06-19 09:24:25,788 | WARNING | guard_core.handlers.ratelimit | Suspicious activity detected from 127.0.0.1: GET http://127.0.0.2:8000/schools/ - Reason: Rate limit exceeded for IP: 127.0.0.1 (12 requests in 60s window) - Headers: {'host': '127.0.0.2:8000', 'connection': 'keep-alive', 'sec-ch-ua-platform': '"Windows"', 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36', 'accept': 'application/json', 'sec-ch-ua': '"Chromium";v="148", "Google Chrome";v="148", "Not/A)Brand";v="99"', 'sec-ch-ua-mobile': '?0', 'sec-fetch-site': 'same-origin', 'sec-fetch-mode': 'cors', 'sec-fetch-dest': 'empty', 'referer': 'http://127.0.0.2:8000/docs', 'accept-encoding': 'gzip, deflate, br, zstd', 'accept-language': 'ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7', 'cookie': 'session=eyJzX2lkX2FkbSI6ICI0NDI4NWE0ZC05NDA4LTRmNDAtYTU3Zi0wMjQwNGE0NWNiM2YifQ==.aiKN_Q.Nw0anOgOTudSDZz3ZeDDDmvz6NE; _a_uuid=019eda24-98e9-7252-81c1-4b5fddfb1483; language=ru-RU; _a_d=1781776292'}
+2026-06-19 09:24:25,788 | INFO | guard_core.core.checks.pipeline | Request blocked by rate_limit
+2026-06-19 09:24:25,986 | WARNING | guard_core.handlers.ratelimit | Suspicious activity detected from 127.0.0.1: GET http://127.0.0.2:8000/schools/ - Reason: Rate limit exceeded for IP: 127.0.0.1 (13 requests in 60s window) - Headers: {'host': '127.0.0.2:8000', 'connection': 'keep-alive', 'sec-ch-ua-platform': '"Windows"', 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36', 'accept': 'application/json', 'sec-ch-ua': '"Chromium";v="148", "Google Chrome";v="148", "Not/A)Brand";v="99"', 'sec-ch-ua-mobile': '?0', 'sec-fetch-site': 'same-origin', 'sec-fetch-mode': 'cors', 'sec-fetch-dest': 'empty', 'referer': 'http://127.0.0.2:8000/docs', 'accept-encoding': 'gzip, deflate, br, zstd', 'accept-language': 'ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7', 'cookie': 'session=eyJzX2lkX2FkbSI6ICI0NDI4NWE0ZC05NDA4LTRmNDAtYTU3Zi0wMjQwNGE0NWNiM2YifQ==.aiKN_Q.Nw0anOgOTudSDZz3ZeDDDmvz6NE; _a_uuid=019eda24-98e9-7252-81c1-4b5fddfb1483; language=ru-RU; _a_d=1781776292'}
+2026-06-19 09:24:25,987 | INFO | guard_core.core.checks.pipeline | Request blocked by rate_limit
+2026-06-19 09:24:26,218 | WARNING | guard_core.handlers.ratelimit | Suspicious activity detected from 127.0.0.1: GET http://127.0.0.2:8000/schools/ - Reason: Rate limit exceeded for IP: 127.0.0.1 (14 requests in 60s window) - Headers: {'host': '127.0.0.2:8000', 'connection': 'keep-alive', 'sec-ch-ua-platform': '"Windows"', 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36', 'accept': 'application/json', 'sec-ch-ua': '"Chromium";v="148", "Google Chrome";v="148", "Not/A)Brand";v="99"', 'sec-ch-ua-mobile': '?0', 'sec-fetch-site': 'same-origin', 'sec-fetch-mode': 'cors', 'sec-fetch-dest': 'empty', 'referer': 'http://127.0.0.2:8000/docs', 'accept-encoding': 'gzip, deflate, br, zstd', 'accept-language': 'ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7', 'cookie': 'session=eyJzX2lkX2FkbSI6ICI0NDI4NWE0ZC05NDA4LTRmNDAtYTU3Zi0wMjQwNGE0NWNiM2YifQ==.aiKN_Q.Nw0anOgOTudSDZz3ZeDDDmvz6NE; _a_uuid=019eda24-98e9-7252-81c1-4b5fddfb1483; language=ru-RU; _a_d=1781776292'}
+2026-06-19 09:24:26,218 | INFO | guard_core.core.checks.pipeline | Request blocked by rate_limit
+2026-06-19 09:24:26,438 | WARNING | guard_core.handlers.ratelimit | Suspicious activity detected from 127.0.0.1: GET http://127.0.0.2:8000/schools/ - Reason: Rate limit exceeded for IP: 127.0.0.1 (15 requests in 60s window) - Headers: {'host': '127.0.0.2:8000', 'connection': 'keep-alive', 'sec-ch-ua-platform': '"Windows"', 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36', 'accept': 'application/json', 'sec-ch-ua': '"Chromium";v="148", "Google Chrome";v="148", "Not/A)Brand";v="99"', 'sec-ch-ua-mobile': '?0', 'sec-fetch-site': 'same-origin', 'sec-fetch-mode': 'cors', 'sec-fetch-dest': 'empty', 'referer': 'http://127.0.0.2:8000/docs', 'accept-encoding': 'gzip, deflate, br, zstd', 'accept-language': 'ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7', 'cookie': 'session=eyJzX2lkX2FkbSI6ICI0NDI4NWE0ZC05NDA4LTRmNDAtYTU3Zi0wMjQwNGE0NWNiM2YifQ==.aiKN_Q.Nw0anOgOTudSDZz3ZeDDDmvz6NE; _a_uuid=019eda24-98e9-7252-81c1-4b5fddfb1483; language=ru-RU; _a_d=1781776292'}
+2026-06-19 09:24:26,438 | INFO | guard_core.core.checks.pipeline | Request blocked by rate_limit
+2026-06-19 09:39:12,105 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x0000027BDEF001A0>
+2026-06-19 09:39:18,428 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-19 09:39:19,690 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-19 09:39:29,378 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-19 09:39:29,423 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-19 09:39:29,425 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-19 09:42:53,643 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x000001D11F5C41A0>
+2026-06-19 09:42:58,674 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-19 09:42:58,901 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-19 09:43:01,390 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-19 09:43:01,397 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-19 09:43:01,399 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-19 09:46:18,756 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x000001BAD0AB42F0>
+2026-06-19 09:46:25,288 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-19 09:46:25,520 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-19 09:46:26,395 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-19 09:46:26,398 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-19 09:46:26,399 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-19 10:37:20,824 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x0000028D7371C440>
+2026-06-22 14:32:46,639 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-22 14:32:51,000 | ERROR | H:\PythonProject32\src\logger.py | Ошибка подключение к базе данных.
+Traceback (most recent call last):
+  File "H:\PythonProject32\src\health\health.py", line 13, in health_check_db
+    await uow.users.ping()
+  File "H:\PythonProject32\src\repositories\base.py", line 17, in ping
+    await self.session.execute(text("SELECT 1"))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\orm\session.py", line 2351, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\orm\session.py", line 2239, in _execute_internal
+    conn = self._connection_for_bind(bind)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\orm\session.py", line 2108, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in _connection_for_bind
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\orm\session.py", line 1187, in _connection_for_bind
+    conn = bind.connect()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\base.py", line 3293, in connect
+    return self._connection_cls(self)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\base.py", line 143, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\base.py", line 3317, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\impl.py", line 177, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\impl.py", line 175, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 955, in connect
+    await_only(creator_fn(*arg, **kw)),
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\asyncpg\connection.py", line 2443, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<22 lines>...
+    )
+    ^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\asyncpg\connect_utils.py", line 1249, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+    ...<2 lines>...
+    )
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\asyncpg\connect_utils.py", line 1218, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\asyncpg\connect_utils.py", line 1054, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\asyncpg\connect_utils.py", line 1099, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\asyncpg\connect_utils.py", line 969, in _create_ssl_connection
+    tr, pr = await loop.create_connection(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        host, port)
+        ^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1160, in create_connection
+    raise exceptions[0]
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1137, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+        exceptions, addrinfo, laddr_infos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1040, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 726, in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 804, in _poll
+    value = callback(transferred, key, ov)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 600, in finish_connect
+    ov.getresult()
+    ~~~~~~~~~~~~^^
+ConnectionRefusedError: [WinError 1225] Удаленный компьютер отклонил это сетевое подключение
+2026-06-22 14:32:51,789 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x0000014F84CCC6E0>
+2026-06-22 14:32:51,790 | ERROR | asyncio | Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x0000014F84DB9670>, 79928.726442)])']
+connector: <aiohttp.connector.TCPConnector object at 0x0000014F84CB3620>
+2026-06-22 14:42:24,020 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-22 14:42:55,530 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-22 14:42:59,804 | ERROR | H:\PythonProject32\src\logger.py | Ошибка подключение к базе данных.
+Traceback (most recent call last):
+  File "H:\PythonProject32\src\health\health.py", line 13, in health_check_db
+    await uow.users.ping()
+  File "H:\PythonProject32\src\repositories\base.py", line 17, in ping
+    await self.session.execute(text("SELECT 1"))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\orm\session.py", line 2351, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\orm\session.py", line 2239, in _execute_internal
+    conn = self._connection_for_bind(bind)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\orm\session.py", line 2108, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in _connection_for_bind
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\orm\session.py", line 1187, in _connection_for_bind
+    conn = bind.connect()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\base.py", line 3293, in connect
+    return self._connection_cls(self)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\base.py", line 143, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\base.py", line 3317, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\impl.py", line 177, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\impl.py", line 175, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 955, in connect
+    await_only(creator_fn(*arg, **kw)),
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\asyncpg\connection.py", line 2443, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<22 lines>...
+    )
+    ^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\asyncpg\connect_utils.py", line 1249, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+    ...<2 lines>...
+    )
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\asyncpg\connect_utils.py", line 1218, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\asyncpg\connect_utils.py", line 1054, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\asyncpg\connect_utils.py", line 1099, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\asyncpg\connect_utils.py", line 969, in _create_ssl_connection
+    tr, pr = await loop.create_connection(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        host, port)
+        ^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1160, in create_connection
+    raise exceptions[0]
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1137, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+        exceptions, addrinfo, laddr_infos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1040, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 726, in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 804, in _poll
+    value = callback(transferred, key, ov)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 600, in finish_connect
+    ov.getresult()
+    ~~~~~~~~~~~~^^
+ConnectionRefusedError: [WinError 1225] Удаленный компьютер отклонил это сетевое подключение
+2026-06-22 14:43:00,456 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x0000027E846EC6E0>
+2026-06-22 14:43:00,456 | ERROR | asyncio | Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x0000027E84266390>, 80537.3903684)])']
+connector: <aiohttp.connector.TCPConnector object at 0x0000027E846CF620>
+2026-06-22 14:46:57,558 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-22 14:47:01,797 | ERROR | H:\PythonProject32\src\logger.py | Ошибка подключение к базе данных.
+Traceback (most recent call last):
+  File "H:\PythonProject32\src\health\health.py", line 13, in health_check_db
+    await uow.users.ping()
+  File "H:\PythonProject32\src\repositories\base.py", line 17, in ping
+    await self.session.execute(text("SELECT 1"))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\orm\session.py", line 2351, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\orm\session.py", line 2239, in _execute_internal
+    conn = self._connection_for_bind(bind)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\orm\session.py", line 2108, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in _connection_for_bind
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\orm\session.py", line 1187, in _connection_for_bind
+    conn = bind.connect()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\base.py", line 3293, in connect
+    return self._connection_cls(self)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\base.py", line 143, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\base.py", line 3317, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\impl.py", line 177, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\impl.py", line 175, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 955, in connect
+    await_only(creator_fn(*arg, **kw)),
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\asyncpg\connection.py", line 2443, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<22 lines>...
+    )
+    ^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\asyncpg\connect_utils.py", line 1249, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+    ...<2 lines>...
+    )
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\asyncpg\connect_utils.py", line 1218, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\asyncpg\connect_utils.py", line 1054, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\asyncpg\connect_utils.py", line 1099, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\asyncpg\connect_utils.py", line 969, in _create_ssl_connection
+    tr, pr = await loop.create_connection(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        host, port)
+        ^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1160, in create_connection
+    raise exceptions[0]
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1137, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+        exceptions, addrinfo, laddr_infos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1040, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 726, in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 804, in _poll
+    value = callback(transferred, key, ov)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 600, in finish_connect
+    ov.getresult()
+    ~~~~~~~~~~~~^^
+ConnectionRefusedError: [WinError 1225] Удаленный компьютер отклонил это сетевое подключение
+2026-06-22 14:47:02,376 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x000002059E9DC6E0>
+2026-06-22 14:47:02,376 | ERROR | asyncio | Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x000002059EAE5C10>, 80779.405303)])']
+connector: <aiohttp.connector.TCPConnector object at 0x000002059E9BF620>
+2026-06-22 14:48:37,412 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-22 14:48:40,477 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-22 14:49:14,065 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x000001326BE1C590>
+2026-06-22 14:49:19,983 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-22 14:49:20,243 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-22 14:49:22,395 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-22 14:49:22,403 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-22 14:49:22,405 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-22 14:49:47,959 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x00000242D91FC590>
+2026-06-22 14:49:52,845 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-22 14:49:53,121 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-22 14:49:53,360 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-22 14:49:53,365 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-22 14:49:53,366 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-22 14:50:16,719 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x0000025BC57DC590>
+2026-06-22 14:50:21,919 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-22 14:50:22,120 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-22 14:50:22,234 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-22 14:50:22,239 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-22 14:50:22,242 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-22 14:51:11,868 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-22 14:51:12,115 | INFO | H:\PythonProject32\src\logger.py | Успешный запуск приложения
+2026-06-22 14:51:15,440 | INFO | guard_core | Security pipeline initialized with 17 checks: ['route_config', 'emergency_mode', 'https_enforcement', 'request_logging', 'request_size_content', 'required_headers', 'authentication', 'referrer', 'custom_validators', 'time_window', 'cloud_ip_refresh', 'ip_security', 'cloud_provider', 'user_agent', 'rate_limit', 'suspicious_activity', 'custom_request']
+2026-06-22 14:51:15,448 | INFO | guard_core.handlers.redis | Redis connection established
+2026-06-22 14:51:15,450 | INFO | guard_core.handlers.ratelimit | Rate limiting Lua script loaded successfully
+2026-06-24 07:23:51,955 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-24 07:23:53,293 | DEBUG | aiosqlite | executing <function connect.<locals>.connector at 0x00000150922722A0>
+2026-06-24 07:23:53,298 | DEBUG | aiosqlite | operation <function connect.<locals>.connector at 0x00000150922722A0> completed
+2026-06-24 07:23:53,299 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x00000150922866B0>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x000001508DBF6E80>, deterministic=True)
+2026-06-24 07:23:53,300 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x00000150922866B0>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x000001508DBF6E80>, deterministic=True) completed
+2026-06-24 07:23:53,300 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x00000150922866B0>, 'floor', 1, <built-in function floor>, deterministic=True)
+2026-06-24 07:23:53,300 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x00000150922866B0>, 'floor', 1, <built-in function floor>, deterministic=True) completed
+2026-06-24 07:23:53,301 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x00000150922866B0>)
+2026-06-24 07:23:53,301 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x00000150922866B0>) completed
+2026-06-24 07:23:53,301 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x0000015092213D40>, 'PRAGMA read_uncommitted', [])
+2026-06-24 07:23:53,305 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x0000015092213D40>, 'PRAGMA read_uncommitted', []) completed
+2026-06-24 07:23:53,305 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x0000015092213D40>)
+2026-06-24 07:23:53,306 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x0000015092213D40>) completed
+2026-06-24 07:23:53,306 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x0000015092213D40>)
+2026-06-24 07:23:53,306 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x0000015092213D40>) completed
+2026-06-24 07:23:53,306 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x00000150922866B0>)
+2026-06-24 07:23:53,306 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x00000150922866B0>) completed
+2026-06-24 07:23:53,308 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x00000150922866B0>)
+2026-06-24 07:23:53,309 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x00000150922866B0>) completed
+2026-06-24 07:23:53,309 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x00000150922A0340>, 'SELECT 1', ())
+2026-06-24 07:23:53,311 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x00000150922A0340>, 'SELECT 1', ()) completed
+2026-06-24 07:23:53,311 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x00000150922A0340>)
+2026-06-24 07:23:53,312 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x00000150922A0340>) completed
+2026-06-24 07:23:53,312 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x00000150922A0340>)
+2026-06-24 07:23:53,313 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x00000150922A0340>) completed
+2026-06-24 07:23:53,313 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x00000150922866B0>)
+2026-06-24 07:23:53,313 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x00000150922866B0>) completed
+2026-06-24 07:23:53,313 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x00000150922866B0>)
+2026-06-24 07:23:53,313 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x00000150922866B0>) completed
+2026-06-24 07:23:55,334 | ERROR | H:\PythonProject32\src\logger.py | Ошибка подключения к редису.
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\connection.py", line 577, in connect
+    await self.retry.call_with_retry(
+        lambda: self._connect(), lambda error: self.disconnect()
+    )
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\retry.py", line 59, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\connection.py", line 922, in _connect
+    reader, writer = await asyncio.open_connection(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **self._connection_arguments()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\streams.py", line 48, in open_connection
+    transport, _ = await loop.create_connection(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        lambda: protocol, host, port, **kwds)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1155, in create_connection
+    raise exceptions[0]
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1137, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+        exceptions, addrinfo, laddr_infos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1040, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 726, in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 804, in _poll
+    value = callback(transferred, key, ov)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 600, in finish_connect
+    ov.getresult()
+    ~~~~~~~~~~~~^^
+ConnectionRefusedError: [WinError 1225] Удаленный компьютер отклонил это сетевое подключение
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "H:\PythonProject32\src\health\health.py", line 25, in health_check_redis
+    await redis_manager.ping()
+  File "H:\PythonProject32\src\connectors\redis_connector.py", line 30, in ping
+    await self.redis.set(name="test", value="test", ex=datetime.timedelta(seconds=1))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\client.py", line 513, in execute_command
+    conn = self.connection or await pool.get_connection(command_name, **options)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\connection.py", line 1375, in get_connection
+    await connection.connect()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\connection.py", line 585, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 22 connecting to 127.0.0.1:6379. 22.
+2026-06-24 07:23:59,018 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x000001509227ECF0>
+2026-06-24 07:23:59,019 | ERROR | asyncio | Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x000001509235EDB0>, 62629.3969981)])']
+connector: <aiohttp.connector.TCPConnector object at 0x000001509227F4D0>
+2026-06-24 18:32:57,329 | DEBUG | asyncio | Using proactor: IocpProactor
+2026-06-24 18:32:57,671 | DEBUG | aiosqlite | executing <function connect.<locals>.connector at 0x0000025110E722A0>
+2026-06-24 18:32:57,676 | DEBUG | aiosqlite | operation <function connect.<locals>.connector at 0x0000025110E722A0> completed
+2026-06-24 18:32:57,677 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x0000025110E866B0>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x000002510C7F6E80>, deterministic=True)
+2026-06-24 18:32:57,677 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x0000025110E866B0>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x000002510C7F6E80>, deterministic=True) completed
+2026-06-24 18:32:57,678 | DEBUG | aiosqlite | executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x0000025110E866B0>, 'floor', 1, <built-in function floor>, deterministic=True)
+2026-06-24 18:32:57,678 | DEBUG | aiosqlite | operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x0000025110E866B0>, 'floor', 1, <built-in function floor>, deterministic=True) completed
+2026-06-24 18:32:57,678 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x0000025110E866B0>)
+2026-06-24 18:32:57,678 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x0000025110E866B0>) completed
+2026-06-24 18:32:57,678 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x0000025110E13D40>, 'PRAGMA read_uncommitted', [])
+2026-06-24 18:32:57,683 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x0000025110E13D40>, 'PRAGMA read_uncommitted', []) completed
+2026-06-24 18:32:57,683 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x0000025110E13D40>)
+2026-06-24 18:32:57,683 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x0000025110E13D40>) completed
+2026-06-24 18:32:57,684 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x0000025110E13D40>)
+2026-06-24 18:32:57,684 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x0000025110E13D40>) completed
+2026-06-24 18:32:57,684 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x0000025110E866B0>)
+2026-06-24 18:32:57,685 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x0000025110E866B0>) completed
+2026-06-24 18:32:57,687 | DEBUG | aiosqlite | executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x0000025110E866B0>)
+2026-06-24 18:32:57,688 | DEBUG | aiosqlite | operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x0000025110E866B0>) completed
+2026-06-24 18:32:57,688 | DEBUG | aiosqlite | executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x0000025110EA0340>, 'SELECT 1', ())
+2026-06-24 18:32:57,692 | DEBUG | aiosqlite | operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x0000025110EA0340>, 'SELECT 1', ()) completed
+2026-06-24 18:32:57,692 | DEBUG | aiosqlite | executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x0000025110EA0340>)
+2026-06-24 18:32:57,692 | DEBUG | aiosqlite | operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x0000025110EA0340>) completed
+2026-06-24 18:32:57,692 | DEBUG | aiosqlite | executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x0000025110EA0340>)
+2026-06-24 18:32:57,693 | DEBUG | aiosqlite | operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x0000025110EA0340>) completed
+2026-06-24 18:32:57,693 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x0000025110E866B0>)
+2026-06-24 18:32:57,693 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x0000025110E866B0>) completed
+2026-06-24 18:32:57,694 | DEBUG | aiosqlite | executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x0000025110E866B0>)
+2026-06-24 18:32:57,694 | DEBUG | aiosqlite | operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x0000025110E866B0>) completed
+2026-06-24 18:32:59,721 | ERROR | H:\PythonProject32\src\logger.py | Ошибка подключения к редису.
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\connection.py", line 577, in connect
+    await self.retry.call_with_retry(
+        lambda: self._connect(), lambda error: self.disconnect()
+    )
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\retry.py", line 59, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\connection.py", line 922, in _connect
+    reader, writer = await asyncio.open_connection(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **self._connection_arguments()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\streams.py", line 48, in open_connection
+    transport, _ = await loop.create_connection(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        lambda: protocol, host, port, **kwds)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1155, in create_connection
+    raise exceptions[0]
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1137, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+        exceptions, addrinfo, laddr_infos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1040, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 726, in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 804, in _poll
+    value = callback(transferred, key, ov)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 600, in finish_connect
+    ov.getresult()
+    ~~~~~~~~~~~~^^
+ConnectionRefusedError: [WinError 1225] Удаленный компьютер отклонил это сетевое подключение
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "H:\PythonProject32\src\health\health.py", line 25, in health_check_redis
+    await redis_manager.ping()
+  File "H:\PythonProject32\src\connectors\redis_connector.py", line 30, in ping
+    await self.redis.set(name="test", value="test", ex=datetime.timedelta(seconds=1))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\client.py", line 513, in execute_command
+    conn = self.connection or await pool.get_connection(command_name, **options)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\connection.py", line 1375, in get_connection
+    await connection.connect()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\redis\asyncio\connection.py", line 585, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 22 connecting to 127.0.0.1:6379. 22.
+2026-06-24 18:33:01,827 | ERROR | asyncio | Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x0000025110E7ACF0>
+2026-06-24 18:33:01,828 | ERROR | asyncio | Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x0000025110F5EDB0>, 22149.5597912)])']
+connector: <aiohttp.connector.TCPConnector object at 0x0000025110E7B4D0>
