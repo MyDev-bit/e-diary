@@ -1,4 +1,7 @@
 .venv/
 .env
+src/__pycache__
+src/e_diary.egg_info
+build
 database.db
 storage/*
