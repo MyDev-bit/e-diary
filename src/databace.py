@@ -5,8 +5,7 @@ from sqlalchemy.orm import DeclarativeBase
 from src.config import settings
 
 engine = create_async_engine(str(settings.DB.url))
-
-
+    
 
 async_session_maker = async_sessionmaker(engine, expire_on_commit=True)
 engine_null_pool = create_async_engine(str(settings.DB.url), poolclass=NullPool)

@@ -1,7 +1,6 @@
 from sqladmin.authentication import AuthenticationBackend
 from starlette.requests import Request
 
-from src.config import settings
 from src.databace import async_session_maker
 from src.dto.users import UserLoginDTO
 from src.exceptions import InvalidCred
