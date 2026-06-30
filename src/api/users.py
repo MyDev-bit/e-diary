@@ -41,7 +41,7 @@ async def register_user(users_add: UserLoginDTO, response: Response, uow: UowDep
 
     expire = datetime.datetime.now(datetime.UTC) + timedelta(hours=4)
     response.set_cookie(
-        key="s_id", value=new_session.session_id, expires=expire, httponly=True, secure=True,
+        key="s_id", value=new_session.session_id, expires=expire, httponly=True,
     )
     return UserSchema(user_name=new_user.user_name, user_id=new_user.user_id)
 
@@ -73,7 +73,6 @@ async def login_user(login_dto: UserLoginDTO, response: Response, uow: UowDep):
         value=session_id,
         expires=datetime.datetime.now(datetime.UTC) + timedelta(hours=4),
         httponly=True,
-        secure=True,
     )
     return UserProfileDTO(
         user_name=user.user_name, class_id=user.class_id, user_status=user.user_status,

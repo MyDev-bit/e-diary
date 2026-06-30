@@ -73,8 +73,8 @@ async def check_valid_session(request: Request, call_next):
         response.delete_cookie("c_id")
     return response
 
-
-app.add_middleware(SecurityMiddleware, config=config)
+if settings.MODE == "PROD":
+    app.add_middleware(SecurityMiddleware, config=config)
 app.add_middleware(analysis.AnalysisMiddleware)
 app.include_router(auth_router)
 app.include_router(class_router)
