@@ -51,19 +51,19 @@ class CLIAdapter:
         await auth.register_user(reg_model,user_status=status,user_id=user_id)
         return CLIContext(name=name, password=password,u_id=user_id)
 
-    @utils.exc_handler(utils.ExceptionMainCommand(return_value=False))
+    @utils.exc_handler(handler=utils.ExceptionMainCommand(return_value=False),error=Exception)
     async def delete_user(self,u_id:str) -> bool:
         users = UsersService(self.uow)
         await users.delete_profile(user_id=u_id)
         return True
 
-    @utils.exc_handler(utils.ExceptionMainCommand(return_value=False))
+    @utils.exc_handler(handler=utils.ExceptionMainCommand(return_value=False),error=Exception)
     async def add_class(self,**data) -> bool:
         classes = ClassesService(self.uow)
         await classes.add_class(**data)
         return True
 
-    @utils.exc_handler(utils.ExceptionMainCommand(return_value=False))
+    @utils.exc_handler(handler=utils.ExceptionMainCommand(return_value=False),error=Exception)
     async def delete_class(self,class_id:str) -> bool:
         classes = ClassesService(self.uow)
         await classes.delete_class(class_id=class_id)
