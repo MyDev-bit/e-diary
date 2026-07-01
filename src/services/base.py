@@ -2,5 +2,5 @@ from src.uow import UnitOfWork
 
 
 class BaseService:
-    def __init__(self, uow: UnitOfWork):
+    def __init__(self, uow: UnitOfWork) -> None:
         self.uow = uow

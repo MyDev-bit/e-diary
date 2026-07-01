@@ -35,7 +35,7 @@ class UserEntity(UserSchema):
     class_id: str | None = None
     user_id: str
     user_password: str
-    model_config = SettingsConfigDict(from_attributes=True)
+    model_config = SettingsConfigDict(from_attributes=True,extra="ignore")
 
 
 class ClassIdSchema(BaseModel):

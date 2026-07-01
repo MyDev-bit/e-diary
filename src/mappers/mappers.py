@@ -3,6 +3,7 @@ from src.dto.analysis import AnalysisModel
 from src.dto.classes import ClassesEntity
 from src.dto.likes import LikesEntity
 from src.dto.notification import NotificationsEntity
+from src.dto.schools import SchoolsEntity
 from src.dto.sessions import SessionEntity
 from src.dto.users import UserEntity
 from src.mappers.base import DataMapper
@@ -34,3 +35,6 @@ class NotificationDataMapper(DataMapper):
 
 class AnalysisDataMapper(DataMapper):
     schema = AnalysisModel
+
+class SchoolsDataMapper(DataMapper):
+    schema = SchoolsEntity

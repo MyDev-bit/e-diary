@@ -11,7 +11,7 @@ from src.services.base import BaseService
 
 
 class UsersService(BaseService):
-    async def check_admin_status(self, user_status):
+    async def check_admin_status(self, user_status) -> None:
         if user_status not in consts.admin_roles_for_actions:
             raise NotPermissions
 

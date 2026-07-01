@@ -7,7 +7,7 @@ from src.init import redis_manager
 from src.logger import logger
 
 
-async def health_check_db():
+async def health_check_db() -> None:
     try:
         async for uow in get_unit_of_work():
             await uow.users.ping()
@@ -20,7 +20,7 @@ async def health_check_db():
         raise ConnectError(f"{error}") from e
 
 
-async def health_check_redis():
+async def health_check_redis() -> None:
     try:
         await redis_manager.ping()
     except ConnectionError as e:

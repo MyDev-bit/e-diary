@@ -1,18 +1,14 @@
-from src.repositories.ads import AdsRepository
-from src.repositories.analysis import AnalysisRepository
-from src.repositories.classes import ClassesRepository
-from src.repositories.likes import LikeRepository
-from src.repositories.notifications import NotificationRepository
-from src.repositories.sessions import SessionsRepository
-from src.repositories.users import UserRepository
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from src.repositories import *
 
 
 class UnitOfWork:
-    def __init__(self, session_factory):
+    def __init__(self, session_factory) -> None:
         self.session_factory = session_factory
 
     async def __aenter__(self):
-        self.session = self.session_factory()
+        self.session:AsyncSession = self.session_factory()
         self.users = UserRepository(self.session)
         self.users_sessions = SessionsRepository(self.session)
         self.classes = ClassesRepository(self.session)
@@ -20,11 +16,12 @@ class UnitOfWork:
         self.ads = AdsRepository(self.session)
         self.likes = LikeRepository(self.session)
         self.notifications = NotificationRepository(self.session)
+        self.schools = SchoolsRepository(self.session)
         return self
 
     async def __aexit__(self, *args, **kwargs):
         await self.session.rollback()
         await self.session.close()
 
-    async def commit(self):
+    async def commit(self) -> None:
         await self.session.commit()

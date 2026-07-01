@@ -4,7 +4,7 @@ from src.dto.users import AuthEntity
 
 
 class BaseIntegration:
-    def __init__(self, first_service, second_service):
+    def __init__(self, first_service, second_service) -> None:
         self.f_service = first_service
         self.s_service = second_service
 

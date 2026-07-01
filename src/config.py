@@ -32,7 +32,7 @@ class Settings(BaseSettings):
        parsing_url = db_parser(self)
        return parsing_url
     @property
-    def REDIS_URL(self):
+    def REDIS_URL(self) -> str:
         return f"redis:://{self.REDIS_HOST}:{self.REDIS_PORT}"
 
 

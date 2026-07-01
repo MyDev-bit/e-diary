@@ -19,9 +19,10 @@ def none_exc_handler(error=NotFound):
 
 
 class ExceptionMainCommand:
-    def __init__(self, handler_func=None, exc=None):
+    def __init__(self, handler_func=None, exc=None,return_value=None) -> None:
         self.handler_func = handler_func
         self.raise_exc = exc
+        self.return_value = return_value
 
     async def run(self):
         if self.raise_exc is None:
@@ -30,7 +31,10 @@ class ExceptionMainCommand:
             else:
                 self.handler_func()
         else:
-            raise self.raise_exc
+            if self.return_value:
+                return self.return_value
+            else:
+                raise self.raise_exc
 
 
 def exc_handler[T: ExceptionMainCommand](error: type[Exception], handler: T):
@@ -48,3 +52,5 @@ def exc_handler[T: ExceptionMainCommand](error: type[Exception], handler: T):
         return inner
 
     return wrapper
+
+

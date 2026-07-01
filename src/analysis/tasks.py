@@ -7,7 +7,7 @@ from adapters.init import bot_adapter
 from src.api.dependens import get_unit_of_work
 
 
-async def update_analysis_data():
+async def update_analysis_data() -> None:
     while True:
         all_people_in_day = []
         async with aiofiles.open("analysis.jsonl") as fl:

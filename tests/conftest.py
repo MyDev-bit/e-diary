@@ -8,6 +8,7 @@ from pytest import fixture
 from src.api.dependens import get_unit_of_work
 from src.config import settings
 from src.databace import Base, async_session_maker_null_pool, engine
+from src.dto.classes import ClassDTO
 from src.dto.users import UserLoginDTO, UserSchema
 
 patch("fastapi_cache.decorator.cache",lambda *a,**k:lambda f:f).start()
@@ -15,7 +16,7 @@ from src.main import app
 from src.uow import UnitOfWork
 
 
-async def test_check_mode():
+async def test_check_mode() -> None:
     assert settings.MODE == "TEST"
 
 
@@ -56,9 +57,10 @@ class CookiesContext:
 
 @dataclass
 class TestContext:
-    ac:AsyncClient
-    cookies:CookiesContext
-    response_register:UserSchema
+    ac:AsyncClient = None
+    cookies:CookiesContext = None
+    response_register:UserSchema = None
+    class_entity:ClassDTO = None
 
 @fixture(scope="function")
 async def account(ac):
@@ -71,3 +73,6 @@ async def account(ac):
     print(f"{response.cookies}=")
     yield TestContext(ac=ac,cookies=CookiesContext(**response.cookies),
                       response_register=UserSchema(**response.json()))
+
+
+

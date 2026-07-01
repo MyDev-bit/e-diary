@@ -12,7 +12,7 @@ class db_types(Enum):
 
 
 class UrlSpec:
-    def __init__(self, url, type_db):
+    def __init__(self, url, type_db) -> None:
         self.__url = url
         self.__type_db = type_db
 

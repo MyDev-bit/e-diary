@@ -11,11 +11,11 @@ dp = Dispatcher()
 
 
 @dp.message(Command("chat_id"))
-async def get_chat_id(message: Message):
+async def get_chat_id(message: Message) -> None:
     await message.answer(f"Айди чата: {message.chat.id}")
 
 
-async def main():
+async def main() -> None:
     await dp.start_polling(bot)
 
 

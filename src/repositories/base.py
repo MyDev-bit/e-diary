@@ -10,10 +10,10 @@ class BaseRepository:
     model: type[Base]
     mapper: type[DataMapper]
 
-    def __init__(self, session):
+    def __init__(self, session) -> None:
         self.session: AsyncSession = session
 
-    async def ping(self):
+    async def ping(self) -> None:
         await self.session.execute(text("SELECT 1"))
 
     async def add_data(self, **data):

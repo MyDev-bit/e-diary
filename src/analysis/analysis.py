@@ -17,7 +17,7 @@ else:
 path = pathlib.Path(__file__).parent.parent.parent / "storage"
 
 class AnalysisMiddleware(BaseHTTPMiddleware):
-    def __init__(self, app):
+    def __init__(self, app) -> None:
         self.app = app
 
     async def dispatch_func(self, request: Request, call_next: RequestResponseEndpoint) -> Response:
