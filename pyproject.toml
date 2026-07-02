@@ -77,6 +77,20 @@ dependencies = [
     "wcwidth==0.7.0",
     "yarl==1.23.0",
 ]
+[project.scripts]
+cli = "cli:app"
+
+[tool.setuptools]
+# Явно заставляем сборщик упаковать одиночный файл cli.py из корня
+py-modules = ["cli"]
+
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*","bot*","storage*","tests*","adpaters*"]
+
+[tool.setuptools.editable-wheel]
+mode = "compat"
 
 [tool.ruff]
 # Длина строки (стиль форматирования кода)

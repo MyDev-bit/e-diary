@@ -1,14 +1,22 @@
 import asyncio
+import os
+import subprocess
+from pathlib import Path
 from typing import Annotated
 
+import sys
 import typer
 
+
+
+sys.path.insert(0, str(Path(__file__).parent))
 from adapters.adapters import cli_adapter
 from src.dto.classes import ClassCreateDTO
 
 app = typer.Typer()
-
-
+base_path = Path(__file__).parent
+env_item = os.environ.copy()
+env_item["PYTHONPATH"] = str(base_path)
 @app.command()
 def cli() -> None:
     typer.echo("Админка для управления e_diary")
@@ -43,6 +51,15 @@ def delete_class(class_id:Annotated[str,typer.Option()]) -> None:
     if res:
         typer.echo("Вы успешно удалили класс")
     typer.echo("Произошла ошибка при удалении класса")
+
+@app.command()
+def run() -> None:
+
+    subprocess.run(["python", "main.py"],cwd="src",env=env_item)
+    
+@app.command()
+def test() -> None:
+    subprocess.run(["pytest", "-v"], cwd="tests", env=env_item)
 
 if __name__ == '__main__':
     app()
