@@ -1,5 +1,4 @@
 from dataclasses import dataclass
-from typing import Callable
 from unittest.mock import patch
 from uuid import uuid7
 

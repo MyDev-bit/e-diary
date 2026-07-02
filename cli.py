@@ -1,13 +1,11 @@
 import asyncio
 import os
 import subprocess
+import sys
 from pathlib import Path
 from typing import Annotated
 
-import sys
 import typer
-
-
 
 sys.path.insert(0, str(Path(__file__).parent))
 from adapters.adapters import cli_adapter
