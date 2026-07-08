@@ -6,7 +6,8 @@ from uuid import uuid7
 from aiogram import Bot
 from aiogram.types import FSInputFile
 from pydantic import BaseModel
-
+from src.analysis.dsl.generator import generate_config
+from src.analysis.dsl.migrations.run import run
 from services.auth import AuthService
 from src.databace import async_session_maker
 from src.dto.users import UserLoginDTO
