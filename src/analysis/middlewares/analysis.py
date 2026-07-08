@@ -14,7 +14,7 @@ if sys.version_info < (3,14):
 else:
     from uuid import uuid7
 
-path = pathlib.Path(__file__).parent.parent.parent / "storage"
+path = pathlib.Path(__file__).parent.parent.parent.parent / "storage"
 
 class AnalysisMiddleware(BaseHTTPMiddleware):
     def __init__(self, app) -> None:

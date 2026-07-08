@@ -12,7 +12,6 @@ class UnitOfWork:
         self.users = UserRepository(self.session)
         self.users_sessions = SessionsRepository(self.session)
         self.classes = ClassesRepository(self.session)
-        self.analysis = AnalysisRepository(self.session)
         self.ads = AdsRepository(self.session)
         self.likes = LikeRepository(self.session)
         self.notifications = NotificationRepository(self.session)

@@ -4,7 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 from typing import Annotated
-
+from src.analysis.models.users import model_1
 import typer
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -16,11 +16,11 @@ base_path = Path(__file__).parent
 env_item = os.environ.copy()
 env_item["PYTHONPATH"] = str(base_path)
 @app.command()
-def cli() -> None:
+def info() -> None:
     typer.echo("Админка для управления e_diary")
 
 @app.command()
-def add_user(name:Annotated[str,typer.Option()],
+def add_user( name:Annotated[str,typer.Option()],
               password:Annotated[str,typer.Option()],
         status:Annotated[str,typer.Option()]) -> None:
     data = asyncio.run(cli_adapter.add_user(name, password,status=status))
@@ -41,23 +41,44 @@ def add_class(class_name: Annotated[str,typer.Option()],head_teacher: Annotated[
     res = asyncio.run(cli_adapter.add_class(**model.model_dump()))
     if res:
         typer.echo("Вы успешно добавили класс")
-    typer.echo("Произошла ошибка при добавлении класса")
+    else:
+        typer.echo("Произошла ошибка при добавлении класса")
 
 @app.command()
 def delete_class(class_id:Annotated[str,typer.Option()]) -> None:
     res = asyncio.run(cli_adapter.delete_class(class_id=class_id))
     if res:
         typer.echo("Вы успешно удалили класс")
-    typer.echo("Произошла ошибка при удалении класса")
+
+    else:
+        typer.echo("Произошла ошибка при удалении класса")
 
 @app.command()
 def run() -> None:
-
     subprocess.run(["python", "main.py"],cwd="src",env=env_item)
     
 @app.command()
-def test() -> None:
-    subprocess.run(["pytest", "-v"], cwd="tests", env=env_item)
+def tests(status:Annotated[str,typer.Argument()]) -> None:
+    if status == "run":
+        subprocess.run(["pytest", "-v"], cwd="tests", env=env_item)
+
+@app.command()
+def migrate() -> None:
+    subprocess.run(["python", "-m", "alembic", "upgrade", "head"],env=env_item)
+@app.command()
+def install(what_install:Annotated[str,typer.Argument()]) -> None:
+    if what_install == 'reqs':
+        subprocess.run(
+            ["python", "-m", "pip", "install", "-r", "deps.txt"],
+            env=env_item,
+            check=True,
+    )
+
+@app.command()
+def migrations(funcs:Annotated[str,typer.Argument()],
+               path:Annotated[str,typer.Option()] = None) -> None:
+        if funcs == "create":
+            os.makedirs(f"{path}/migrations",exist_ok=True)
 
 if __name__ == '__main__':
     app()

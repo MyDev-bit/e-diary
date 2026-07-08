@@ -12,7 +12,8 @@ from starlette.middleware.cors import CORSMiddleware
 
 from src.admin import views
 from src.admin.auth import AdminAuth
-from src.analysis import analysis, tasks
+from src.analysis import tasks
+from src.analysis.middlewares import analysis
 from src.api.classes import router as class_router
 from src.api.schools import router as school_router
 from src.api.users import router as auth_router

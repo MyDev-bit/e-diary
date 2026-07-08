@@ -1,6 +1,5 @@
 
 from src.repositories.ads import AdsRepository
-from src.repositories.analysis import AnalysisRepository
 from src.repositories.classes import ClassesRepository
 from src.repositories.likes import LikeRepository
 from src.repositories.notifications import NotificationRepository
