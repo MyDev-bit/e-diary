@@ -1,17 +1,11 @@
 from pathlib import Path
 from src.analysis.dsl.compiler import Compiler
+from src.analysis.dsl.migrations.config import get_item_of_config
+
 
 def run(migrations_path:str,name:str):
-    path = migrations_path/ "config.py"
-    with open(path,"r") as f:
-        context = f.read()
-        item = {}
-        exec(context,item)
-        print(item.get("autogenerate"))
-        Compiler().compile(path=migrations_path ,res=item.get("autogenerate")(),name=name)
+        res = get_item_of_config(migrations_path,"autogenerate")
+        Compiler().compile(path=migrations_path ,res=res,name=name)
 
 
 
-if __name__ == '__main__':
-    path = Path(__file__).parent.parent.parent.parent.parent
-    run(path/"src/analysis/migrations","add_users")

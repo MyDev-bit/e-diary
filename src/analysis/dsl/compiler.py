@@ -1,5 +1,6 @@
 import uuid
 from datetime import datetime, timezone
+from pathlib import Path
 from textwrap import dedent
 
 from src.analysis.dsl import builder as clickhouse
@@ -11,7 +12,7 @@ class Compiler:
         print(res)
         time = str(datetime.now(tz=timezone.utc).isoformat())
         migration_id = uuid.uuid7()
-        file_path =path / "versions" / f"{name}.py"
+        file_path =path / Path("migrations")/ Path("versions") / f"{name}.py"
 
         value_result = [value for value in res.values()]
         for result in value_result:
@@ -21,13 +22,15 @@ class Compiler:
             lines = [
                 "from src.analysis.dsl import builder as clickhouse",
                 "",
-                f'time = "{time}"',
-                f'name = "{name}"',
-                f'uuid = "{migration_id}"',
+                "",
+                "class Settings:",
+                f'  time:str = "{time}"',
+                f'  name:str = "{name}"',
+                f'  uuid:str = "{migration_id}"',
                 "",
                 "",
-                "def up():",
-                "    clickhouse.CreateMigrationTable(",
+                "def up()->str:",
+                "    return clickhouse.CreateMigrationTable(",
                 f'        table_name="{result["table_name"]}",',
                 f'        params="""({params_formatted})""",',
                 f'        engine="{result["engine"]}",',
@@ -35,11 +38,14 @@ class Compiler:
                 "    )",
                 "",
                 "",
-                "def down():",
-                f'    clickhouse.DropTable("{result["table_name"]}")',
+                "def down()->str:",
+                f'    return clickhouse.DropTable("{result["table_name"]}")',
+                " ",
+                "def settings()->type[Settings]:",
+                '    return Settings'
             ]
 
-            # Объединяем строки в готовый текст для записи
+
             write_context = "\n".join(lines)
             with open(file_path,"a") as fl:
                 fl.write(write_context)

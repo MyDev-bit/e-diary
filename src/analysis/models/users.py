@@ -1,7 +1,7 @@
 from src.analysis.dsl import builder as clickhouse
+from src.analysis.database import client
 
-
-metadata = clickhouse.MetaData()
+metadata = clickhouse.MetaData(client)
 
 model_1 = clickhouse.CreateTable(
         database="e_diary",
@@ -14,5 +14,4 @@ model_1 = clickhouse.CreateTable(
         ],
         primary_key="PRIMARY KEY id",
         metadata=metadata)
-
 

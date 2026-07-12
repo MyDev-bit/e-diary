@@ -70,8 +70,13 @@ class CLIAdapter:
         await classes.delete_class(class_id=class_id)
         return True
 
+    async def create_migration_config(self,path):
+        generate_config(path)
+        return True
 
-
+    async def autogenerate(self,path,name):
+        run(migrations_path=path,name=name)
+        return True
 
 async def cli_uow():
     async with UnitOfWork(async_session_maker) as uow:

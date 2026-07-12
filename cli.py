@@ -75,10 +75,16 @@ def install(what_install:Annotated[str,typer.Argument()]) -> None:
     )
 
 @app.command()
-def migrations(funcs:Annotated[str,typer.Argument()],
-               path:Annotated[str,typer.Option()] = None) -> None:
-        if funcs == "create":
-            os.makedirs(f"{path}/migrations",exist_ok=True)
+def migration_create(path:Annotated[str,typer.Argument()]) -> None:
+        asyncio.run(cli_adapter.create_migration_config(path))
+
+
+@app.command()
+def migration_autogenerate(path:Annotated[str,typer.Argument()],
+                           name:Annotated[str,typer.Argument()]) -> None:
+        asyncio.run(cli_adapter.autogenerate(path,name))
+
+
 
 if __name__ == '__main__':
     app()

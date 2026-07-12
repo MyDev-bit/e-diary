@@ -10,8 +10,13 @@ def generate_config(path):
 
     base_format = dedent("""
     metadata = None
+
+    
     def autogenerate():
-        metadata.items()
+        return metadata.items()
+        
+    def get_client():
+        return metadata.client
     """)
 
     os.makedirs(f"{migrations}", exist_ok=True)
@@ -20,6 +25,3 @@ def generate_config(path):
         f.write(base_format)
 
 
-if __name__ == '__main__':
-
-    generate_config(f"src/analysis")

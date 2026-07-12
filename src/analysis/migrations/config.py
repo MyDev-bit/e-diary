@@ -1,4 +1,8 @@
+from src.analysis.models.users import metadata
 
-metadata = None
+metadata = metadata
 def autogenerate():
-    metadata.items()
+    return metadata.items()
+
+def get_client():
+    return metadata.client

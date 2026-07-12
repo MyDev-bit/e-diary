@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/PythonProject32.iml" filepath="$PROJECT_DIR$/.idea/PythonProject32.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/e_diary.iml" filepath="$PROJECT_DIR$/.idea/e_diary.iml" />
     </modules>
   </component>
 </project>

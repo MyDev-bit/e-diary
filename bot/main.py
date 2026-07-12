@@ -15,6 +15,7 @@ async def get_chat_id(message: Message) -> None:
     await message.answer(f"Айди чата: {message.chat.id}")
 
 
+
 async def main() -> None:
     await dp.start_polling(bot)
 
