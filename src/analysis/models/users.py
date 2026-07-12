@@ -12,7 +12,7 @@ model_1 = clickhouse.CreateTable(
             clickhouse.Column("actual_date","Date"),
             clickhouse.Column("analysis_data","Text"),
         ],
-        primary_key="PRIMARY_KEY(id,Int256)",
+        primary_key="PRIMARY KEY id",
         metadata=metadata)
 
 
