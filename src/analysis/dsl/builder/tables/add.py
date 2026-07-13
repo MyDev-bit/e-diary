@@ -18,7 +18,7 @@ class CreateTableBuilder:
     def __call__(self,
                  database,
                  table_name,
-                 columns:list[ColumnBuilder],
+                 columns:list[str],
                  primary_key:str,
                  metadata:MetaData,
                  merge="MergeTree()",

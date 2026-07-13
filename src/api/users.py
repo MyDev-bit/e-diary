@@ -138,7 +138,7 @@ async def delete_confirm(
 
     await redis_manager.delete(f"code::{correct_user.user_id}")
     await redis_manager.set(f"{correct_user.user_id}::delete".encode(), b"1", exp=60, nx=True)
-    return ResponseMessageDTO(status="correct", time=datetime.datetime.now(datetime.UTC))
+    return ResponseMessageDTO(status="correct", time=datetime.datetime.now(datetime.UTC)) #type:ignore
 
 
 @router.delete("/me", status_code=200, response_model=ResponseMessageDTO)

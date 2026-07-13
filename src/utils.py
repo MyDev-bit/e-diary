@@ -3,13 +3,11 @@ from enum import Enum
 from typing import TypeVar
 from pydantic import BaseModel
 
-SqliteType = TypeVar("SqliteType", bound=str)
-PostgresType = TypeVar("PostgresType", bound=str)
 
 
 class db_types(Enum):
-    sqlite: SqliteType = "sqlite"
-    postgres: PostgresType = "postgres"
+    sqlite = "sqlite"
+    postgres = "postgres"
 
 
 class UrlSpec:
@@ -34,7 +32,7 @@ class UrlSpec:
 @dataclass
 class DatabaseSpec:
     url: UrlSpec
-    type: SqliteType | PostgresType
+    type: str
     sync_mode = "sync"
     async_mode = "async"
 

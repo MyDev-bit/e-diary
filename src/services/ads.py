@@ -14,7 +14,7 @@ class AdsService(BaseService):
         if users is None:
             raise NotPermissions
         for user in users:
-            if user.user_id != author_id:
+            if user.user_id != author_id: #type:ignore
                 raise NotPermissions
         uuid_add = str(uuid.uuid4())
         added_news = await self.uow.ads.add_data(

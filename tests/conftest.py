@@ -50,17 +50,17 @@ async def ac():
 
 @dataclass
 class CookiesContext:
-    s_id:str = None
-    _a_uuid:str = None
-    _a_d:str = None
-    language:str = None
+    s_id:str | None = None
+    _a_uuid:str | None = None
+    _a_d:str | None= None
+    language:str | None= None
 
 @dataclass
 class TestContext:
-    ac:AsyncClient = None
-    cookies:CookiesContext = None
-    response_register:UserSchema = None
-    class_entity:ClassDTO = None
+    ac:AsyncClient | None = None
+    cookies:CookiesContext | None= None
+    response_register:UserSchema | None= None
+    class_entity:ClassDTO | None = None
 
 @fixture(scope="function")
 async def account(ac):

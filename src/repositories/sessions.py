@@ -10,7 +10,7 @@ class SessionsRepository(BaseRepository):
     mapper = SessionsDataMapper
 
     async def delete_all_sessions(self, user_id):
-        stmt = delete(self.model).filter(self.model.user_id.in_((user_id,))).returning(self.model)
+        stmt = delete(self.model).filter(self.model.user_id.in_((user_id,))).returning(self.model) #type:ignore
         res = await self.session.execute(stmt)
         models = res.scalars().all()
         if models is None:

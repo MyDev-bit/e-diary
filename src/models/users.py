@@ -10,7 +10,7 @@ class User(Base):
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     user_name: Mapped[str] = mapped_column(unique=True)
     user_password: Mapped[str]
-    user_status: Mapped[consts.roles] = mapped_column(default="no_register")
+    user_status: Mapped[consts.roles] = mapped_column(default="no_register") #type:ignore
     user_id: Mapped[str] = mapped_column(unique=True, nullable=True)
     class_id: Mapped[str] = mapped_column(nullable=True)
 

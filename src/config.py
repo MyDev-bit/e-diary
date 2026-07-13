@@ -51,5 +51,5 @@ class Settings(BaseSettings):
         return f"redis:://{self.REDIS_HOST}:{self.REDIS_PORT}"
 
 
-settings = Settings()
+settings = Settings() #type:ignore
 settings.DB.url(mode=settings.DB.sync_mode)

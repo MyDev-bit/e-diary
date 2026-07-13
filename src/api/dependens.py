@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, Union
 
 from fastapi import Depends, Request
 
@@ -65,7 +65,7 @@ def get_class_cookie(request: Request):
 
 async def get_user_of_class(
     uow: UowDep,
-    user: UserEntity | None = Depends(user_authentication),
+    user: Union[UserEntity,None]  = Depends(user_authentication) , # type:ignore
     class_cookie: str = Depends(get_class_cookie),
 ):
     users = UsersService(uow)

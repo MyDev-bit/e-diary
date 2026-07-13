@@ -11,8 +11,8 @@ class Class(Base):
     class_id: Mapped[str] = mapped_column(nullable=True, unique=True)
     school_id: Mapped[str] = mapped_column(ForeignKey("schools.school_id"))
     class_name: Mapped[str]
-    class_letter: Mapped[consts.letters] = mapped_column(nullable=True)
-    class_level: Mapped[consts.levels] = mapped_column(nullable=True)
+    class_letter: Mapped[consts.letters] = mapped_column(nullable=True) #type:ignore
+    class_level: Mapped[consts.levels] = mapped_column(nullable=True)   #type:ignore
     head_teacher: Mapped[str]
 
     __table_args__ = (
