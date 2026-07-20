@@ -1,8 +1,12 @@
 import asyncio
 import json
+from datetime import datetime
 
 import aiofiles
 import pathlib
+
+from analysis.models.users import model_1
+from src.analysis.dsl.clauses.insert import insert
 from adapters.init import bot_adapter
 from src.api.dependens import get_unit_of_work
 
@@ -16,9 +20,8 @@ async def update_analysis_data() -> None:
                     user_id = json.loads(line)
                     all_people_in_day.append(user_id)
                     max_people_in_day = len(all_people_in_day)
-                    async for uow in get_unit_of_work():
-                        await uow.analysis.add_data(count_people_of_day=max_people_in_day)
-                        await uow.commit()
+                    insert(model_1,count_people_of_day=f"{max_people_in_day}", analysis_data="Аналитка данных за день",
+                           actual_date=datetime.date(datetime.now()).strftime("%Y-%m-%d"))
 
                     await bot_adapter.send_some_document(
                         path, caption="Данные о пользователях за день",

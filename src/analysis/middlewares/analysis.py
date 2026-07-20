@@ -25,11 +25,11 @@ class AnalysisMiddleware(BaseHTTPMiddleware):
         datetime.datetime.now(tz=datetime.UTC)
         analysis_cookie = request.cookies.get("_a_uuid")
         anal_date = request.cookies.get("_a_d")
-
+        open_site_date = datetime.datetime.now()
         if analysis_cookie is None:
             id = str(uuid7())
             language = request.headers.get("Accept-Language").split(",")[0]
-            open_site_date = datetime.datetime.now()
+
             response.set_cookie(
                 key="_a_uuid",
                 value=id,
@@ -48,5 +48,6 @@ class AnalysisMiddleware(BaseHTTPMiddleware):
                     + "\n",
                 )
         if anal_date is None:
+            open_site_date = datetime.datetime.now()
             response.set_cookie(key="_a_d", value=int(open_site_date.timestamp()))
         return response

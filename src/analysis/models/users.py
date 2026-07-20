@@ -1,3 +1,6 @@
+from datetime import datetime
+
+from analysis.dsl.clauses import insert
 from src.analysis.dsl import builder as clickhouse
 from src.analysis.database import client
 

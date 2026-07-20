@@ -1,4 +1,6 @@
 import inspect
+from dataclasses import dataclass
+
 from src.analysis.dsl.builder.columns import ColumnBuilder
 from src.analysis.dsl.insert import InsertMigrations
 
@@ -13,6 +15,11 @@ class MetaData:
 
     def items(self):
         return self.__dict__
+@dataclass
+class CreateTableContextBuilder:
+    sql:str
+    table_name:str
+    metadata:MetaData
 
 class CreateTableBuilder:
     def __call__(self,
@@ -22,7 +29,7 @@ class CreateTableBuilder:
                  primary_key:str,
                  metadata:MetaData,
                  merge="MergeTree()",
-                 ) -> str:
+                 ) -> CreateTableContextBuilder:
 
         sql = f"CREATE TABLE {database}.{table_name}"
         params = "(" + ",\n".join(columns) + ")"
@@ -34,7 +41,8 @@ class CreateTableBuilder:
                              "primary_key":primary_key,
                              "merge":merge,})
 
-        return str(sql+params+engine+primary_key)
+        return CreateTableContextBuilder(sql=str(sql+params+engine+primary_key),
+                                         metadata=metadata,table_name=f"{database}.{table_name}")
 
 class CreateTableMigrationBuilder:
     def __call__(self,
