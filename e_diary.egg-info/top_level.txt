@@ -1,5 +1,0 @@
-bot
-cli
-src
-storage
-tests
