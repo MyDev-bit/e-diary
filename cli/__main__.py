@@ -6,7 +6,9 @@ from pathlib import Path
 from typing import Annotated
 import typer
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from cli import user, classes, env_item
+from env import env_item
+from classes import classes
+from users import user
 from migrations import migration
 
 

@@ -73,3 +73,8 @@ class NotificationModelView(ModelView, model=Notification):
         Notification.notification_uuid,
         Notification.notification_text,
     ]
+
+
+def Models():
+    return [AdsModel,UsersModelView,SessionsModelView
+        ,ClassesModelView,SchoolsModelView,LikesModelView,NotificationModelView]

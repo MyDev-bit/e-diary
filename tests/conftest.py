@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+
 from unittest.mock import patch
 from uuid import uuid7
 
@@ -8,8 +8,8 @@ from pytest import fixture
 from src.api.dependens import get_unit_of_work
 from src.config import settings
 from src.databace import Base, async_session_maker_null_pool, engine
-from src.dto.classes import ClassDTO
 from src.dto.users import UserLoginDTO, UserSchema
+from tests.context import TestContext, CookiesContext
 
 patch("fastapi_cache.decorator.cache",lambda *a,**k:lambda f:f).start()
 from src.main import app
@@ -47,20 +47,6 @@ async def create_tables():
 async def ac():
     async with AsyncClient(transport=ASGITransport(app),base_url="http://test") as ac:
         yield ac
-
-@dataclass
-class CookiesContext:
-    s_id:str | None = None
-    _a_uuid:str | None = None
-    _a_d:str | None= None
-    language:str | None= None
-
-@dataclass
-class TestContext:
-    ac:AsyncClient | None = None
-    cookies:CookiesContext | None= None
-    response_register:UserSchema | None= None
-    class_entity:ClassDTO | None = None
 
 @fixture(scope="function")
 async def account(ac):

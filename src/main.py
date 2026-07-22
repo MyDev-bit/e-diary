@@ -9,7 +9,6 @@ from fastapi_cache.backends.redis import RedisBackend
 from guard import SecurityConfig, SecurityMiddleware
 from sqladmin import Admin
 from starlette.middleware.cors import CORSMiddleware
-
 from src.admin import views
 from src.admin.auth import AdminAuth
 from src.analysis import tasks
@@ -25,6 +24,7 @@ from src.health.health import health_check_db, health_check_redis
 from src.init import redis_manager
 from src.logger import logger
 
+frozenset()
 config = SecurityConfig(
     rate_limit=consts.rate_limit,
     custom_log_file=consts.custom_log_file,

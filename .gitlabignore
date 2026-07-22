@@ -1,0 +1,11 @@
+.venv/
+.env
+src/__pycache__
+src/e_diary.egg_info
+build
+database.db
+storage/*
+dist/
+.idea
+__pycache__
+tests/__pycache__
