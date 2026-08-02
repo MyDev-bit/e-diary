@@ -1,5 +1,6 @@
 .venv/
 .env
+.env.test
 src/__pycache__
 src/e_diary.egg_info
 build
@@ -9,4 +10,4 @@ dist/
 .idea
 __pycache__
 tests/__pycache__
-.env.test
+
