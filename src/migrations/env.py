@@ -8,8 +8,10 @@ from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from src.config import settings
-from src.databace import Base
-from src.models import *  #noqa:F403
+
+# pyrefly: ignore [missing-import]
+from src.core.databace import Base
+from src.models import *
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

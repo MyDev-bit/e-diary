@@ -1,13 +1,15 @@
+import sys
 from pathlib import Path
 from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from src.utils import DatabaseSpec, db_parser, db_types, ClickHouseURL
+# pyrefly: ignore [missing-import]
+sys.path.insert(0,str(Path(__file__).parent.parent))
+from src.systems.dto import ClickHouseURL, RedisURL
+from src.utils import DatabaseSpec, db_parser, db_types
 
 env_path = Path(__file__).parent.parent
-
-
 
 
 
@@ -30,7 +32,10 @@ class Settings(BaseSettings):
     CLICK_HOUSE_USER:str
     CLICK_HOUSE_PASSWORD:str
     CLICK_HOUSE_DB_NAME:str
-    model_config = SettingsConfigDict(env_file=env_path / ".env", extra="ignore")
+    ROOT_NAME:str
+    ROOT_PASS:str
+    ROOT_STATUS:str
+    model_config = SettingsConfigDict(env_file=env_path/".env", extra="ignore")
 
     @property
     def DB(self) -> DatabaseSpec:
@@ -47,9 +52,17 @@ class Settings(BaseSettings):
             password=self.CLICK_HOUSE_PASSWORD,
         )
     @property
-    def REDIS_URL(self) -> str:
-        return f"redis:://{self.REDIS_HOST}:{self.REDIS_PORT}"
+    def REDIS_URL(self) -> RedisURL:
+        return RedisURL(
+            port=self.REDIS_PORT,
+            host=self.REDIS_HOST,
+            link=f"redis://{self.REDIS_HOST}:{self.REDIS_PORT}"
+        )
 
 
 settings = Settings() #type:ignore
 settings.DB.url(mode=settings.DB.sync_mode)
+
+
+if __name__ == '__main__':
+    settings = Settings()

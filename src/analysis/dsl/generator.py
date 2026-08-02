@@ -3,7 +3,7 @@ from pathlib import Path
 from textwrap import dedent
 
 
-def generate_config(path):
+def generate_config(path) -> None:
     base_path = Path(__file__).parent.parent.parent.parent
     path = base_path / path
     migrations = os.path.join(path,"migrations")
@@ -21,7 +21,7 @@ def generate_config(path):
 
     os.makedirs(f"{migrations}", exist_ok=True)
     os.makedirs(f"{os.path.join(migrations,"versions")}", exist_ok=True)
-    with open(f"{os.path.join(migrations,"config.py")}",'w') as f:
+    with open(f"{os.path.join(migrations,"config.py")}","w") as f:
         f.write(base_format)
 
 

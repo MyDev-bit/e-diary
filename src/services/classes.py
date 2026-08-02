@@ -10,16 +10,22 @@ from src.services.utils import ExceptionMainCommand
 
 
 class ClassesService(BaseService):
+    # pyrefly: ignore [missing-attribute]
+    @utils.operational_exc_handler()
     @utils.none_exc_handler()
     async def get_all_classes(self):
         all_classes = await self.uow.classes.get_all()
         return all_classes
 
+    # pyrefly: ignore [missing-attribute]
+    @utils.operational_exc_handler()
     @utils.none_exc_handler()
     async def get_class_by_user_id(self, **filters):
         class_entity = await self.uow.classes.get_item_by_filter(**filters)
         return class_entity
 
+    # pyrefly: ignore [missing-attribute]
+    @utils.operational_exc_handler()
     @utils.none_exc_handler()
     async def update_class(self, data: BaseModel, exclude_unset: bool = False, **filters):
         updated_class_entity = await self.uow.classes.update_data(
@@ -28,6 +34,8 @@ class ClassesService(BaseService):
         await self.uow.commit()
         return updated_class_entity
 
+    # pyrefly: ignore [missing-attribute]
+    @utils.operational_exc_handler()
     @utils.exc_handler(IntegrityError, ExceptionMainCommand(exc=NotWroteAllData))
     async def add_class(self, **data):
         class_id = str(uuid.uuid4())
@@ -35,12 +43,16 @@ class ClassesService(BaseService):
         await self.uow.commit()
         return updated_class
 
+    # pyrefly: ignore [missing-attribute]
+    @utils.operational_exc_handler()
     @utils.none_exc_handler()
     async def delete_class(self, class_id: str):
         deleted_class = await self.uow.classes.delete_entity(class_id=class_id)
         await self.uow.commit()
         return deleted_class
 
+    # pyrefly: ignore [missing-attribute]
+    @utils.operational_exc_handler()
     @utils.none_exc_handler()
     async def get_all_with_filter_status(
         self, class_id: str, need_status: list[str], user_class_id: str | None = None,
@@ -51,3 +63,9 @@ class ClassesService(BaseService):
             class_id=class_id, need_status=need_status,
         )
         return all_students_in_class
+
+    async def get_paginated_class(self,per_page: int | None= None,
+                                  page: int | None= None):
+        # pyrefly: ignore [missing-attribute]
+        res = await self.uow.classes.get_paginated_classes(per_page=per_page, page=page)
+        return res

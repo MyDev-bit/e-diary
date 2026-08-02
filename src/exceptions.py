@@ -58,5 +58,10 @@ class UserInClass(ServerError):
         self.detail = "Пользователь уже состоит в классе"
 
 
+class ServerInMaintenance(ServerError):
+    def __init__(self) -> None:
+        self.status_code  = 503
+        self.detail = "Сервер на тех обслуживании"
+
 class ConnectError(Exception):
     pass

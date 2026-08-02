@@ -1,18 +1,16 @@
-import inspect
 from dataclasses import dataclass
-
-from src.analysis.dsl.builder.columns import ColumnBuilder
-from src.analysis.dsl.insert import InsertMigrations
 
 
 class MetaData:
-    def __init__(self,client):
+    def __init__(self,client) -> None:
         self.client = client
 
 
     def __call__(self, key,value):
         setattr(self,key,value)
 
+    def run(self,stmt):
+        self.client.command(stmt)
     def items(self):
         return self.__dict__
 @dataclass
@@ -39,7 +37,7 @@ class CreateTableBuilder:
                                     "params":params.replace("\n",""),
                                     "engine":engine.replace("\n",""),
                              "primary_key":primary_key,
-                             "merge":merge,})
+                             "merge":merge})
 
         return CreateTableContextBuilder(sql=str(sql+params+engine+primary_key),
                                          metadata=metadata,table_name=f"{database}.{table_name}")

@@ -68,3 +68,8 @@ class AuthEntity(BaseModel):
 
 class CheckCodeDTO(BaseModel):
     code: str
+
+
+class AddUserStaffDTO(BaseModel):
+    user_id:str
+    user_status:str

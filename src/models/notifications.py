@@ -1,7 +1,8 @@
 from sqlalchemy import ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column
 
-from src.databace import Base
+# pyrefly: ignore [missing-import]
+from src.core.databace import Base
 
 
 class Notification(Base):

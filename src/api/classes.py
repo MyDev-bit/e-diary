@@ -2,9 +2,10 @@ import datetime
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Path
+from fastapi import APIRouter, Depends, Path, Query
 from starlette.responses import Response
 
+from services.integrations import UsersIntegration
 from src.api.dependens import UowDep, admin_checker, get_user_of_class, user_authentication
 from src.dto.ads import AdNewsDTO, AdResponseDTO
 from src.dto.classes import (
@@ -16,7 +17,6 @@ from src.dto.classes import (
 )
 from src.dto.response import ResponseMessageDTO
 from src.dto.users import UserEntity
-from src.integrations import UsersIntegration
 from src.services.ads import AdsService
 from src.services.classes import ClassesService
 from src.services.likes import LikesService
@@ -27,9 +27,12 @@ router = APIRouter(tags=["classes"], prefix="/classes")
 
 
 @router.get("/", dependencies=[Depends(user_authentication)], response_model=list[ClassDTO])
-async def get_classes(uow: UowDep):
+async def get_classes(uow: UowDep,
+                      page:int | None= Query(default=None),
+                      page_size:int | None = Query(default=None)):
     classes = ClassesService(uow)
-    all_classes = await classes.get_all_classes()
+    # pyrefly: ignore [missing-attribute]
+    all_classes = await classes.get_paginated_class(per_page=page_size,page=page)
     return [ClassDTO.model_validate(class_obj) for class_obj in all_classes]
 
 
@@ -86,6 +89,7 @@ async def create_class(
     new_class = await user_integration.add_class(
         user_status=user.user_status, **create_dto.model_dump(),
     )
+
     return ClassDTO.model_validate(new_class)
 
 
@@ -161,6 +165,7 @@ async def get_all_ads(uow: UowDep, user: UserEntity = Depends(get_user_of_class)
     news = AdsService(uow)
     print(user.class_id)
     return [
+        # pyrefly: ignore [bad-argument-type]
         AdResponseDTO.model_validate(news) for news in await news.get_news(class_id=user.class_id)
     ]
 
@@ -168,6 +173,7 @@ async def get_all_ads(uow: UowDep, user: UserEntity = Depends(get_user_of_class)
 @router.post("/ads", response_model=AdNewsDTO, status_code=201)
 async def ad_news(uow: UowDep, ad_dto: AdNewsDTO, user: UserEntity = Depends(get_user_of_class)):
     news = AdsService(uow)
+    # pyrefly: ignore [bad-argument-type]
     added_new = await news.add_news(data=ad_dto, class_id=user.class_id, author_id=user.user_id)
     print(f"{added_new=}")
     return AdNewsDTO.model_validate(added_new)
@@ -176,6 +182,7 @@ async def ad_news(uow: UowDep, ad_dto: AdNewsDTO, user: UserEntity = Depends(get
 @router.get("/ads/{ad_id}", response_model=AdNewsDTO)
 async def get_ad(ad_id: str, uow: UowDep, user: UserEntity = Depends(get_user_of_class)):
     news = AdsService(uow)
+    # pyrefly: ignore [bad-argument-type]
     current_news = await news.get_certain_news(class_id=user.class_id, ad_id=ad_id)
     return AdNewsDTO.model_validate(current_news)
 
@@ -186,6 +193,7 @@ async def like_post(ad_id: str, uow: UowDep, user: UserEntity = Depends(get_user
     notification = NotificationService(uow)
     ads = AdsService(uow)
     await likes.add_like(user_id=user.user_id, like_count=1, ad_id=ad_id)
+    # pyrefly: ignore [bad-argument-type]
     current_ad = await ads.get_certain_news(class_id=user.class_id, ad_id=ad_id)
     await notification.add_notif(
         notification_user_uuid=current_ad.ad_author_id,

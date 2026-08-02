@@ -1,13 +1,14 @@
 import asyncio
 import sys
 from pathlib import Path
+from typing import Annotated
 
 import typer
-from typing import Annotated
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+# pyrefly: ignore [missing-import]
 from adapters.adapters import cli_adapter
 from src.dto.classes import ClassCreateDTO
-
 
 classes = typer.Typer()
 @classes.command("add")

@@ -15,7 +15,9 @@ class ClassesEntity(BaseModel):
 
 
 class ClassParams(BaseModel):
+    # pyrefly: ignore [bad-assignment]
     class_letter: consts.letters | str = Field(None)
+    # pyrefly: ignore [bad-assignment]
     class_level: consts.levels | str = Field(None)
 
     model_config = SettingsConfigDict(from_attributes=True)
@@ -42,6 +44,9 @@ class GetStudentsEntity(BaseModel):
 class UpdateModel(ClassParams):
     class_id: str
 
+class UpdateClassModel(BaseModel):
+    class_id: str
+    model_config = SettingsConfigDict(from_attributes=True)
 
 class ClassCreateDTO(ClassDTO):
     school_id: str

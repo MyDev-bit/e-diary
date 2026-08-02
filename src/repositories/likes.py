@@ -5,4 +5,5 @@ from src.repositories.base import BaseRepository
 
 class LikeRepository(BaseRepository):
     model = Like
+    # pyrefly: ignore [bad-assignment]
     mapper = LikesDataMapper

@@ -1,3 +1,3 @@
 from .builder import *
 
-__all__ = ["CreateTable","DropTable","Column"]
+__all__ = ["Column", "CreateTable", "DropTable","add_database"]

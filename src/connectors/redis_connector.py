@@ -1,4 +1,5 @@
 import datetime
+from typing import Self
 
 from redis.asyncio import Redis
 
@@ -8,8 +9,9 @@ class RedisManager:
         self.host = host
         self.port = port
 
-    async def connect(self) -> None:
+    async def connect(self) -> Self:
         self.redis = Redis(host=self.host, port=self.port)
+        return self
 
     async def delete(self, key: str) -> None:
         await self.redis.delete(key)
@@ -18,6 +20,7 @@ class RedisManager:
         self.pubsub = self.redis.pubsub()
 
     async def publish(self, channel, message) -> None:
+        # pyrefly: ignore [bad-argument-count]
         self.redis.pubsub(channel, message)
 
     async def receive(self, channel):
@@ -38,3 +41,6 @@ class RedisManager:
     async def close(self) -> None:
         if self.redis:
             await self.redis.close()
+
+
+

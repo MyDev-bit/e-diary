@@ -5,4 +5,5 @@ from src.repositories.base import BaseRepository
 
 class SchoolsRepository(BaseRepository):
     model = School
+    # pyrefly: ignore [bad-assignment]
     mapper = SchoolsDataMapper

@@ -1,10 +1,11 @@
 from redis.exceptions import ConnectionError
 
+# pyrefly: ignore [missing-import]
 from adapters.init import bot_adapter
+from core.logger import logger
 from src.api.dependens import get_unit_of_work
 from src.exceptions import ConnectError
 from src.init import redis_manager
-from src.logger import logger
 
 
 async def health_check_db() -> None:

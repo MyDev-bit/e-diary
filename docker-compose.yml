@@ -5,24 +5,30 @@ services:
     restart: always
     environment:
       POSTGRES_USER: ${DB_USER}
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_PASSWORD: ${DB_PASS}
       POSTGRES_DB: ${DB_NAME}
+
     ports:
-      - "5432:5432"
+      - "7432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./init-scripts:/docker-entrypoint-initdb.d
+    env_file:
+      - ".env"
+    networks:
+      - postgres-net
 
   redis:
     image: redis:7.2-alpine
     container_name: redis_cache
     restart: always
     ports:
-      - "6379:6379"
+      - "8379:6379"
     command: redis-server /usr/local/etc/redis/redis.conf
     volumes:
       - redisdata:/data
-      - ./redis.conf:/usr/local/etc/redis/redis.conf
+      - redis.conf:/usr/local/etc/redis/redis.conf
+    env_file:
+      - ".env"
     networks:
       - postgres-net
 
@@ -34,15 +40,52 @@ services:
     networks:
       - postgres-net
     depends_on:
-      - db
-      - redis
+      clickhouse:
+        condition: service_healthy
+      db:
+        condition: service_started
+      redis:
+        condition: service_started
+    env_file:
+      - ".env"
     ports:
       - "8000:8000"
 
 
-volumes:
-  pgdata:
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    container_name: "clickhouse"
+    environment:
+      CLICKHOUSE_PASSWORD: ${CLICK_HOUSE_PASSWORD}
+      CLICK_HOUSE_PORT: ${CLICK_HOUSE_PORT}
+      CLICK_HOUSE_USER: ${CLICK_HOUSE_USER}
+      CLICK_HOUSE_HOST: ${CLICK_HOUSE_HOST}
+      CLICK_HOUSE_DB_NAME: ${CLICK_HOUSE_DB_NAME}
+
+    ports:
+      - "19000:9000"
+      - "18123:8123"
+    env_file:
+      - ".env"
+    networks:
+      - postgres-net
+    healthcheck:
+      test: ["CMD","wget","--spider","-q","http://localhost:8123/ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 5
+
+
 
 networks:
   postgres-net:
     driver: bridge
+
+volumes:
+  pgdata:
+    driver: local
+  redisdata:
+    driver: local
+  redis.conf:
+    driver: local

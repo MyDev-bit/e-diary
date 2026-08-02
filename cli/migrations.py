@@ -1,17 +1,17 @@
 import asyncio
 import subprocess
 import sys
-from typing import Annotated
-import os
-import typer
 from pathlib import Path
+from typing import Annotated
 
+import typer
+
+# pyrefly: ignore [missing-import]
 from env import env_item
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+# pyrefly: ignore [missing-import]
 from adapters.adapters import cli_adapter
-
-
 
 migration = typer.Typer()
 

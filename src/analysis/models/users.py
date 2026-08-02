@@ -1,10 +1,12 @@
-from datetime import datetime
 
-from analysis.dsl.clauses import insert
-from src.analysis.dsl import builder as clickhouse
+# pyrefly: ignore [missing-import]
 from src.analysis.database import client
 
+# pyrefly: ignore [missing-import]
+from src.analysis.dsl import builder as clickhouse
+
 metadata = clickhouse.MetaData(client)
+
 
 model_1 = clickhouse.CreateTable(
         database="e_diary",

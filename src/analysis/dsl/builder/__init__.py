@@ -1,4 +1,5 @@
-from .tables import *
 from .columns import Column
+from .tables.databases import add_database
+from .tables import *
 
-__all__ = ["CreateTable","DropTable","Column"]
+__all__ = ["Column", "CreateTable", "DropTable","add_database"]

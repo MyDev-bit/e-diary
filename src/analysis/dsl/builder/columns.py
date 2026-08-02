@@ -1,8 +1,7 @@
-from typing import Self
 
 
 class ColumnBuilder:
-    def __init__(self,sql=None):
+    def __init__(self,sql=None) -> None:
         self.sql = sql
 
     def __call__(self, column_name:str,column_type:str) ->str:

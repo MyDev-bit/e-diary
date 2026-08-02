@@ -1,8 +1,5 @@
 from dataclasses import dataclass
 from enum import Enum
-from typing import TypeVar
-from pydantic import BaseModel
-
 
 
 class db_types(Enum):
@@ -48,9 +45,3 @@ def db_parser(obj):
         type=obj.DB_TYPE,
     )
 
-class ClickHouseURL(BaseModel):
-    host: str | None = None
-    username: str | None = None
-    password: str | None = None
-    port: int | None = None
-    database:str | None = None

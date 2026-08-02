@@ -5,4 +5,5 @@ from src.repositories.base import BaseRepository
 
 class NotificationRepository(BaseRepository):
     model = Notification
+    # pyrefly: ignore [bad-assignment]
     mapper = NotificationDataMapper

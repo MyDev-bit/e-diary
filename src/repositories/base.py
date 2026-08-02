@@ -2,8 +2,10 @@ from pydantic import BaseModel
 from sqlalchemy import delete, insert, select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.databace import Base
 from src.mappers.base import DataMapper
+
+# pyrefly: ignore [missing-import]
+from src.core.databace import Base
 
 
 class BaseRepository:
@@ -69,3 +71,4 @@ class BaseRepository:
         if models is None:
             return None
         return [self.mapper.to_domain_entity(model) for model in models]
+

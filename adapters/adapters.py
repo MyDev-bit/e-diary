@@ -1,15 +1,30 @@
 import asyncio
 import datetime
+import sys
+from collections.abc import AsyncGenerator
 from pathlib import Path
-from uuid import uuid7
+from typing import Any
 
+from src.analysis.models.users import metadata
+
+if sys.version_info < (3, 14):
+    from uuid_utils import uuid7
+else:
+    from uuid import uuid7
 from aiogram import Bot
 from aiogram.types import FSInputFile
 from pydantic import BaseModel
+
+from src.services.auth import AuthService
+
+# pyrefly: ignore [missing-import]
 from src.analysis.dsl.generator import generate_config
+
+# pyrefly: ignore [missing-import]
 from src.analysis.dsl.migrations.run import run
-from services.auth import AuthService
-from src.databace import async_session_maker
+from src.analysis.dsl.builder.tables.databases import add_database
+# pyrefly: ignore [missing-import]
+from src.core.databace import async_session_maker
 from src.dto.users import UserLoginDTO
 from src.services import utils
 from src.services.classes import ClassesService
@@ -42,9 +57,16 @@ class CLIContext(BaseModel):
     u_id:str
 
 class CLIAdapter:
-    def __init__(self, uow: UnitOfWork) -> None:
-        self.uow = uow
-        
+    def __init__(self, get_uow: AsyncGenerator[UnitOfWork, Any]) -> None:
+        self.get_uow = get_uow
+
+    async def run(self):
+        # pyrefly: ignore [not-callable]
+        async for client in self.get_uow():
+            self.uow = client
+        return self
+
+
     async def add_user(self,name:str,password:str,status:str) -> CLIContext:
         auth = AuthService(self.uow)
         reg_model = UserLoginDTO(user_name=name, user_password=password)
@@ -64,22 +86,28 @@ class CLIAdapter:
         await classes.add_class(**data)
         return True
 
-    @utils.exc_handler(handler=utils.ExceptionMainCommand(return_value=False),error=Exception)
+    @utils.exc_handler(handler=utils.ExceptionMainCommand(return_value=False),
+                       error=Exception)
     async def delete_class(self,class_id:str) -> bool:
         classes = ClassesService(self.uow)
         await classes.delete_class(class_id=class_id)
         return True
 
-    async def create_migration_config(self,path):
+    async def create_migration_config(self,path) -> bool:
         generate_config(path)
         return True
 
-    async def autogenerate(self,path,name):
+    async def autogenerate(self,path,name) -> bool:
         run(migrations_path=path,name=name)
         return True
 
-async def cli_uow():
-    async with UnitOfWork(async_session_maker) as uow:
-        return CLIAdapter(uow=uow)
+    async def add_database(self,db_name):
+        metadata.run(add_database(db_name))
 
-cli_adapter = asyncio.run(cli_uow())
+
+async def cli_uow() -> AsyncGenerator[UnitOfWork]:
+    async with UnitOfWork(async_session_maker) as uow:
+        yield uow
+
+# pyrefly: ignore [bad-argument-type]
+cli_adapter = asyncio.run(CLIAdapter(cli_uow).run())

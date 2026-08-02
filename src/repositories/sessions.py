@@ -7,6 +7,7 @@ from src.repositories.base import BaseRepository
 
 class SessionsRepository(BaseRepository):
     model = Session
+    # pyrefly: ignore [bad-assignment]
     mapper = SessionsDataMapper
 
     async def delete_all_sessions(self, user_id):

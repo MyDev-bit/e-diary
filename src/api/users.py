@@ -1,11 +1,12 @@
 import datetime
-import uuid
 from datetime import timedelta
 
 from fastapi import APIRouter, Depends, Request
 from fastapi_cache.decorator import cache
 from starlette.responses import Response
 
+from actions.users.register import RegisterUserUseCase
+from services.integrations import UsersIntegration
 from src.api.dependens import UowDep, UserIDDTODep, authentication, user_authentication
 from src.dto.response import ResponseMessageDTO
 from src.dto.users import (
@@ -19,7 +20,6 @@ from src.dto.users import (
 )
 from src.exceptions import InCorrectCode, NotPermissions
 from src.init import redis_manager
-from src.integrations import UsersIntegration
 from src.services.auth import AuthService
 from src.services.notifications import NotificationService
 from src.services.sessions import SessionsService
@@ -30,20 +30,12 @@ router = APIRouter(tags=["users"], prefix="/users")
 
 @router.post("/auth/register", status_code=201, response_model=UserSchema)
 async def register_user(users_add: UserLoginDTO, response: Response, uow: UowDep):
-    auth = AuthService(uow)
-    sessions = SessionsService(uow)
-    user_id = str(uuid.uuid4())
-    session_id = await sessions.generate_session()
-    new_user = await auth.register_user(user_add=users_add, user_id=user_id)
-    new_session = await sessions.add_session(
-        user_name=users_add.user_name, user_id=user_id, session_id=session_id,
-    )
-
+    user = await RegisterUserUseCase(uow).run(users_add)
     expire = datetime.datetime.now(datetime.UTC) + timedelta(hours=4)
     response.set_cookie(
-        key="s_id", value=new_session.session_id, expires=expire, httponly=True,
+        key="s_id", value=user.new_session.session_id, expires=expire, httponly=True,
     )
-    return UserSchema(user_name=new_user.user_name, user_id=new_user.user_id)
+    return UserSchema(user_name=user.new_user.user_name, user_id=user.new_user.user_id)
 
 
 @router.get("/{user_id}", response_model=UserProfileDTO, dependencies=[Depends(authentication)])
@@ -53,6 +45,7 @@ async def get_user(uow: UowDep, user_id_dto: UserIDDTODep):
     user = await users.get_profile(user_id=user_id_dto.user_id)
 
     return UserProfileDTO(
+        # pyrefly: ignore [missing-attribute]
         user_name=user.user_name, class_id=user.class_id, user_status=user.user_status,
     )
 
@@ -167,6 +160,7 @@ async def delete_user(
 async def get_all(uow: UowDep):
     users = UsersService(uow)
     all_users = await users.get_all_users()
+    # pyrefly: ignore [not-iterable]
     user_profiles = [UserProfileDTO.model_validate(user) for user in all_users]
     return user_profiles
 

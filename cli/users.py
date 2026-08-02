@@ -1,10 +1,12 @@
 import asyncio
-from typing import Annotated
-from pathlib import Path
-import typer
 import sys
+from pathlib import Path
+from typing import Annotated
+
+import typer
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+# pyrefly: ignore [missing-import]
 from adapters.adapters import cli_adapter
 
 user = typer.Typer()
