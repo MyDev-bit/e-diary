@@ -2,10 +2,9 @@ from pydantic import BaseModel
 from sqlalchemy import delete, insert, select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.mappers.base import DataMapper
-
 # pyrefly: ignore [missing-import]
 from src.core.databace import Base
+from src.mappers.base import DataMapper
 
 
 class BaseRepository:

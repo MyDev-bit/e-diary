@@ -69,7 +69,9 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_methods=["*"], allow_headers=["*"], allow_credentials=True)
 
-
+@app.get("/ping")
+async def pong():
+    return "Ok"
 
 app.mount("/cache", WsgiToAsgi(flask_app))
 auth = AdminAuth(secret_key=settings.ADMIN_SECRET_KEY)

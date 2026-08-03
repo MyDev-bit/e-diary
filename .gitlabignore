@@ -10,3 +10,5 @@ dist/
 __pycache__
 tests/__pycache__
 .env.test
+
+git remote add gitlab https://oauth2:glimt-93bpcamq1lgifm1h07kr7dw2f@gitlab.com/none-group2933131/e-diary.git

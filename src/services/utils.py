@@ -6,8 +6,7 @@ from typing import TypeVar
 import aiofiles
 import sqlalchemy
 
-from src.exceptions import ServerInMaintenance
-from src.exceptions import NotFound
+from src.exceptions import NotFound, ServerInMaintenance
 
 
 def none_exc_handler(error=NotFound):

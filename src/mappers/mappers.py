@@ -1,4 +1,3 @@
-from src.mappers.base import DataMapper
 from src.dto.ads import AdsEntity
 from src.dto.analysis import AnalysisModel
 from src.dto.classes import ClassesEntity
@@ -7,6 +6,7 @@ from src.dto.notification import NotificationsEntity
 from src.dto.schools import SchoolsEntity
 from src.dto.sessions import SessionEntity
 from src.dto.users import UserEntity
+from src.mappers.base import DataMapper
 
 
 class UsersDataMapper(DataMapper):

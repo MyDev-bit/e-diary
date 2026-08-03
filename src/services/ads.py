@@ -11,9 +11,7 @@ class AdsService(BaseService):
     async def add_news(self, data: BaseModel, author_id: str,class_id: str | None = None,
                        school_id: str | None = None):
         users = await self.uow.ads.filter_users_by_status(
-            # pyrefly: ignore [bad-argument-type]
             class_id=class_id, user_id=author_id,
-            # pyrefly: ignore [unexpected-keyword]
             status=["teacher", "admin_of_school"],school_id=school_id,
         )
         if users is None:
@@ -33,7 +31,6 @@ class AdsService(BaseService):
         news = await self.uow.ads.get_data_by_filters(**item.model_dump(exclude_unset=True))
         if news is None:
             raise NotFound
-        # pyrefly: ignore [bad-return]
         return news
 
     async def get_certain_news(self, class_id: str, ad_id: str):

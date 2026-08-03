@@ -2,11 +2,11 @@ import random
 
 from pydantic import BaseModel
 
-from src.dto.schools import SchoolIdDTO
 from src.consts import consts
 
 # pyrefly: ignore [missing-module-attribute]
 from src.dto.classes import UpdateClassModel, UserAddToClassSchema
+from src.dto.schools import SchoolIdDTO
 
 # pyrefly: ignore [missing-module-attribute]
 from src.dto.users import AddUserStaffDTO, ClassIdSchema, UpdateUserEntitySchema

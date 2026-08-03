@@ -29,7 +29,6 @@ class AnalysisMiddleware(BaseHTTPMiddleware):
         open_site_date = datetime.datetime.now()
         if analysis_cookie is None:
             id = str(uuid7())
-            # pyrefly: ignore [missing-attribute]
             language = request.headers.get("Accept-Language").split(",")[0]
 
             response.set_cookie(

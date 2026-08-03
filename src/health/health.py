@@ -1,6 +1,6 @@
-from redis.exceptions import ConnectionError
+from typing import TypeVar
 
-# pyrefly: ignore [missing-import]
+from redis.exceptions import ConnectionError
 from adapters.init import bot_adapter
 from core.logger import logger
 from src.api.dependens import get_unit_of_work
@@ -8,7 +8,11 @@ from src.exceptions import ConnectError
 from src.init import redis_manager
 
 
-async def health_check_db() -> None:
+_T = TypeVar("_T")
+
+
+
+async def health_check_db() -> _T:
     try:
         async for uow in get_unit_of_work():
             await uow.users.ping()
@@ -21,7 +25,8 @@ async def health_check_db() -> None:
         raise ConnectError(f"{error}") from e
 
 
-async def health_check_redis() -> None:
+
+async def health_check_redis() -> _T:
     try:
         await redis_manager.ping()
     except ConnectionError as e:

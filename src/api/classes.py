@@ -31,7 +31,6 @@ async def get_classes(uow: UowDep,
                       page:int | None= Query(default=None),
                       page_size:int | None = Query(default=None)):
     classes = ClassesService(uow)
-    # pyrefly: ignore [missing-attribute]
     all_classes = await classes.get_paginated_class(per_page=page_size,page=page)
     return [ClassDTO.model_validate(class_obj) for class_obj in all_classes]
 

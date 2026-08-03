@@ -26,7 +26,7 @@ services:
     command: redis-server /usr/local/etc/redis/redis.conf
     volumes:
       - redisdata:/data
-      - redis.conf:/usr/local/etc/redis/redis.conf
+      - .redis.conf:/usr/local/etc/redis/redis.conf
     env_file:
       - ".env"
     networks:
@@ -46,10 +46,15 @@ services:
         condition: service_started
       redis:
         condition: service_started
+    healthcheck:
+      test: ["CMD","-H","Accept-Language:Ru","curl","http://backend:8000/ping"]
+      retries: 3
+      interval: 2s
+
     env_file:
       - ".env"
     ports:
-      - "8000:8000"
+      - "8000:${APP_PORT}"
 
 
 

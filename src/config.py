@@ -1,11 +1,10 @@
 import sys
 from pathlib import Path
 from typing import Literal
-
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-# pyrefly: ignore [missing-import]
 sys.path.insert(0,str(Path(__file__).parent.parent))
+
 from src.systems.dto import ClickHouseURL, RedisURL
 from src.utils import DatabaseSpec, db_parser, db_types
 
@@ -56,7 +55,7 @@ class Settings(BaseSettings):
         return RedisURL(
             port=self.REDIS_PORT,
             host=self.REDIS_HOST,
-            link=f"redis://{self.REDIS_HOST}:{self.REDIS_PORT}"
+            link=f"redis://{self.REDIS_HOST}:{self.REDIS_PORT}",
         )
 
 
@@ -64,5 +63,5 @@ settings = Settings() #type:ignore
 settings.DB.url(mode=settings.DB.sync_mode)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     settings = Settings()

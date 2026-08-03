@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 # pyrefly: ignore [missing-import]
 from classes import classes
 from databases import database
+
 # pyrefly: ignore [missing-import]
 from users import user
 

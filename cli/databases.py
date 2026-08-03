@@ -1,9 +1,10 @@
 import asyncio
+import sys
+from pathlib import Path
 from typing import Annotated
 
 import typer
-import sys
-from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from adapters.adapters import cli_adapter
 

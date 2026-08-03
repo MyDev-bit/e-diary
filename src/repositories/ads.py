@@ -1,8 +1,7 @@
-from src.mappers.mappers import AdsDataMapper
-
 # pyrefly: ignore [missing-module-attribute]
 from src.dto.ads import AdsAddChecker
 from src.dto.classes import GetStudentsEntity
+from src.mappers.mappers import AdsDataMapper
 from src.models.ads import Ad
 from src.models.users import User
 from src.repositories.base import BaseRepository

@@ -1,6 +1,7 @@
-import uuid_utils as uuid
 from datetime import UTC, datetime
 from pathlib import Path
+
+import uuid_utils as uuid
 
 
 class Compiler:

@@ -1,4 +1,3 @@
-
 all:  migration_autogenerate alembic_migrations run_python
 
 add_database:

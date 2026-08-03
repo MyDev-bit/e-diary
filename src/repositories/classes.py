@@ -1,7 +1,7 @@
 from sqlalchemy import select
 
-from src.mappers.mappers import ClassesDataMapper
 from src.dto.classes import GetStudentsEntity
+from src.mappers.mappers import ClassesDataMapper
 from src.models.classes import Class
 from src.models.users import User
 from src.repositories.base import BaseRepository

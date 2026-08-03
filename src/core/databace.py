@@ -5,8 +5,6 @@ from sqlalchemy import NullPool
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase
 
-
-
 sys.path.insert(0,str(Path(__file__).parent.parent.parent))
 from src.config import settings
 
