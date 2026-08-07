@@ -7,8 +7,9 @@ import typer
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 # pyrefly: ignore [missing-import]
-from adapters.adapters import cli_adapter
 from src.dto.classes import ClassCreateDTO
+
+from adapters.adapters import cli_adapter
 
 classes = typer.Typer()
 @classes.command("add")

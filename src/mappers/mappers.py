@@ -1,9 +1,8 @@
 from src.dto.ads import AdsEntity
 from src.dto.analysis import AnalysisModel
-from src.dto.classes import ClassesEntity
 from src.dto.likes import LikesEntity
+from src.dto.marks import MarksEntity
 from src.dto.notification import NotificationsEntity
-from src.dto.schools import SchoolsEntity
 from src.dto.sessions import SessionEntity
 from src.dto.users import UserEntity
 from src.mappers.base import DataMapper
@@ -19,9 +18,6 @@ class SessionsDataMapper(DataMapper):
     schema = SessionEntity
 
 
-class ClassesDataMapper(DataMapper):
-    # pyrefly: ignore [bad-assignment]
-    schema = ClassesEntity
 
 
 class AdsDataMapper(DataMapper):
@@ -43,6 +39,6 @@ class AnalysisDataMapper(DataMapper):
     # pyrefly: ignore [bad-assignment]
     schema = AnalysisModel
 
-class SchoolsDataMapper(DataMapper):
-    # pyrefly: ignore [bad-assignment]
-    schema = SchoolsEntity
+
+class MarksDataMapper(DataMapper):
+    schema = MarksEntity

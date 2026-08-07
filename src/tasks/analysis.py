@@ -6,13 +6,13 @@ from datetime import datetime
 import aiofiles
 
 # pyrefly: ignore [missing-import]
+from src.analysis.models.users import model_1
+
+# pyrefly: ignore [missing-import]
 from adapters.init import bot_adapter
 
 # pyrefly: ignore [missing-import]
 from src.analysis.dsl.clauses.insert import insert
-
-# pyrefly: ignore [missing-import]
-from src.analysis.models.users import model_1
 
 path = pathlib.Path(__file__).parent.parent.parent.parent / "storage" / "analysis.jsonl"
 async def update_analysis_data() -> None:

@@ -2,7 +2,7 @@ from sqlalchemy import ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column
 
 # pyrefly: ignore [missing-import]
-from src.core.databace import Base
+from databace import Base
 
 
 class Session(Base):

@@ -1,4 +1,4 @@
-"""add_school_id_column_to_users
+"""add_school_id_column_to_users.
 
 Revision ID: 7cb5058c7535
 Revises: 6463e0daa15d

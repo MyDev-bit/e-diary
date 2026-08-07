@@ -14,7 +14,12 @@ else:
 from aiogram import Bot
 from aiogram.types import FSInputFile
 from pydantic import BaseModel
+from src.dto.users import UserLoginDTO
+from src.services.classes import ClassesService
+from src.services.users import UsersService
 
+# pyrefly: ignore [missing-import]
+from databace import async_session_maker
 from src.analysis.dsl.builder.tables.databases import add_database
 
 # pyrefly: ignore [missing-import]
@@ -22,14 +27,8 @@ from src.analysis.dsl.generator import generate_config
 
 # pyrefly: ignore [missing-import]
 from src.analysis.dsl.migrations.run import run
-
-# pyrefly: ignore [missing-import]
-from src.core.databace import async_session_maker
-from src.dto.users import UserLoginDTO
 from src.services import utils
 from src.services.auth import AuthService
-from src.services.classes import ClassesService
-from src.services.users import UsersService
 from src.uow import UnitOfWork
 
 
@@ -102,7 +101,7 @@ class CLIAdapter:
         run(migrations_path=path,name=name)
         return True
 
-    async def add_database(self,db_name):
+    async def add_database(self,db_name) -> None:
         metadata.run(add_database(db_name))
 
 

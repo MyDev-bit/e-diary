@@ -6,12 +6,10 @@ from alembic import context
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
-
 from src.config import settings
 
 # pyrefly: ignore [missing-import]
-from src.core.databace import Base
-from src.models import *
+from databace import Base
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

@@ -1,9 +1,9 @@
 # pyrefly: ignore [missing-module-attribute]
 from src.dto.ads import AdsAddChecker
-from src.dto.classes import GetStudentsEntity
+from src.modules.classes.dto import GetStudentsEntity
 from src.mappers.mappers import AdsDataMapper
 from src.models.ads import Ad
-from src.models.users import User
+from src.modules.users.model import User
 from src.repositories.base import BaseRepository
 from src.repositories.utils import get_filtered_class_users
 
@@ -13,15 +13,13 @@ class AdsRepository(BaseRepository):
     # pyrefly: ignore [bad-assignment]
     mapper = AdsDataMapper
 
-    async def filter_users_by_status(self, class_id: str,
-                                     user_id: str | None,
-                                     status: list[str],
-                                     school_id: str | None = None) \
+    async def filter_users_by_status(self,checker:AdsAddChecker) \
             -> list[GetStudentsEntity]:
-        checker = AdsAddChecker(class_id=class_id, user_id=user_id,
-                                school_id=school_id,filter=User.user_status.in_(status))
+
         filtered_classes = get_filtered_class_users(
-            **checker.model_dump(exclude_unset=True),
+            filter=User.user_status.in_(checker.filter_roles_list),
+            **checker.model_copy(update={"filter_roles_list":None},deep=True)
+            .model_dump(exclude_unset=True)
         )
         res = await self.session.execute(filtered_classes)
         items = res.mappings().all()

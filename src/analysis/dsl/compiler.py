@@ -6,7 +6,6 @@ import uuid_utils as uuid
 
 class Compiler:
     def compile(self,path,res,name) -> None:
-        print(res)
         time = str(datetime.now(tz=UTC).isoformat())
         migration_id = uuid.uuid7()
         file_path =path /  Path("versions") / f"{name}.py"

@@ -3,7 +3,7 @@ import uuid
 from pydantic import BaseModel
 
 from dto.ads import AdsEntity, AdsGetChecker
-from src.exceptions import NotFound, NotPermissions
+from src.core.execeptions import NotFound, NotPermissions
 from src.services.base import BaseService
 
 
@@ -26,15 +26,6 @@ class AdsService(BaseService):
         await self.uow.commit()
         return added_news
 
-    async def get_news(self, class_id: str | None = None,school_id:str | None = None) -> AdsEntity:
-        item = AdsGetChecker(ad_class_id=class_id, ad_school_id=school_id)
-        news = await self.uow.ads.get_data_by_filters(**item.model_dump(exclude_unset=True))
-        if news is None:
-            raise NotFound
-        return news
 
-    async def get_certain_news(self, class_id: str, ad_id: str):
-        news = await self.uow.ads.get_item_by_filter(ad_class_id=class_id, ad_uuid=ad_id)
-        if news is None:
-            raise NotFound
-        return news
+
+

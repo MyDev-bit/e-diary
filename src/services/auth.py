@@ -3,9 +3,9 @@ import random
 from pwdlib import PasswordHash
 from pydantic import BaseModel
 from sqlalchemy.exc import IntegrityError
-
 from src.dto.users import UpdateUserEntitySchema
 from src.exceptions import InAccount, InvalidCred, UserExists
+
 from src.services.base import BaseService
 
 
@@ -46,8 +46,7 @@ class AuthService(BaseService):
 
     async def login_user(self, login_dto: BaseModel):
         user_entity = UpdateUserEntitySchema(user_name=login_dto.user_name) #type:ignore
-        user = await self.authentication_with_password(
+        return await self.authentication_with_password(
             user_entity, password=login_dto.user_password, #type:ignore
         )
 
-        return user

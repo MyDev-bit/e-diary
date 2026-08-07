@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 path = Path(__file__).parent.parent.parent / "storage/app.log"
-print(path)
+
 
 logging.basicConfig(
     filename=path,
@@ -31,4 +31,4 @@ class JsonFormatter(logging.Formatter):
 
 handler = logging.StreamHandler()
 handler.setFormatter(JsonFormatter())
-logger = logging.getLogger(__file__)
+logger = logging.getLogger("first_logger")

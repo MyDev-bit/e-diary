@@ -4,11 +4,11 @@ from uuid import uuid7
 
 from httpx import ASGITransport, AsyncClient
 from pytest import fixture
-
-from core.databace import Base, async_session_maker_null_pool, engine
-from src.api.dependens import get_unit_of_work
 from src.config import settings
 from src.dto.users import UserLoginDTO, UserSchema
+
+from core.dependens import get_unit_of_work
+from databace import Base, async_session_maker_null_pool, engine
 
 # pyrefly: ignore [missing-import]
 from tests.context import CookiesContext, TestContext
@@ -50,7 +50,7 @@ async def ac():
     async with AsyncClient(transport=ASGITransport(app),base_url="http://test") as ac:
         yield ac
 
-@fixture(scope="function")
+@fixture
 async def account(ac):
     user_name = f"u_{uuid7()}"
     user_dto =  UserLoginDTO(user_name=user_name,user_password="password")
@@ -58,7 +58,6 @@ async def account(ac):
     response = await ac.post("/users/auth/register",json=user_dto.model_dump(),headers={"Accept-Language":
                                                                                            "ru-RU"})
 
-    print(f"{response.cookies}=")
     return TestContext(ac=ac,cookies=CookiesContext(**response.cookies),
                       response_register=UserSchema(**response.json()))
 

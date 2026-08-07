@@ -1,12 +1,12 @@
 from typing import TypeVar
 
 from redis.exceptions import ConnectionError
+
 from adapters.init import bot_adapter
+from core.dependens import get_unit_of_work
 from core.logger import logger
-from src.api.dependens import get_unit_of_work
 from src.exceptions import ConnectError
 from src.init import redis_manager
-
 
 _T = TypeVar("_T")
 
@@ -22,7 +22,8 @@ async def health_check_db() -> _T:
         await bot_adapter.alert_exception(
             error_text=f"{e}", detail_error=f"{e.__class__.__name__}:{e}",
         )
-        raise ConnectError(f"{error}") from e
+        msg = f"{error}"
+        raise ConnectError(msg) from e
 
 
 
@@ -35,4 +36,5 @@ async def health_check_redis() -> _T:
         await bot_adapter.alert_exception(
             error_text=f"{e}", detail_error=f"{e.__class__.__name__}:{e}",
         )
-        raise ConnectError(f"{error}") from e
+        msg = f"{error}"
+        raise ConnectError(msg) from e

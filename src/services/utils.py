@@ -5,7 +5,6 @@ from typing import TypeVar
 
 import aiofiles
 import sqlalchemy
-
 from src.exceptions import NotFound, ServerInMaintenance
 
 
@@ -53,6 +52,7 @@ class ExceptionMainCommand:
             return self.return_value
         else:
             raise self.raise_exc #type:ignore
+        return None
 
 T = TypeVar("T",bound=ExceptionMainCommand) #type:  ignore
 

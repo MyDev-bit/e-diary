@@ -8,11 +8,7 @@ from src.services.utils import ExceptionMainCommand
 
 class LikesService(BaseService):
     # pyrefly: ignore [missing-attribute]
-    @utils.operational_exc_handler()
-    @utils.none_exc_handler()
-    async def get_likes(self, **filters):
-        like_entity = await self.uow.likes.get_data_by_filters(**filters)
-        return like_entity
+
 
     # pyrefly: ignore [missing-attribute]
     @utils.operational_exc_handler()

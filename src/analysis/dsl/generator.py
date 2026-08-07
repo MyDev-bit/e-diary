@@ -11,10 +11,10 @@ def generate_config(path) -> None:
     base_format = dedent("""
     metadata = None
 
-    
+
     def autogenerate():
         return metadata.items()
-        
+
     def get_client():
         return metadata.client
     """)

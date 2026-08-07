@@ -16,5 +16,7 @@ RUN python src/config.py
 
 EXPOSE ${APP_PORT}
 LABEL mod=${MODE}
+LABEL app_port=${APP_PORT}
+
 
 CMD make

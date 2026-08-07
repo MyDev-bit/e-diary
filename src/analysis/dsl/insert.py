@@ -28,8 +28,3 @@ class InsertMigrations:
 
 
 
-
-
-if __name__ == "__main__":
-
-    ReadMigrations().read("add_users.py","src/analysis/migrations")

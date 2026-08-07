@@ -1,7 +1,7 @@
-"""init migration
+"""init migration.
 
 Revision ID: 6463e0daa15d
-Revises: 
+Revises:
 Create Date: 2026-07-26 16:52:02.403223
 
 """

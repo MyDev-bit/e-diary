@@ -1,6 +1,5 @@
 
 from httpx import AsyncClient
-
 from src.dto.classes import ClassDTO
 from src.dto.users import UserSchema
 

@@ -9,7 +9,7 @@ class MetaData:
     def __call__(self, key,value):
         setattr(self,key,value)
 
-    def run(self,stmt):
+    def run(self,stmt) -> None:
         self.client.command(stmt)
     def items(self):
         return self.__dict__

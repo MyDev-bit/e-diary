@@ -7,7 +7,5 @@ def get_item_of_config(migrations_path,obj_name,**kwargs):
         item = {}
         exec(context,item)
         # pyrefly: ignore [not-callable]
-        print(obj_name)
-        res = item.get(obj_name)(**kwargs) if kwargs is not None else item.get(obj_name)()
+        return item.get(obj_name)(**kwargs) if kwargs is not None else item.get(obj_name)()
 
-        return res

@@ -52,7 +52,6 @@ dependencies = [
 "clickhouse-sqlalchemy==0.3.2",
 "colorama==0.4.6",
 "cryptography==48.0.0",
-"e_diary @ file:///home/albert/%D0%A0%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9%20%D1%81%D1%82%D0%BE%D0%BB/PythonProject32",
 "fastapi==0.136.1",
 "fastapi-cache2==0.2.2",
 "fastapi_guard==7.1.0",

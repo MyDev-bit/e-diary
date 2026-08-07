@@ -1,10 +1,15 @@
+from typing import TYPE_CHECKING
+
 from pydantic import BaseModel
 from sqlalchemy import delete, insert, select, text, update
-from sqlalchemy.ext.asyncio import AsyncSession
 
 # pyrefly: ignore [missing-import]
-from src.core.databace import Base
+from databace import Base
+from services import utils
 from src.mappers.base import DataMapper
+
+if TYPE_CHECKING:
+    from sqlalchemy.ext.asyncio import AsyncSession
 
 
 class BaseRepository:
@@ -17,6 +22,8 @@ class BaseRepository:
     async def ping(self) -> None:
         await self.session.execute(text("SELECT 1"))
 
+    @utils.operational_exc_handler()
+    @utils.none_exc_handler()
     async def add_data(self, **data):
         stmt = insert(self.model).values(**data).returning(self.model)
         res = await self.session.execute(stmt)
@@ -25,6 +32,8 @@ class BaseRepository:
             return None
         return self.mapper.to_domain_entity(model=model)
 
+    @utils.operational_exc_handler()
+    @utils.none_exc_handler()
     async def get_data_by_filters(self, **filter_by):
         query = select(self.model).filter_by(**filter_by)
         res = await self.session.execute(query)
@@ -33,6 +42,8 @@ class BaseRepository:
             return None
         return [self.mapper.to_domain_entity(model) for model in models]
 
+    @utils.operational_exc_handler()
+    @utils.none_exc_handler()
     async def get_item_by_filter(self, **filter):
         query = select(self.model).filter_by(**filter)
 
@@ -42,6 +53,8 @@ class BaseRepository:
             return None
         return self.mapper.to_domain_entity(model)
 
+    @utils.operational_exc_handler()
+    @utils.none_exc_handler()
     async def update_data(self, data: BaseModel, exclude_unset: bool = False, **filters):
         stmt = (
             update(self.model)
@@ -55,6 +68,8 @@ class BaseRepository:
             return None
         return self.mapper.to_domain_entity(model)
 
+    @utils.operational_exc_handler()
+    @utils.none_exc_handler()
     async def delete_entity(self, **filters):
         stmt = delete(self.model).filter_by(**filters).returning(self.model)
         res = await self.session.execute(stmt)
@@ -63,6 +78,8 @@ class BaseRepository:
             return None
         return self.mapper.to_domain_entity(model)
 
+    @utils.operational_exc_handler()
+    @utils.none_exc_handler()
     async def get_all(self):
         query = select(self.model)
         res = await self.session.execute(query)

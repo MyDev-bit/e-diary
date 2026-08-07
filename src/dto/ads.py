@@ -33,7 +33,9 @@ class AdsAddChecker(AdsChecker):
     user_id:str | None = Field(None)
 
     # pyrefly: ignore [invalid-type-var]
-    filter:_T
+    filter_roles_list:_T
+
+    model_config = SettingsConfigDict(from_attributes=True,extra="ignore")
 
 class AdsGetChecker(BaseModel):
     ad_school_id:str | None = Field(None)

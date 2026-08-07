@@ -15,7 +15,7 @@ def get_filtered_class_users(filter,class_id: str | None = None, user_id: str | 
         )
     if school_id is not None and user_id is None and class_id is None:
         select_and_join_query = select_and_join_query.where(
-            and_(School.school_id == school_id, User.user_id == user_id),
+            and_(School.school_id == school_id),
         )
 
     return select_and_join_query

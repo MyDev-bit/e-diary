@@ -14,5 +14,3 @@ class Settings(BaseSettings):
 settings = Settings()
 
 
-
-print(env_path)
