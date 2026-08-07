@@ -2,11 +2,11 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends
-from src.dto.schools import SchoolDTO, SchoolsEntity
-from src.dto.users import AddUserStaffDTO, UserEntity
-from src.services.schools import SchoolsService
-from src.services.users import UsersService
-from src.systems.dto import CurrentSchoolDTO
+from dto.schools import SchoolDTO, SchoolsEntity
+from src.modules.users.dto import AddUserStaffDTO, UserEntity
+from service import SchoolsService
+from src.modules.users.service import UsersService
+from context import CurrentSchoolDTO
 from starlette.responses import Response
 
 from core.dependens import UowDep, admin_checker, authentication, get_user_of_school
