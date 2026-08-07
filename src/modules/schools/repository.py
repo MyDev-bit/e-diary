@@ -1,4 +1,4 @@
-from src.mappers.mappers import SchoolsDataMapper
+from mapper import SchoolsDataMapper
 from src.modules.schools.model import School
 from src.repositories.base import BaseRepository
 
