@@ -5,8 +5,8 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Path, Query
 from src.modules.users.dto import UserEntity
-from src.services.classes import ClassesService
-from src.services.users import UsersService
+from service import ClassesService
+from src.modules.users.service import UsersService
 from starlette.responses import Response
 
 from core.dependens import UowDep, admin_checker, get_user_of_class, user_authentication
@@ -178,11 +178,10 @@ async def get_ad(ad_id: str, uow: UowDep, user: Annotated[UserEntity, Depends(ge
 @router.post("/ads/{ad_id}/like", response_model=ResponseMessageDTO)
 async def like_post(ad_id: str, uow: UowDep, user: Annotated[UserEntity, Depends(get_user_of_class)]):
     likes = LikesService(uow)
-    notification = NotificationService(uow)
     await likes.add_like(user_id=user.user_id, like_count=1, ad_id=ad_id)
     # pyrefly: ignore [bad-argument-type]
     current_ad = await uow.ads.get_item_by_filter(ad_class_id=user.class_id, ad_uuid=ad_id)
-    await notification.add_notif(
+    await uow.notifications.add_data(
         notification_user_uuid=current_ad.ad_author_id,
         notification_uuid=str(uuid.uuid4()),
         notification_text=f"Ваше объявление добавил в понравившиеся {user.user_name}",
@@ -215,13 +214,12 @@ async def transfer_to_another_class(
     user: Annotated[UserEntity, Depends(admin_checker)],
 ):
     classes = ClassesService(uow)
-    notification = NotificationService(uow)
     await classes.update_class(update_params, class_id=class_id)
     all_users_of_class = await classes.get_all_with_filter_status(
         class_id=class_id, need_status=["teacher", "children"],
     )
     for user_in_class in all_users_of_class:
-        await notification.add_notif(
+        await uow.notifications.add_data(
             notification_user_uuid=user_in_class.user_id,
             notification_uuid=str(uuid.uuid4()),
             notification_text="Ваш класс переведен в другую паралель",

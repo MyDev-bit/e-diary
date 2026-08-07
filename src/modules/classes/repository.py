@@ -1,9 +1,9 @@
 from sqlalchemy import select
-from src.dto.classes import GetStudentsEntity
-from src.models.classes import Class
-from src.models.users import User
+from src.modules.classes.dto import GetStudentsEntity
+from src.modules.classes.model import Class
+from src.modules.users.model import  User
 
-from src.mappers.mappers import ClassesDataMapper
+from mapper import ClassesDataMapper
 from src.repositories.base import BaseRepository
 from src.repositories.utils import get_filtered_class_users
 

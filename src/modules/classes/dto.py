@@ -1,6 +1,6 @@
 from pydantic import BaseModel, Field
 from pydantic_settings import SettingsConfigDict
-from src.consts import consts
+from src.core.consts import consts
 
 
 class ClassesEntity(BaseModel):

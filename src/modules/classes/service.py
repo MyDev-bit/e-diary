@@ -2,7 +2,7 @@ import uuid
 
 from pydantic import BaseModel
 from sqlalchemy.exc import IntegrityError
-from src.exceptions import NotPermissions, NotWroteAllData
+from src.core.execeptions import NotPermissions, NotWroteAllData
 
 from src.services import utils
 from src.services.base import BaseService

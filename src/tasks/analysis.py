@@ -6,7 +6,7 @@ from datetime import datetime
 import aiofiles
 
 # pyrefly: ignore [missing-import]
-from src.analysis.models.users import model_1
+from src.models.clickhouse.models import model_1
 
 # pyrefly: ignore [missing-import]
 from adapters.init import bot_adapter

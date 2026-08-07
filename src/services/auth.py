@@ -3,8 +3,8 @@ import random
 from pwdlib import PasswordHash
 from pydantic import BaseModel
 from sqlalchemy.exc import IntegrityError
-from src.dto.users import UpdateUserEntitySchema
-from src.exceptions import InAccount, InvalidCred, UserExists
+from src.modules.users.dto import UpdateUserEntitySchema
+from src.core.execeptions import InAccount, InvalidCred, UserExists
 
 from src.services.base import BaseService
 

@@ -1,8 +1,8 @@
 from sqlalchemy import and_, select
 
-from src.models import School
-from src.models.classes import Class
-from src.models.users import User
+from src.modules.schools.model import School
+from src.modules.classes.model import Class
+from src.modules.users.model import User
 
 
 def get_filtered_class_users(filter,class_id: str | None = None, user_id: str | None = None,school_id: str | None = None):

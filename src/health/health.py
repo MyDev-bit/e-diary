@@ -5,7 +5,7 @@ from redis.exceptions import ConnectionError
 from adapters.init import bot_adapter
 from core.dependens import get_unit_of_work
 from core.logger import logger
-from src.exceptions import ConnectError
+from src.core.execeptions import ConnectError
 from src.init import redis_manager
 
 _T = TypeVar("_T")

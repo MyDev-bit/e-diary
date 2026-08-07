@@ -1,10 +1,10 @@
 from src.dto.ads import AdsEntity
 from src.dto.analysis import AnalysisModel
 from src.dto.likes import LikesEntity
-from src.dto.marks import MarksEntity
+from src.modules.marks.dto import MarksEntity
 from src.dto.notification import NotificationsEntity
 from src.dto.sessions import SessionEntity
-from src.dto.users import UserEntity
+from src.modules.users.dto import UserEntity
 from src.mappers.base import DataMapper
 
 
