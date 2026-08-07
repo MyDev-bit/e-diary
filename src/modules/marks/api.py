@@ -1,14 +1,14 @@
 from typing import Annotated
-from uuid import uuid7
+
 
 from fastapi import APIRouter, Depends
-from src.dto.marks import AddMarkDTO
-from src.services.marks import MarksService
+from dto import AddMarkDTO
+from service import MarksService
 from starlette import status
 
 from core.dependens import CurrentSchoolDTO, UowDep, authentication, get_current_class_of_school
 from src.dto.response import ResponseMessageDTO
-from src.services.notifications import NotificationService
+
 
 router = APIRouter(tags=["marks"],prefix="/marks")
 
@@ -21,7 +21,7 @@ async def add_mark(uow:UowDep,
                    mark:AddMarkDTO,
                    manage: Annotated[CurrentSchoolDTO, Depends(get_current_class_of_school)]) -> ResponseMessageDTO:
     marks = MarksService(uow)
-    await add_notif(uow,mark.user_id,f"Вам поставили в журнал {mark.mark}."
+    await uow.notifications.add_data(uow,mark.user_id,f"Вам поставили в журнал {mark.mark}."
                                         f"Выставил оценку {manage.user.user_name}")
     mark_new = await marks.add_mark(**mark.model_dump(),class_id=manage.user.class_id,
                          school_id=manage.school.school_id)
