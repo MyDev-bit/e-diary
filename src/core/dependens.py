@@ -5,11 +5,11 @@ from services.schools import SchoolsService
 from systems.dto import CurrentSchoolDTO
 
 from databace import async_session_maker
-from src.consts import consts
-from src.dto.users import UserEntity, UserIDLoadDTO
-from src.exceptions import NotInAccount, NotPermissions
+from src.core.consts import consts
+from src.modules.users.dto import UserEntity, UserIDLoadDTO
+from execeptions import NotInAccount, NotPermissions
 
-from src.services.users import UsersService
+from src.modules.users.service import UsersService
 from src.uow import UnitOfWork
 
 

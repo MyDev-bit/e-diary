@@ -1,3 +1,6 @@
+from pydantic import BaseModel
+
+
 class RedisURL(BaseModel):
     host: str
     port: int

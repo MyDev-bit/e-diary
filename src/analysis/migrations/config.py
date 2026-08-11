@@ -1,4 +1,4 @@
-from src.analysis.models.users import metadata
+from src.models.clickhouse.models import metadata
 
 metadata = metadata
 
