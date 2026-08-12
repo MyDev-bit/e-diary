@@ -3,7 +3,7 @@ from flask import Flask
 from flask_admin import Admin
 from flask_admin.contrib import rediscli
 from redis import Redis
-from src.config import settings
+from src.core.config.config import settings
 
 app = Flask(__name__)
 admin =Admin(app,index_view=None)

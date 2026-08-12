@@ -4,12 +4,12 @@ from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-sys.path.insert(0,str(Path(__file__).parent.parent))
+sys.path.insert(0,str(Path(__file__).parent.parent.parent.parent))
 
 from core.config.utils import DatabaseSpec, db_parser, db_types
-from schemas import ClickHouseURL, RedisURL
+from src.core.config.schemas import ClickHouseURL, RedisURL
 
-env_path = Path(__file__).parent.parent
+env_path = Path(__file__).parent.parent.parent.parent
 
 
 
@@ -63,7 +63,6 @@ settings = Settings() #type:ignore
 settings.DB.url(mode=settings.DB.sync_mode)
 
 
-settings.DB()
 
 if __name__ == "__main__":
     settings = Settings()

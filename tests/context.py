@@ -1,7 +1,7 @@
 
 from httpx import AsyncClient
-from src.dto.classes import ClassDTO
-from src.dto.users import UserSchema
+from src.modules.classes.dto import ClassDTO
+from src.modules.users.dto import UserSchema
 
 
 class CookiesContext:

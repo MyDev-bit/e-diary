@@ -1,7 +1,7 @@
 
-
+import asyncio
 from pydantic import BaseModel
-from src.dto.users import AuthEntity
+from src.modules.users.dto import AuthEntity
 
 
 class BaseIntegration:

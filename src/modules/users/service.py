@@ -8,7 +8,7 @@ from src.modules.classes.dto import UpdateClassModel, UserAddToClassSchema
 from src.modules.schools.dto import SchoolIdDTO, UpdateSchoolDTO
 
 # pyrefly: ignore [missing-module-attribute]
-from dto import AddUserStaffDTO, ClassIdSchema, UpdateUserEntitySchema
+from src.modules.users.dto import AddUserStaffDTO, ClassIdSchema, UpdateUserEntitySchema
 from src.core.execeptions import NotFound, NotPermissions, UserInClass
 
 # pyrefly: ignore [missing-import]

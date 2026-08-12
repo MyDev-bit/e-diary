@@ -1,5 +1,5 @@
 from pydantic import BaseModel,Field
-from dto import SchoolsEntity
+from src.modules.schools.dto import SchoolsEntity
 from modules.users.dto import UserEntity
 
 

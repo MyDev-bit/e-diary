@@ -1,13 +1,13 @@
 
 from src.core.execeptions import NotPermissions
 from uuid_utils import uuid7
-from schemas import UserRegisterActionModel
-from service import UsersService
+from src.modules.users.schemas import UserRegisterActionModel
+from src.modules.users.service import UsersService
 from core.actions.base import BaseUseCases
 from src.init import redis_manager
 from services.verification import VerificationService
 from src.services.auth import AuthService
-from dto import EditUserShema,AuthEntity
+from src.modules.users.dto import EditUserShema,AuthEntity
 from uow import UnitOfWork
 
 

@@ -4,8 +4,8 @@ from uuid import uuid7
 
 from httpx import ASGITransport, AsyncClient
 from pytest import fixture
-from src.config import settings
-from src.dto.users import UserLoginDTO, UserSchema
+from src.core.config.config import settings
+from src.modules.users.dto import UserLoginDTO, UserSchema
 
 from core.dependens import get_unit_of_work
 from databace import Base, async_session_maker_null_pool, engine

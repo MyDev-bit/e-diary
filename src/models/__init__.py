@@ -2,8 +2,8 @@
 
 from src.models.ads import Ad
 from src.models.likes import Like
-from src.models.marks import Marks
+from src.modules.marks.model import Marks
 from src.models.notifications import Notification
-from src.models.schools import School
+from src.modules.schools.model import School
 from src.models.sessions import Session
-from src.models.users import User
+from src.modules.users.model import User

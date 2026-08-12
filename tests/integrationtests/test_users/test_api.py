@@ -1,6 +1,6 @@
 from uuid import uuid7
 
-from src.dto.users import UserProfileDTO, UserProfileEditDTO
+from src.modules.users.dto import UserProfileDTO, UserProfileEditDTO
 
 
 async def test_get_user_by_id(account) -> None:

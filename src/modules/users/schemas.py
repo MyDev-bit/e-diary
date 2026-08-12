@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-from dto import UserEntity
+from src.modules.users.dto import UserEntity
 from src.dto.sessions import SessionEntity
 
 class UserRegisterActionModel(BaseModel):

@@ -1,4 +1,4 @@
-from dto import SchoolsEntity
+from src.modules.schools.dto import SchoolsEntity
 from mappers.base import DataMapper
 
 

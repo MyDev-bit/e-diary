@@ -1,6 +1,6 @@
 from sqlalchemy import and_, select
-from src.dto.users import UserEntity
-from src.models.users import User
+from src.modules.users.dto import UserEntity
+from src.modules.users.model import User
 
 from src.mappers.mappers import UsersDataMapper
 from src.repositories.base import BaseRepository

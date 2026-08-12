@@ -2,11 +2,11 @@ from typing import Annotated
 
 
 from fastapi import APIRouter, Depends
-from dto import AddMarkDTO
-from service import MarksService
+from src.modules.marks.dto import AddMarkDTO
+from src.modules.marks.service import MarksService
 from starlette import status
 
-from core.dependens import CurrentSchoolDTO, UowDep, authentication, get_current_class_of_school
+from src.core.dependens import CurrentSchoolDTO, UowDep, authentication, get_current_class_of_school
 from src.dto.response import ResponseMessageDTO
 
 

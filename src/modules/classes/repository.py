@@ -3,7 +3,7 @@ from src.modules.classes.dto import GetStudentsEntity
 from src.modules.classes.model import Class
 from src.modules.users.model import  User
 
-from mapper import ClassesDataMapper
+from src.modules.classes.mapper import ClassesDataMapper
 from src.repositories.base import BaseRepository
 from src.repositories.utils import get_filtered_class_users
 

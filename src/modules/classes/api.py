@@ -5,12 +5,12 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Path, Query
 from src.modules.users.dto import UserEntity
-from service import ClassesService
+from src.modules.classes.service import ClassesService
 from src.modules.users.service import UsersService
 from starlette.responses import Response
 
 from core.dependens import UowDep, admin_checker, get_user_of_class, user_authentication
-from dto import (
+from src.modules.classes.dto import (
     ClassCreateDTO,
     ClassDTO,
     ClassParams,

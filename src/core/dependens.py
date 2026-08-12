@@ -2,12 +2,12 @@ from typing import Annotated
 
 from fastapi import Depends, Request
 from services.schools import SchoolsService
-from systems.dto import CurrentSchoolDTO
+from src.modules.schools.context import CurrentSchoolDTO
 
 from databace import async_session_maker
 from src.core.consts import consts
 from src.modules.users.dto import UserEntity, UserIDLoadDTO
-from execeptions import NotInAccount, NotPermissions
+from src.core.execeptions import NotInAccount, NotPermissions
 
 from src.modules.users.service import UsersService
 from src.uow import UnitOfWork

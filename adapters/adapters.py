@@ -5,7 +5,7 @@ from collections.abc import AsyncGenerator
 from pathlib import Path
 from typing import Any
 
-from src.analysis.models.users import metadata
+from src.models.clickhouse.models import metadata
 
 if sys.version_info < (3, 14):
     from uuid_utils import uuid7
@@ -14,9 +14,9 @@ else:
 from aiogram import Bot
 from aiogram.types import FSInputFile
 from pydantic import BaseModel
-from src.dto.users import UserLoginDTO
-from src.services.classes import ClassesService
-from src.services.users import UsersService
+from src.modules.users.dto import UserLoginDTO
+from src.modules.classes.service import ClassesService
+from src.modules.users.service import UsersService
 
 # pyrefly: ignore [missing-import]
 from databace import async_session_maker
@@ -105,9 +105,19 @@ class CLIAdapter:
         metadata.run(add_database(db_name))
 
 
-async def cli_uow() -> AsyncGenerator[UnitOfWork]:
+class DBAdapter:
+    def __init__(self,uow) -> None:
+        self.get_uow= uow
+
+    async def add(self,**data):
+        async for db in self.get_uow():
+            await db.questions.add(**data)
+
+
+async def cli_uow():
     async with UnitOfWork(async_session_maker) as uow:
         yield uow
 
 # pyrefly: ignore [bad-argument-type]
 cli_adapter = asyncio.run(CLIAdapter(cli_uow).run())
+db_adapter = DBAdapter(cli_uow)

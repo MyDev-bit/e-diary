@@ -1,7 +1,7 @@
 from sqladmin import ModelView
 
-from src.models import Ad, Class, Like, Notification, School, Session, User
-
+from src.models import Ad, Like, Notification, School, Session, User
+from src.modules.classes.model import Class
 
 class AdsModel(ModelView, model=Ad):
     name = "Объявление"

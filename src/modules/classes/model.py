@@ -1,6 +1,6 @@
 from sqlalchemy import CheckConstraint, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column
-from src.consts import consts
+from src.core.consts import consts
 
 # pyrefly: ignore [missing-import]
 from databace import Base

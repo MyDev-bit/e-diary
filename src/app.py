@@ -21,14 +21,14 @@ from modules.admin.api.auth import AdminAuth
 from modules.admin.cache import app as flask_app
 
 # pyrefly: ignore [missing-import]
-from src.api.marks import router as marks_router
-from src.api.schools import router as school_router
-from src.api.users import router as auth_router
-from src.config import settings
-from src.consts import consts
+from src.modules.marks.api import router as marks_router
+from src.modules.schools.api import router as school_router
+from src.modules.users.api import router as auth_router
+from src.core.config.config import settings
+from src.core.consts import consts
 
 # pyrefly: ignore [missing-module-attribute]
-from src.exceptions import ServerError, ServerInMaintenance
+from src.core.execeptions import ServerError, ServerInMaintenance
 from src.health.health import health_check_db, health_check_redis
 from src.init import redis_manager
 

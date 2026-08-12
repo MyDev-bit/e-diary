@@ -3,10 +3,10 @@ from datetime import timedelta
 from typing import Annotated
 
 from services.verification import VerificationService
-from use_cases import RegisterUserUseCase, LoginUseCase, UpdateUserNameUseCase, DeleteSubmitUserUseCase
+from src.modules.users.use_cases import RegisterUserUseCase, LoginUseCase, UpdateUserNameUseCase, DeleteSubmitUserUseCase
 from fastapi import APIRouter, Depends, Request
 from fastapi_cache.decorator import cache
-from dto import (
+from src.modules.users.dto import (
     CheckCodeDTO,
     EditUserShema,
     UserEntity,
@@ -16,7 +16,7 @@ from dto import (
     UserSchema,
 )
 from src.core.execeptions import InCorrectCode, NotPermissions
-from service import UsersService
+from src.modules.users.service import UsersService
 from starlette.responses import Response
 
 from core.dependens import UowDep, UserIDDTODep, authentication, user_authentication

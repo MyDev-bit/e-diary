@@ -1,5 +1,5 @@
-from src.exceptions import NotPermissions
-from src.systems.dto import CurrentSchoolDTO
+from src.core.execeptions import NotPermissions
+from src.modules.schools.context import CurrentSchoolDTO
 from uuid_utils import uuid7
 
 from src.services import utils
