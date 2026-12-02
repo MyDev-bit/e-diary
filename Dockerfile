@@ -5,8 +5,8 @@ WORKDIR /app
 
 LABEL version=0.1
 
-COPY deps.txt .
-RUN pip install -r deps.txt
+COPY pyproject.toml .
+RUN pip install .
 
 RUN apt install make
 
