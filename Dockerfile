@@ -12,7 +12,7 @@ RUN apt install make
 
 
 COPY . .
-RUN python src/config.py
+RUN python src/core/config/config.py
 
 EXPOSE ${APP_PORT}
 LABEL mod=${MODE}
